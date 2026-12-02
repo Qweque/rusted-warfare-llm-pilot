@@ -7077,6 +7077,7 @@ def _front_finish(own, enemies, now):
     enemy_now = _front_hp_map(enemies)
     own_now = _front_hp_map([unit for unit in own or ()
                              if not getattr(unit, "building", False)])
+    # 视野里消失按“被打掉/被打退”计（推进时这一路基本都在视野内）。
     enemy_lost = sum(max(0.0, hp - enemy_now.get(unit_id, 0.0))
                      for unit_id, hp in pending["enemy_hp"].items())
     own_lost = sum(max(0.0, hp - own_now.get(unit_id, 0.0))
