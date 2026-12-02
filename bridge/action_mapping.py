@@ -1864,6 +1864,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         # AI's ranged hulls out-trade the tank blob.  Swap this order to
         # artillery until the 1:2 ratio is restored (see _ARTILLERY_PER_TANK).
         produce = 2
+    # 兵种比例：地面占比超限时，本轮产线先补空/海/高级兵。
+    produce = _composition_balance(produce, own, enemies, air_threat=air_threat)
     # Shared spending state for every production call in this decision: the
     # game charges unit prices in command order, so unaffordable orders fall
     # off silently (see _train_commands).  ``chosen`` keeps the mech fallback
@@ -4736,6 +4738,76 @@ def _artillery_starved(own) -> bool:
         elif kind == "artillery":
             artillery += 1
     return tanks >= _ARTILLERY_MIN_TANKS and artillery < tanks * _ARTILLERY_PER_TANK
+
+
+# 用户反馈（2026-12-02）：后期陆军（主要是 T1 坦克/炮）占比过高，高级兵、
+# 空军、海军太少。这里给各域设比例地板：地面超过上限时，把本轮的产线奖励
+# 从“继续堆地面”改成“补最缺且已有产线的一类”。空军直接走 air_mix；
+# 海/高级返回 0，让后面的补充产线（advanced/mech/sea）先花这份预算。
+_COMPOSITION_MIN_ARMY = 20
+_COMPOSITION_GROUND_CAP = 0.72
+_COMPOSITION_AIR_FLOOR = 0.15
+_COMPOSITION_SEA_FLOOR = 0.05
+_COMPOSITION_ADVANCED_FLOOR = 0.10
+_ADVANCED_CLASSES = {"heavy_tank", "laser_tank", "mammoth_tank",
+                     "mech", "experimental"}
+_COMPOSITION_DEBUG = {"s": -1e9}
+
+
+def _composition_counts(own):
+    counts = {"ground": 0, "air": 0, "sea": 0, "advanced": 0}
+    for unit in own or ():
+        if getattr(unit, "building", False):
+            continue
+        domain = _domain_group(unit)
+        if domain == "air":
+            counts["air"] += 1
+        elif domain == "sea":
+            counts["sea"] += 1
+        else:
+            counts["ground"] += 1
+            if _produce_class_of(str(getattr(unit, "type", "") or "")) \
+                    in _ADVANCED_CLASSES:
+                counts["advanced"] += 1
+    return counts
+
+
+def _composition_balance(produce, own, enemies, *, air_threat=False):
+    """地面占比超限时，返回本轮该优先补的产线（5=air_mix，0=补充产线）。"""
+    counts = _composition_counts(own)
+    total = sum(counts.values())
+    if total < _COMPOSITION_MIN_ARMY:
+        return produce
+    ground_share = counts["ground"] / total
+    if ground_share <= _COMPOSITION_GROUND_CAP:
+        return produce
+    enemy_air = sum(1 for unit in enemies or ()
+                    if not getattr(unit, "building", False)
+                    and _domain_group(unit) == "air")
+    enemy_sea = sum(1 for unit in enemies or ()
+                    if not getattr(unit, "building", False)
+                    and _domain_group(unit) == "sea")
+    gaps = []
+    air_gap = _COMPOSITION_AIR_FLOOR - counts["air"] / total
+    if air_gap > 0 and _idle_factory_present(own, "airfactory"):
+        gaps.append((air_gap + (0.05 if air_threat or enemy_air else 0.0), 5))
+    if _idle_factory_present(own, "seafactory"):
+        sea_gap = _COMPOSITION_SEA_FLOOR - counts["sea"] / total
+        if sea_gap > 0:
+            gaps.append((sea_gap + (0.05 if enemy_sea >= 4 else 0.0), 0))
+    advanced_gap = _COMPOSITION_ADVANCED_FLOOR - counts["advanced"] / total
+    if advanced_gap > 0 and (_upgraded_factory_present(own)
+                             or _idle_factory_present(own, "mechfactory")):
+        gaps.append((advanced_gap, 0))
+    gaps.sort(key=lambda item: item[0], reverse=True)
+    target = gaps[0][1] if gaps else None
+    now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
+    if now - float(_COMPOSITION_DEBUG.get("s", -1e9)) >= 1000.0:
+        _COMPOSITION_DEBUG["s"] = now
+        print(f"composition t={now:.0f} ground={counts['ground']}/{total} "
+              f"air={counts['air']} sea={counts['sea']} "
+              f"advanced={counts['advanced']} target={target}", flush=True)
+    return produce if target is None else target
 
 
 def _mech_mix_detail(unit, own, budget=None):
