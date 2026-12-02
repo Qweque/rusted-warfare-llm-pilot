@@ -7043,8 +7043,10 @@ def _front_finish(own, enemies, now):
                      for unit_id, hp in pending["enemy_hp"].items())
     own_lost = sum(max(0.0, hp - own_now.get(unit_id, 0.0))
                    for unit_id, hp in pending["own_hp"].items())
-    scale = max(1.0, pending["enemy_total"] + pending["own_total"])
-    reward = max(-2.0, min(2.0, (enemy_lost - own_lost) / scale))
+    # 用“这一路被打掉的比例 − 我方损失比例”，避免后期大军血量让奖励趋近 0。
+    enemy_frac = min(1.0, enemy_lost / max(1.0, pending["enemy_total"]))
+    own_frac = min(1.0, own_lost / max(1.0, pending["own_total"]))
+    reward = max(-1.0, min(1.0, enemy_frac - own_frac))
     baseline = float(_FRONT_LEARN["baseline"])
     advantage = reward - baseline
     _FRONT_LEARN["baseline"] = baseline * 0.95 + reward * 0.05
