@@ -3140,13 +3140,8 @@ def _front_building(centre, own, ux, uy):
     return best[1] if best is not None else None
 
 
-def _front_turret_anchor(centre, own, enemies, width, height):
-    """塔位：前端建筑朝敌方向前 2~3 格，守住最暴露的那座建筑。
-
-    用户反馈（2026-12-01）：塔不能蹲在后方矿位，要立在靠敌方的一侧，
-    护住更接近敌方的建筑。前端建筑太远且无部队掩护时退回基地前方。
-    """
-    ux, uy = _enemy_direction(centre, enemies, width, height)
+def _front_anchor_for(centre, own, ux, uy):
+    """沿一个方向找塔位：最暴露建筑前方 2.5 格，否则基地前方。"""
     front = _front_building(centre, own, ux, uy)
     if front is not None:
         distance = math.hypot(front.x - centre.point.x,
@@ -3154,9 +3149,75 @@ def _front_turret_anchor(centre, own, enemies, width, height):
         if (distance <= _EXTRACTOR_ESCORT_CELLS
                 or _combat_near(front, own, _FAR_SITE_ESCORT_CELLS)):
             return (float(front.x) + ux * 2.5,
-                    float(front.y) + uy * 2.5), (ux, uy)
+                    float(front.y) + uy * 2.5)
     return (centre.point.x + ux * _TURRET_LEAD_CELLS,
-            centre.point.y + uy * _TURRET_LEAD_CELLS), (ux, uy)
+            centre.point.y + uy * _TURRET_LEAD_CELLS)
+
+
+def _front_turret_anchor(centre, own, enemies, width, height):
+    """塔位：前端建筑朝敌方向前 2~3 格，守住最暴露的那座建筑。
+
+    用户反馈（2026-12-01）：塔不能蹲在后方矿位，要立在靠敌方的一侧，
+    护住更接近敌方的建筑。前端建筑太远且无部队掩护时退回基地前方。
+    """
+    ux, uy = _enemy_direction(centre, enemies, width, height)
+    return _front_anchor_for(centre, own, ux, uy), (ux, uy)
+
+
+# 前线是二维的（用户反馈 2026-12-02）：只看最近敌人的单一方向时，敌人从
+# 左右两侧包过来，侧翼永远分不到塔。这里把基地附近的敌人按 4 个角度扇区
+# 聚类，每个受威胁方向都算前线；敌人的“最近基地半径”或“贴近己方建筑”
+# 任一成立即算威胁，侧翼包抄也会触发。
+_THREAT_FIELD_CELLS = 24.0
+_THREAT_NEAR_BUILDING_CELLS = 12.0
+
+
+def _threat_directions(centre, own, enemies):
+    """返回基地周围受威胁方向的单位向量（按 90° 扇区去重）。"""
+    cx, cy = float(centre.point.x), float(centre.point.y)
+    building_points = [
+        unit.point for unit in own or ()
+        if getattr(unit, "building", False)
+        and float(getattr(unit, "progress", 1.0)) >= 1.0
+        and getattr(unit, "point", None) is not None
+    ]
+    near_base = _THREAT_FIELD_CELLS ** 2
+    near_building = _THREAT_NEAR_BUILDING_CELLS ** 2
+    sectors: dict[int, list[float]] = {}
+    for unit in enemies or ():
+        point = getattr(unit, "point", None)
+        if point is None:
+            continue
+        dx, dy = float(point.x) - cx, float(point.y) - cy
+        threat = dx * dx + dy * dy <= near_base or any(
+            (float(point.x) - float(b.x)) ** 2
+            + (float(point.y) - float(b.y)) ** 2 <= near_building
+            for b in building_points)
+        if not threat:
+            continue
+        span = math.hypot(dx, dy)
+        if span <= 1e-9:
+            continue
+        sector = int((math.atan2(dy, dx) + math.pi) // (math.pi / 2.0)) % 4
+        acc = sectors.setdefault(sector, [0.0, 0.0])
+        acc[0] += dx / span
+        acc[1] += dy / span
+    directions = []
+    for sector in sorted(sectors):
+        sx, sy = sectors[sector]
+        span = math.hypot(sx, sy) or 1.0
+        directions.append((sx / span, sy / span))
+    return directions
+
+
+def _front_turret_anchors(centre, own, enemies, width, height):
+    """主前线 + 每个受威胁侧翼各一个塔位（去重后）。"""
+    ux, uy = _enemy_direction(centre, enemies, width, height)
+    directions = [(ux, uy)]
+    for tx, ty in _threat_directions(centre, own, enemies):
+        if all(ux * tx + uy * ty < 0.9 for ux, uy in directions):
+            directions.append((tx, ty))
+    return [_front_anchor_for(centre, own, dx, dy) for dx, dy in directions]
 
 
 def _front_ground_guard_count(own, anchor, cells: float) -> int:
@@ -3205,9 +3266,10 @@ def _front_ground_turret_missing(own, enemies, world, pending_kinds=()) -> bool:
         return False
     if _ground_turret_count(own) >= _ground_turret_cap(own):
         return False
-    anchor, _direction = _front_turret_anchor(
+    anchors = _front_turret_anchors(
         centre, own, enemies, int(world[0]), int(world[1]))
-    if _front_ground_guard_count(own, anchor, 9.0):
+    if all(_front_ground_guard_count(own, anchor, 9.0)
+           for anchor in anchors):
         return False
     return not _pending_ground_turret(pending_kinds)
 
@@ -3226,10 +3288,11 @@ def _defence_ring_missing(own, enemies, world, pending_kinds=(),
         return False
     if _ground_turret_count(own) >= _ground_turret_cap(own):
         return False
-    anchor, _direction = _front_turret_anchor(
+    anchors = _front_turret_anchors(
         centre, own, enemies, int(world[0]), int(world[1]))
     target = _TURRET_GUARDS_PER_POOL + (1 if escalate else 0)
-    return _front_ground_guard_count(own, anchor, 9.0) < target
+    return any(_front_ground_guard_count(own, anchor, 9.0) < target
+               for anchor in anchors)
 
 
 def _unfinished_sites(own) -> list[Any]:
@@ -3647,8 +3710,12 @@ def _site_for(base, footprint, own, enemies, map_data, blocked_cells=None,
             # (a little toward the enemy) so the income point is defensible.
             anchor = (far.x + ux * 2.0, far.y + uy * 2.0)
         else:
-            anchor, _direction = _front_turret_anchor(
+            # 多方向前线：优先补塔最少的受威胁方向（侧翼受敌时也会分到塔）。
+            anchors = _front_turret_anchors(
                 centre, own, enemies, width, height)
+            anchor = min(
+                anchors,
+                key=lambda item: _front_ground_guard_count(own, item, 9.0))
     elif base == "laserdefence":
         # 激光防御塔跟着前端塔环走：立在最靠敌方建筑的后侧一两格，
         # 拦截打向塔/矿的炮弹，又不至于顶在最前面先被拆。
