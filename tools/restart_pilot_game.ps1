@@ -39,5 +39,5 @@ $argList = @(
 $p = Start-Process -FilePath $java -WorkingDirectory $game -ArgumentList $argList `
   -RedirectStandardOutput (Join-Path $LogDir 'game-stdout.log') `
   -RedirectStandardError (Join-Path $LogDir 'game-stderr.log') `
-  -WindowStyle Normal -PassThru
+  -WindowStyle Hidden -PassThru
 Write-Output ("pid=" + $p.Id + " port=" + $Port + " jar=" + $Jar)
