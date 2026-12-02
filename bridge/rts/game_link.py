@@ -315,6 +315,7 @@ class GameLink:
             action=str(order.get("kind") or "idle"),
             footprint=_snapshot_footprint(value.get("footprint", "unknown")),
             delegated=_boolean(value, "delegated", False),
+            hostile=_boolean(value, "hostile", True),
             available_actions=tuple(actions),
             production_queue=tuple(production_queue),
             action_details=tuple(action_details),

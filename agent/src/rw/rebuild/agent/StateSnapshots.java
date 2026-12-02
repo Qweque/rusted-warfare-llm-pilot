@@ -220,9 +220,11 @@ final class StateSnapshots {
                 } else if (team.d(unit.bX)) {
                     allies.add(unit(engine, unit, false, false));
                 } else if (unit.d(team)) {
-                    // 用户要求：视野内非我方单位一律视为敌军（中立/未知阵营也算），
-                    // 不再依赖 team.c 的敌对关系判定。
-                    enemies.add(unit(engine, unit, false, false));
+                    // 用户要求：视野内非我方单位都交给 Python 判断；用 hostile
+                    // 标记真实敌对关系，中立/未知阵营由规划器按前中后期比例处理。
+                    Map<String, Object> observed = unit(engine, unit, false, false);
+                    observed.put("hostile", Boolean.valueOf(team.c(unit.bX)));
+                    enemies.add(observed);
                 }
             } catch (Throwable failure) {
                 Log.error("unit observation failed for id=" + unit.eh, failure);

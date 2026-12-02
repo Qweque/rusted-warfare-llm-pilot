@@ -523,6 +523,11 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
 
     own = tuple(getattr(obs, "own", None) or ())
     enemies = tuple(getattr(obs, "enemies", None) or ())
+    # 视野内非我方单位：前期只认明确敌对，后期按 phase 比例纳入中立/未知阵营。
+    enemies = _phase_visible_enemies(
+        own, enemies,
+        float(getattr(obs, "game_s", 0.0) or 0.0),
+        _income_estimate(own))
     # Cells already reserved by a site this bot placed but that has not
     # appeared yet.  Without this the planner re-issued the same extractor
     # click 12 s later (dedupe window is 10 s) and the two builders walked to
@@ -4845,6 +4850,33 @@ def _composition_phase(game_s, income) -> float:
 
 def _lerp(early, late, phase):
     return early + (late - early) * phase
+
+
+def _phase_visible_enemies(own, enemies, game_s, income):
+    """非敌对（中立/未知阵营）单位按 phase 比例算敌军。
+
+    用户要求（2026-12-02）：开局视野里非我方单位不能全当敌军；复用前中后期
+    函数，前期不管，越到后期越多——按距基地由近到远取前 phase 比例。
+    """
+    hostile = []
+    neutral = []
+    for unit in enemies or ():
+        if bool(getattr(unit, "hostile", True)):
+            hostile.append(unit)
+        else:
+            neutral.append(unit)
+    if not neutral:
+        return tuple(enemies or ())
+    phase = _composition_phase(game_s, income)
+    if phase <= 0.0:
+        return tuple(hostile)
+    centre = _own_command_center(own)
+    if centre is not None:
+        cx, cy = float(centre.point.x), float(centre.point.y)
+        neutral.sort(key=lambda unit: ((float(unit.point.x) - cx) ** 2
+                                       + (float(unit.point.y) - cy) ** 2))
+    keep = int(round(len(neutral) * phase))
+    return tuple(hostile + neutral[:keep])
 
 
 def _composition_counts(own):
