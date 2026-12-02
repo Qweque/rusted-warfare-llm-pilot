@@ -7873,6 +7873,9 @@ def _ferry_commands(own, map_data, game_s, busy_builder_ids=None,
             return _ferry_sail(transport, island)
         action = str(getattr(builder, "action", "idle") or "idle")
         if action == "e":
+            if elapsed > 120.0:
+                # 登船指令一直挂着（船满/被挡）会把 2 个建造者锁死整局。
+                state.update(phase="idle")
             return []
         if builder.point is not None and transport is not None:
             dx = builder.point.x - transport.point.x
