@@ -3732,11 +3732,38 @@ def _site_for(base, footprint, own, enemies, map_data, blocked_cells=None,
                         blocked_cells, anchor=anchor, resources=resources)
 
 
+def _cell_land_reachable(centre, x, y, rows, width, height):
+    """目标格与基地是否在同一块可走陆地（岛上矿只能走运输船）。"""
+    if centre is None or not rows or width <= 0 or height <= 0:
+        return True
+    labels = _land_regions(rows, width, height)
+
+    def label_at(px, py):
+        px, py = int(px), int(py)
+        if not (0 <= px < width and 0 <= py < height):
+            return -1
+        if labels[py][px] >= 0:
+            return labels[py][px]
+        snapped = terrain.nearest_walkable(rows, px, py, max_radius=6)
+        if snapped is None:
+            return -1
+        return labels[snapped[1]][snapped[0]]
+
+    base = label_at(centre.point.x, centre.point.y)
+    target = label_at(x, y)
+    if base < 0 or target < 0:
+        return True
+    return base == target
+
+
 def _resource_site(centre, resources, width, height, own, enemies,
                    blocked_cells=None, early_quiet=False):
     """Nearest free resource cell to the own command centre."""
     occupied = _occupied_cells(own, enemies)
     blocked = blocked_cells or ()
+    rows = _MAP_STATE.get("rows")
+    if not rows or len(rows) != height or len(rows[0]) != width:
+        rows = None
     best = None
     scale = _expansion_scale(own)
     reach = (_MAX_EXTRACTOR_CELLS * scale) ** 2
@@ -3748,6 +3775,10 @@ def _resource_site(centre, resources, width, height, own, enemies,
         if not (0 <= x < width and 0 <= y < height):
             continue
         if (x, y) in occupied or (x, y) in blocked:
+            continue
+        # 扩图放大的是陆地搜索半径；隔水/岛上的矿由 ferry 逻辑走运输船，
+        # 不能给步行建造者下 build（实测 101,6 岛矿反复派 builder 去送死）。
+        if not _cell_land_reachable(centre, x, y, rows, width, height):
             continue
         distance = (x - centre.point.x) ** 2 + (y - centre.point.y) ** 2
         limit = reach
@@ -3821,6 +3852,8 @@ def free_extractor_sites(obs, map_data, blocked_cells=None,
             continue
         if (x, y) in occupied or (x, y) in reserved:
             continue
+        if not _cell_land_reachable(centre, x, y, _rows, width, height):
+            continue
         distance = (x - centre.point.x) ** 2 + (y - centre.point.y) ** 2
         limit = near
         if any((x - turret.x) ** 2 + (y - turret.y) ** 2 <= cover
@@ -3878,6 +3911,9 @@ def _forward_pool(centre, resources, width, height, own, enemies,
     """Nearest unclaimed pool just outside the safe radius (turret-creep target)."""
     occupied = _occupied_cells(own, enemies)
     blocked = blocked_cells or ()
+    rows = _MAP_STATE.get("rows")
+    if not rows or len(rows) != height or (width and len(rows[0]) != width):
+        rows = None
     turrets = [point for _unit, point in _structures(own, "turret")]
     cover = _COVER_CELLS ** 2
     scale = _expansion_scale(own)
@@ -3890,6 +3926,8 @@ def _forward_pool(centre, resources, width, height, own, enemies,
         if (x, y) in occupied or (x, y) in blocked:
             continue
         if _under_enemy_guns(x, y, enemies):
+            continue
+        if not _cell_land_reachable(centre, x, y, rows, width, height):
             continue
         distance = (x - centre.point.x) ** 2 + (y - centre.point.y) ** 2
         if not near < distance <= far:
