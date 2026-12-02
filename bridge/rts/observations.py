@@ -22,7 +22,6 @@ class UnitObservation:
     action: str = "idle"
     footprint: tuple[int, int, int, int] | None = None
     delegated: bool = False
-    hostile: bool = True
     available_actions: tuple[str, ...] = ()
     production_queue: tuple[Mapping[str, Any], ...] = ()
     action_details: tuple[Mapping[str, Any], ...] = ()
