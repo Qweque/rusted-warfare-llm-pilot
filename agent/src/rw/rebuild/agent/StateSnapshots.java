@@ -219,7 +219,9 @@ final class StateSnapshots {
                     own.add(unit(engine, unit, delegated.contains(Long.valueOf(unit.eh)), true));
                 } else if (team.d(unit.bX)) {
                     allies.add(unit(engine, unit, false, false));
-                } else if (team.c(unit.bX) && unit.d(team)) {
+                } else if (unit.d(team)) {
+                    // 用户要求：视野内非我方单位一律视为敌军（中立/未知阵营也算），
+                    // 不再依赖 team.c 的敌对关系判定。
                     enemies.add(unit(engine, unit, false, false));
                 }
             } catch (Throwable failure) {
