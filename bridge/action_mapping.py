@@ -582,6 +582,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         if getattr(u, "point", None) is not None))
     _def_world = _read_map(map_data)
     _set_map_rows(map_data)
+    # 多路敌军：只挑一路最容易的打，其余方向交给塔线防御。
+    _FRONT_STATE["units"] = tuple(_easiest_front(own, enemies) or ())
     defence_ready = bool(
         _extractor_count(own) > 0
         and not _front_ground_turret_missing(own, enemies, _def_world,
@@ -2184,7 +2186,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         # 编制票（0/1/2/5/6）本来不移动军团；但兵力绝对占优时整局站在家里
         # 永远清不掉残敌。1000 单位打 50 时直接压上，按清剿/敌基地推进。
         push = _cleanup_target(enemies, own)
-        buildings = [unit for unit in enemies if getattr(unit, "building", False)]
+        scope = _FRONT_STATE.get("units") or enemies
+        buildings = [unit for unit in scope if getattr(unit, "building", False)]
         centre = _own_command_center(own)
         raid = _attack_target(enemies, enemy_hint)
         march = _enemy_base_guess(own, map_data)
@@ -6799,6 +6802,175 @@ def _cleanup_active(enemies) -> bool:
     return int(_MAP_STATE.get("seq", 0)) - start_seq >= _CLEANUP_AFTER_DECISIONS
 
 
+# 用户反馈（2026-12-02）：二维前线后，基地周围常同时出现 2~3 股敌人。
+# 军团不能三路同时开打，也不该按全体中点原地打转；先挑一路最容易的
+# （陆军到得了、守兵少、离得近），其余方向靠塔线防御。选定后 60 游戏秒内
+# 不换路，避免几路之间来回跑。
+_FRONT_STATE = {"units": (), "target": None, "target_s": -1e9,
+                "target_seq": -1, "regions": None, "region_version": -1}
+_FRONT_CLUSTER_CELLS = 18.0
+_FRONT_HOLD_S = 60.0
+_FRONT_HOLD_DECISIONS = 30
+
+
+def _enemy_fronts(enemies, cluster_cells=_FRONT_CLUSTER_CELLS):
+    """把可见敌人按空间聚类成“路”（同一股跨扇区也不拆开）。"""
+    units = [unit for unit in enemies or ()
+             if getattr(unit, "point", None) is not None]
+    if not units:
+        return []
+    size = max(4.0, float(cluster_cells))
+    limit = size * size
+    buckets: dict[tuple[int, int], list[int]] = {}
+    points = [(float(unit.point.x), float(unit.point.y)) for unit in units]
+    for i, (x, y) in enumerate(points):
+        buckets.setdefault((int(x // size), int(y // size)), []).append(i)
+    parent = list(range(len(units)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for (bx, by), group in buckets.items():
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                other = buckets.get((bx + dx, by + dy))
+                if not other:
+                    continue
+                for i in group:
+                    xi, yi = points[i]
+                    for j in other:
+                        if j <= i:
+                            continue
+                        xj, yj = points[j]
+                        if (xi - xj) ** 2 + (yi - yj) ** 2 <= limit:
+                            ri, rj = find(i), find(j)
+                            if ri != rj:
+                                parent[rj] = ri
+    fronts: dict[int, list[Any]] = {}
+    for i, unit in enumerate(units):
+        fronts.setdefault(find(i), []).append(unit)
+    return list(fronts.values())
+
+
+def _land_regions(rows, width, height):
+    """可走区域标签（每张地图算一次），判断某一路陆军到不到得了。"""
+    version = int(_MAP_STATE.get("version", 0))
+    if (_FRONT_STATE.get("regions") is not None
+            and _FRONT_STATE.get("region_version") == version):
+        return _FRONT_STATE["regions"]
+    from collections import deque
+
+    walk = terrain.WALKABLE
+    labels = [[-1] * width for _ in range(height)]
+    region = 0
+    for sy in range(height):
+        row = rows[sy]
+        for sx in range(width):
+            if labels[sy][sx] >= 0 or row[sx] not in walk:
+                continue
+            labels[sy][sx] = region
+            queue = deque([(sx, sy)])
+            while queue:
+                x, y = queue.popleft()
+                for dx, dy in _DIRS8:
+                    nx, ny = x + dx, y + dy
+                    if not (0 <= nx < width and 0 <= ny < height):
+                        continue
+                    if labels[ny][nx] >= 0 or rows[ny][nx] not in walk:
+                        continue
+                    if dx and dy and (rows[y][nx] not in walk
+                                      and rows[ny][x] not in walk):
+                        continue
+                    labels[ny][nx] = region
+                    queue.append((nx, ny))
+            region += 1
+    _FRONT_STATE["regions"] = labels
+    _FRONT_STATE["region_version"] = version
+    return labels
+
+
+def _front_land_reachable(centre, units, rows, width, height):
+    """这一路是否与己方基地在同一块可走陆地上。"""
+    if centre is None or not rows or width <= 0 or height <= 0:
+        return True
+    labels = _land_regions(rows, width, height)
+
+    def label_at(x, y):
+        x, y = int(x), int(y)
+        if not (0 <= x < width and 0 <= y < height):
+            return -1
+        if labels[y][x] >= 0:
+            return labels[y][x]
+        snapped = terrain.nearest_walkable(rows, x, y, max_radius=6)
+        if snapped is None:
+            return -1
+        return labels[snapped[1]][snapped[0]]
+
+    base = label_at(centre.point.x, centre.point.y)
+    if base < 0:
+        return True
+    cx = sum(float(unit.point.x) for unit in units) / len(units)
+    cy = sum(float(unit.point.y) for unit in units) / len(units)
+    return label_at(cx, cy) == base
+
+
+def _front_centre(units):
+    return (sum(float(unit.point.x) for unit in units) / len(units),
+            sum(float(unit.point.y) for unit in units) / len(units))
+
+
+def _easiest_front(own, enemies):
+    """多路敌人时选一路最容易的：陆军可达 > 守兵少 > 距离近。
+
+    只有一路时不返回（沿用原来的整体目标逻辑）。
+    """
+    fronts = _enemy_fronts(enemies)
+    if len(fronts) < 2:
+        _FRONT_STATE["target"] = None
+        _FRONT_STATE["target_seq"] = -1
+        return None
+    centre = _own_command_center(own)
+    rows = _MAP_STATE.get("rows")
+    width = int(_MAP_STATE.get("width") or 0)
+    height = int(_MAP_STATE.get("height") or 0)
+    now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
+    seq = int(_MAP_STATE.get("seq", 0))
+    held = _FRONT_STATE.get("target")
+    held_s = float(_FRONT_STATE.get("target_s", -1e9))
+    held_seq = int(_FRONT_STATE.get("target_seq", -1))
+    if held is not None:
+        if now > 0.0:
+            sticky = 0.0 <= now - held_s < _FRONT_HOLD_S
+        else:
+            sticky = 0 <= seq - held_seq < _FRONT_HOLD_DECISIONS
+        if sticky:
+            for units in fronts:
+                cx, cy = _front_centre(units)
+                if ((cx - held[0]) ** 2 + (cy - held[1]) ** 2
+                        <= _FRONT_CLUSTER_CELLS ** 2):
+                    return units
+    best = None
+    for units in fronts:
+        cx, cy = _front_centre(units)
+        combat = sum(2 if getattr(unit, "building", False) else 1
+                     for unit in units)
+        distance = 0.0
+        if centre is not None:
+            distance = math.hypot(cx - centre.point.x, cy - centre.point.y)
+        reachable = _front_land_reachable(centre, units, rows, width, height)
+        score = (0 if reachable else 1, combat, distance)
+        if best is None or score < best[0]:
+            best = (score, units)
+    units = best[1]
+    _FRONT_STATE["target"] = _front_centre(units)
+    _FRONT_STATE["target_s"] = now
+    _FRONT_STATE["target_seq"] = seq
+    return units
+
+
 def _enemy_centroid(enemies):
     points = [(int(unit.point.x), int(unit.point.y)) for unit in enemies or ()
               if getattr(unit, "point", None) is not None]
@@ -6905,7 +7077,7 @@ def _cleanup_target(enemies, own):
     _note_cleanup_seen(enemies, own)
     if not _cleanup_active(enemies):
         return None
-    centroid = _enemy_centroid(enemies)
+    centroid = _enemy_centroid(_FRONT_STATE.get("units") or enemies)
     if centroid is not None:
         return centroid, "enemy"
     sweep = _cleanup_sweep_target(enemies, own)
@@ -7899,6 +8071,9 @@ def _unit_reach(unit) -> float:
 
 
 def _attack_target(enemies, hint=None):
+    focus = _FRONT_STATE.get("units") or ()
+    if focus:
+        enemies = tuple(focus)
     buildings = [unit for unit in enemies if getattr(unit, "building", False)]
     if buildings:
         # Prefer a command centre; otherwise the last visible enemy building.
