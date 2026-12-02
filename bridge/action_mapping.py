@@ -7081,10 +7081,16 @@ def _front_finish(own, enemies, now):
                      for unit_id, hp in pending["enemy_hp"].items())
     own_lost = sum(max(0.0, hp - own_now.get(unit_id, 0.0))
                    for unit_id, hp in pending["own_hp"].items())
+    build_now = _front_hp_map([unit for unit in own or ()
+                               if getattr(unit, "building", False)])
+    build_lost = sum(max(0.0, hp - build_now.get(unit_id, 0.0))
+                     for unit_id, hp in pending.get("building_hp", {}).items())
     # 用“这一路被打掉的比例 − 我方损失比例”，避免后期大军血量让奖励趋近 0。
+    # 基地/建筑掉血也计入负奖励，防止学成“专挑远处软柿子、家里被拆”。
     enemy_frac = min(1.0, enemy_lost / max(1.0, pending["enemy_total"]))
     own_frac = min(1.0, own_lost / max(1.0, pending["own_total"]))
-    reward = max(-1.0, min(1.0, enemy_frac - own_frac))
+    build_frac = min(1.0, build_lost / max(1.0, pending.get("building_total", 0.0)))
+    reward = max(-1.0, min(1.0, enemy_frac - own_frac - build_frac))
     baseline = float(_FRONT_LEARN["baseline"])
     advantage = reward - baseline
     _FRONT_LEARN["baseline"] = baseline * 0.95 + reward * 0.05
@@ -7149,11 +7155,16 @@ def _learned_front(own, enemies):
         "enemy_hp": _front_hp_map(units),
         "own_hp": _front_hp_map([unit for unit in own or ()
                                  if not getattr(unit, "building", False)]),
+        "building_hp": _front_hp_map([unit for unit in own or ()
+                                      if getattr(unit, "building", False)]),
         "enemy_total": sum(float(getattr(unit, "hp", 0) or 0)
                            for unit in units),
         "own_total": sum(float(getattr(unit, "hp", 0) or 0)
                          for unit in own or ()
                          if not getattr(unit, "building", False)),
+        "building_total": sum(float(getattr(unit, "hp", 0) or 0)
+                              for unit in own or ()
+                              if getattr(unit, "building", False)),
         "start_s": now,
         "start_seq": seq,
     }
