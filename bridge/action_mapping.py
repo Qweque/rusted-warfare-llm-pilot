@@ -582,8 +582,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         if getattr(u, "point", None) is not None))
     _def_world = _read_map(map_data)
     _set_map_rows(map_data)
-    # 多路敌军：只挑一路最容易的打，其余方向交给塔线防御。
-    _FRONT_STATE["units"] = tuple(_easiest_front(own, enemies) or ())
+    # 多路敌军：挑一路推进，其余方向交给塔线防御；挑哪路由在线权重决定。
+    _FRONT_STATE["units"] = tuple(_learned_front(own, enemies) or ())
     defence_ready = bool(
         _extractor_count(own) > 0
         and not _front_ground_turret_missing(own, enemies, _def_world,
@@ -6803,14 +6803,18 @@ def _cleanup_active(enemies) -> bool:
 
 
 # 用户反馈（2026-12-02）：二维前线后，基地周围常同时出现 2~3 股敌人。
-# 军团不能三路同时开打，也不该按全体中点原地打转；先挑一路最容易的
-# （陆军到得了、守兵少、离得近），其余方向靠塔线防御。选定后 60 游戏秒内
-# 不换路，避免几路之间来回跑。
-_FRONT_STATE = {"units": (), "target": None, "target_s": -1e9,
-                "target_seq": -1, "regions": None, "region_version": -1}
+# 军团不能三路同时开打。打哪一路不写死：每路抽一组特征，线性权重从实战
+# 结果在线学习（消灭/损失血量做奖励），权重存 rl/runs/front_policy.json。
+_FRONT_STATE = {"units": (), "target": None, "regions": None,
+                "region_version": -1}
 _FRONT_CLUSTER_CELLS = 18.0
-_FRONT_HOLD_S = 60.0
-_FRONT_HOLD_DECISIONS = 30
+# 一次“选路”的评估窗口：到点按这一路掉了多少血、自己掉了多少血更新权重。
+_FRONT_HORIZON_S = 90.0
+_FRONT_HORIZON_DECISIONS = 45
+_FRONT_LR = 0.03
+_FRONT_FEATURES = 8
+_FRONT_LEARN = {"weights": None, "baseline": 0.0, "updates": 0,
+                "pending": None, "dbg_s": -1e9}
 
 
 def _enemy_fronts(enemies, cluster_cells=_FRONT_CLUSTER_CELLS):
@@ -6922,52 +6926,202 @@ def _front_centre(units):
             sum(float(unit.point.y) for unit in units) / len(units))
 
 
-def _easiest_front(own, enemies):
-    """多路敌人时选一路最容易的：陆军可达 > 守兵少 > 距离近。
+def _front_features(centre, units, own, rows, width, height):
+    """一路敌人的可观察特征（全部 0~1，权重由在线学习决定大小和符号）。"""
+    own_mobile = [unit for unit in own or ()
+                  if not getattr(unit, "building", False)]
+    own_hp = sum(float(getattr(unit, "hp", 0) or 0) for unit in own_mobile)
+    cx, cy = _front_centre(units)
+    combat = [unit for unit in units if not getattr(unit, "building", False)]
+    buildings = [unit for unit in units if getattr(unit, "building", False)]
+    enemy_hp = sum(float(getattr(unit, "hp", 0) or 0) for unit in units)
+    air = sum(1 for unit in combat if _unit_is_air(unit))
+    diag = max(1.0, math.hypot(width, height))
+    distance = diag
+    if centre is not None:
+        distance = math.hypot(cx - centre.point.x, cy - centre.point.y)
+    near = 0
+    if own_mobile:
+        near = sum(
+            1 for unit in own_mobile
+            if getattr(unit, "point", None) is not None
+            and (float(unit.point.x) - cx) ** 2
+            + (float(unit.point.y) - cy) ** 2 <= 20.0 ** 2)
+    turrets = sum(1 for unit in buildings
+                  if "turret" in str(getattr(unit, "type", "") or "").lower())
+    reachable = _front_land_reachable(centre, units, rows, width, height)
+    return (
+        1.0 if reachable else 0.0,
+        min(1.0, len(combat) / max(1.0, len(own_mobile) + 1.0)),
+        min(1.0, len(buildings) / 3.0),
+        min(1.0, distance / diag),
+        min(1.0, enemy_hp / max(1.0, own_hp + 1.0)),
+        min(1.0, air / max(1.0, len(combat))),
+        min(1.0, near / max(1.0, len(own_mobile))),
+        1.0 if distance <= 24.0 else 0.0,
+    )
 
-    只有一路时不返回（沿用原来的整体目标逻辑）。
+
+def _front_policy_path():
+    import os
+
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(root, "rl", "runs", "front_policy.json")
+
+
+def _front_weights():
+    if _FRONT_LEARN["weights"] is not None:
+        return _FRONT_LEARN["weights"]
+    import json
+
+    weights = [0.0] * _FRONT_FEATURES
+    try:
+        with open(_front_policy_path(), "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        raw = data.get("weights")
+        if isinstance(raw, list) and len(raw) == _FRONT_FEATURES:
+            weights = [float(value) for value in raw]
+        _FRONT_LEARN["baseline"] = float(data.get("baseline", 0.0))
+        _FRONT_LEARN["updates"] = int(data.get("updates", 0))
+    except (OSError, ValueError, TypeError):
+        pass
+    _FRONT_LEARN["weights"] = weights
+    return weights
+
+
+def _front_save():
+    import json
+
+    try:
+        with open(_front_policy_path(), "w", encoding="utf-8") as handle:
+            json.dump({
+                "features": ["reachable", "combat_ratio", "buildings",
+                             "distance", "enemy_hp_ratio", "air_ratio",
+                             "own_near_ratio", "near_base"],
+                "weights": [round(value, 5) for value in _front_weights()],
+                "baseline": round(float(_FRONT_LEARN["baseline"]), 5),
+                "updates": int(_FRONT_LEARN["updates"]),
+            }, handle, ensure_ascii=False)
+    except OSError:
+        pass
+
+
+def _front_pick(feature_rows):
+    """按学到的权重抽一路；更新次数少时保留探索。"""
+    import random
+
+    weights = _front_weights()
+    scores = [sum(w * f for w, f in zip(weights, row)) for row in feature_rows]
+    updates = int(_FRONT_LEARN["updates"])
+    explore = max(0.05, 0.5 / (1.0 + updates / 8.0))
+    if random.random() < explore:
+        return random.randrange(len(feature_rows))
+    return max(range(len(scores)), key=lambda i: scores[i])
+
+
+def _front_hp_map(units):
+    return {int(unit.unit_id): float(getattr(unit, "hp", 0) or 0)
+            for unit in units or () if getattr(unit, "unit_id", None) is not None}
+
+
+def _front_window_done(pending, now, seq):
+    if now > 0.0:
+        return now - pending["start_s"] >= _FRONT_HORIZON_S
+    return seq - pending["start_seq"] >= _FRONT_HORIZON_DECISIONS
+
+
+def _front_finish(own, enemies, now):
+    """窗口结束：按这一路敌方掉血和己方损失更新权重。"""
+    pending = _FRONT_LEARN.get("pending")
+    if pending is None:
+        return
+    _FRONT_LEARN["pending"] = None
+    enemy_now = _front_hp_map(enemies)
+    own_now = _front_hp_map([unit for unit in own or ()
+                             if not getattr(unit, "building", False)])
+    enemy_lost = sum(max(0.0, hp - enemy_now.get(unit_id, 0.0))
+                     for unit_id, hp in pending["enemy_hp"].items())
+    own_lost = sum(max(0.0, hp - own_now.get(unit_id, 0.0))
+                   for unit_id, hp in pending["own_hp"].items())
+    scale = max(1.0, pending["enemy_total"] + pending["own_total"])
+    reward = max(-2.0, min(2.0, (enemy_lost - own_lost) / scale))
+    baseline = float(_FRONT_LEARN["baseline"])
+    advantage = reward - baseline
+    _FRONT_LEARN["baseline"] = baseline * 0.95 + reward * 0.05
+    weights = _front_weights()
+    for i, value in enumerate(pending["features"]):
+        weights[i] += _FRONT_LR * advantage * value
+    _FRONT_LEARN["updates"] = int(_FRONT_LEARN["updates"]) + 1
+    _front_save()
+    if now - float(_FRONT_LEARN["dbg_s"]) >= 500.0:
+        _FRONT_LEARN["dbg_s"] = now
+        print(f"front-learn t={now:.0f} updates={_FRONT_LEARN['updates']} "
+              f"reward={reward:+.3f} weights="
+              f"[{', '.join(f'{w:+.2f}' for w in weights)}]", flush=True)
+
+
+def _front_match(fronts, centre):
+    best = None
+    for units in fronts:
+        cx, cy = _front_centre(units)
+        distance = (cx - centre[0]) ** 2 + (cy - centre[1]) ** 2
+        if distance <= _FRONT_CLUSTER_CELLS ** 2 and (
+                best is None or distance < best[0]):
+            best = (distance, units)
+    return best[1] if best else None
+
+
+def _learned_front(own, enemies):
+    """多路敌人时选一路推进；只有一路时返回 None（沿用整体目标逻辑）。
+
+    选择不是固定规则：每路特征过线性权重，权重用实战掉血/损失在线更新。
     """
-    fronts = _enemy_fronts(enemies)
-    if len(fronts) < 2:
-        _FRONT_STATE["target"] = None
-        _FRONT_STATE["target_seq"] = -1
-        return None
     centre = _own_command_center(own)
     rows = _MAP_STATE.get("rows")
     width = int(_MAP_STATE.get("width") or 0)
     height = int(_MAP_STATE.get("height") or 0)
     now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
     seq = int(_MAP_STATE.get("seq", 0))
-    held = _FRONT_STATE.get("target")
-    held_s = float(_FRONT_STATE.get("target_s", -1e9))
-    held_seq = int(_FRONT_STATE.get("target_seq", -1))
-    if held is not None:
-        if now > 0.0:
-            sticky = 0.0 <= now - held_s < _FRONT_HOLD_S
+    fronts = _enemy_fronts(enemies)
+    pending = _FRONT_LEARN.get("pending")
+    if pending is not None:
+        if _front_window_done(pending, now, seq):
+            _front_finish(own, enemies, now)
         else:
-            sticky = 0 <= seq - held_seq < _FRONT_HOLD_DECISIONS
-        if sticky:
-            for units in fronts:
-                cx, cy = _front_centre(units)
-                if ((cx - held[0]) ** 2 + (cy - held[1]) ** 2
-                        <= _FRONT_CLUSTER_CELLS ** 2):
-                    return units
-    best = None
-    for units in fronts:
-        cx, cy = _front_centre(units)
-        combat = sum(2 if getattr(unit, "building", False) else 1
-                     for unit in units)
-        distance = 0.0
-        if centre is not None:
-            distance = math.hypot(cx - centre.point.x, cy - centre.point.y)
-        reachable = _front_land_reachable(centre, units, rows, width, height)
-        score = (0 if reachable else 1, combat, distance)
-        if best is None or score < best[0]:
-            best = (score, units)
-    units = best[1]
+            held = _front_match(fronts, pending["centre"])
+            if held is not None:
+                _FRONT_STATE["target"] = pending["centre"]
+                return held
+            _front_finish(own, enemies, now)
+    if len(fronts) < 2:
+        _FRONT_STATE["target"] = None
+        return None
+    feature_rows = [
+        _front_features(centre, units, own, rows, width, height)
+        for units in fronts
+    ]
+    index = _front_pick(feature_rows)
+    units = fronts[index]
     _FRONT_STATE["target"] = _front_centre(units)
-    _FRONT_STATE["target_s"] = now
-    _FRONT_STATE["target_seq"] = seq
+    _FRONT_LEARN["pending"] = {
+        "features": feature_rows[index],
+        "centre": _FRONT_STATE["target"],
+        "enemy_hp": _front_hp_map(units),
+        "own_hp": _front_hp_map([unit for unit in own or ()
+                                 if not getattr(unit, "building", False)]),
+        "enemy_total": sum(float(getattr(unit, "hp", 0) or 0)
+                           for unit in units),
+        "own_total": sum(float(getattr(unit, "hp", 0) or 0)
+                         for unit in own or ()
+                         if not getattr(unit, "building", False)),
+        "start_s": now,
+        "start_seq": seq,
+    }
+    if now - float(_FRONT_LEARN["dbg_s"]) >= 500.0:
+        _FRONT_LEARN["dbg_s"] = now
+        print(f"front-pick t={now:.0f} fronts={len(fronts)} pick={index} "
+              f"features=[{', '.join(f'{v:.2f}' for v in feature_rows[index])}] "
+              f"updates={_FRONT_LEARN['updates']}", flush=True)
     return units
 
 
