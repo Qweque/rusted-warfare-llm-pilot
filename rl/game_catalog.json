@@ -1,0 +1,6768 @@
+{
+ "sources": {
+  "game_dir": "D:/SteamLibrary/steamapps/common/Rusted Warfare",
+  "decompiled": "CFR 0.152 of game-lib.jar (scan copy, not repo)",
+  "translations": "assets/translations/Strings.properties",
+  "unit_inis": "assets/units/**/*.ini",
+  "observed": "182 recorded sessions under rl/runs/**/session-*.jsonl"
+ },
+ "units": [
+  {
+   "name": "NULL",
+   "file": "assets/units/mechs_large/mech_large_common.ini",
+   "display_key": "NULL",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "NULL",
+   "description": ""
+  },
+  {
+   "name": "NULL",
+   "file": "assets/units/mechs_large/mech_med_common.ini",
+   "display_key": "NULL",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "NULL",
+   "description": ""
+  },
+  {
+   "name": "NULL",
+   "file": "assets/units/mechs_small/mechs_small_common.ini",
+   "display_key": "NULL",
+   "price": null,
+   "hp": null,
+   "tech": 1.0,
+   "build_speed": 0.0025,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.8,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactory",
+     "pos": 1.5,
+     "tech": null
+    },
+    {
+     "name": "mechFactoryT2",
+     "pos": 1.5,
+     "tech": null
+    }
+   ],
+   "display": "NULL",
+   "description": ""
+  },
+  {
+   "name": "aaBeamGunship",
+   "file": "assets/units/aa_beam_gunship/aa_beam_gunship.ini",
+   "display_key": "aaBeamGunship",
+   "price": 6000.0,
+   "hp": 2500.0,
+   "tech": 2.0,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.0,
+   "attack_range": 280.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "AA Beam Gunship",
+   "description": "[[Anti-air particle-beam weapon]] [[Beam weak vs shields]] [[Can not attack land]] [[Slow speed unless using afterburner]]"
+  },
+  {
+   "name": "aaBeamGunship_afterburn",
+   "file": "assets/units/aa_beam_gunship/aa_beam_gunship_afterburn.ini",
+   "display_key": "aaBeamGunship_afterburn",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "aa_beam_gunship.ini",
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 2.3,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "IGNORE",
+     "pos": null,
+     "tech": null
+    }
+   ],
+   "display": "aaBeamGunship_afterburn",
+   "description": ""
+  },
+  {
+   "name": "antiAirTurretFlak",
+   "file": "assets/units/turrets/turret_antiair_flakgun.ini",
+   "display_key": "antiAirTurretFlak",
+   "price": 4600.0,
+   "hp": 2200.0,
+   "tech": 1.0,
+   "build_speed": 0.0008,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 200.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": 0.2,
+   "ai_none_in_base": 0.15,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-air Flak",
+   "description": "[[Attacks air units with area affect]] [[Short range]]"
+  },
+  {
+   "name": "antiNukeLauncherC",
+   "file": "assets/units/nukes/antinuke_launcher.ini",
+   "display_key": "AntiNukeLaucher",
+   "price": 15000.0,
+   "hp": 2800.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": true,
+   "copy_from": null,
+   "override": "AntiNukeLaucher",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 9999.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": 0.01,
+   "ai_none_in_base": 0.04,
+   "ai_none_global": 0.1,
+   "ai_max_each_base": 1.0,
+   "ai_max_global": 2.0,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-Nuke Defence",
+   "description": "[[Intercepts nuclear missiles fired from Nuke Launcher.]] [[Requires missiles to be built]]"
+  },
+  {
+   "name": "bomber",
+   "file": "assets/units/bomber/bomber.ini",
+   "display_key": "bomber",
+   "price": 4000.0,
+   "hp": 3000.0,
+   "tech": 2.0,
+   "build_speed": 0.00025,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 0.85,
+   "attack_range": 45.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Bomber",
+   "description": "[[Very heavily armored but slow]] [[Needs to recharge after dropping bombs]] [[Light anti-sub attack]]"
+  },
+  {
+   "name": "bugBee",
+   "file": "assets/units/classic_bugs/bug_bee/bug_bee.ini",
+   "display_key": "bugBee",
+   "price": 700.0,
+   "hp": 200.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.3,
+   "attack_range": 9.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 4.0,
+     "tech": null
+    }
+   ],
+   "display": "bugBee",
+   "description": ""
+  },
+  {
+   "name": "bugExtractor",
+   "file": "assets/units/classic_bugs/bug_extractor/bug_extractor.ini",
+   "display_key": "bugExtractor",
+   "price": 1200.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.6,
+   "ai_none_in_base": null,
+   "ai_none_global": 0.3,
+   "ai_max_each_base": 4.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugExtractor",
+   "description": ""
+  },
+  {
+   "name": "bugExtractorT2",
+   "file": "assets/units/classic_bugs/bug_extractor/bug_extractorT2.ini",
+   "display_key": "bugExtractorT2",
+   "price": 2000.0,
+   "hp": 1600.0,
+   "tech": 2.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "bug_extractor.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugExtractorT2",
+   "description": ""
+  },
+  {
+   "name": "bugFly",
+   "file": "assets/units/classic_bugs/bug_fly/bug_fly.ini",
+   "display_key": "bugFly",
+   "price": 400.0,
+   "hp": 160.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.4,
+   "attack_range": 9.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "bugExtractor",
+     "pos": 1.0
+    },
+    {
+     "name": "bugNest",
+     "pos": 2.0
+    },
+    {
+     "name": "bugGenerator",
+     "pos": 3.0
+    },
+    {
+     "name": "bugTurret",
+     "pos": 4.0
+    }
+   ],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "bugFly",
+   "description": ""
+  },
+  {
+   "name": "bugGenerator",
+   "file": "assets/units/classic_bugs/bug_generator/bug_generator.ini",
+   "display_key": "bugGenerator",
+   "price": 1000.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.2,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugGenerator",
+   "description": ""
+  },
+  {
+   "name": "bugGeneratorN",
+   "file": "assets/units/bug_base/bug_generator/bug_generator.ini",
+   "display_key": "bugGeneratorN",
+   "price": 4000.0,
+   "hp": 600.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.5,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": 0.2,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugGeneratorN",
+   "description": ""
+  },
+  {
+   "name": "bugGeneratorNT2",
+   "file": "assets/units/bug_base/bug_generator/bug_generatorT2.ini",
+   "display_key": "bugGeneratorNT2",
+   "price": 16000.0,
+   "hp": 1200.0,
+   "tech": 2.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.3,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": 0.2,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugGeneratorNT2",
+   "description": ""
+  },
+  {
+   "name": "bugGeneratorT2",
+   "file": "assets/units/classic_bugs/bug_generator/bug_generatorT2.ini",
+   "display_key": "bugGeneratorT2",
+   "price": 2000.0,
+   "hp": 1600.0,
+   "tech": 2.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "bug_generator.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugGeneratorT2",
+   "description": ""
+  },
+  {
+   "name": "bugMelee",
+   "file": "assets/units/classic_bugs/bug_melee/bug_melee.ini",
+   "display_key": "bugMelee",
+   "price": 300.0,
+   "hp": 150.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.5,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "bugMelee",
+   "description": ""
+  },
+  {
+   "name": "bugMeleeLarge",
+   "file": "assets/units/classic_bugs/bug_melee/bug_melee_large.ini",
+   "display_key": "bugMeleeLarge",
+   "price": 1200.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": "bug_melee.ini",
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.7,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "None",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "bugMeleeLarge",
+   "description": ""
+  },
+  {
+   "name": "bugMeleeSmall",
+   "file": "assets/units/classic_bugs/bug_melee/bug_melee_small.ini",
+   "display_key": "bugMeleeSmall",
+   "price": 200.0,
+   "hp": 80.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": "bug_melee.ini",
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.4,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "None",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "bugMeleeSmall",
+   "description": ""
+  },
+  {
+   "name": "bugMeleeT31",
+   "file": "assets/units/bug_melee/bug_melee_t31.ini",
+   "display_key": "bugMeleeT31",
+   "price": 21000.0,
+   "hp": 6000.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": 1.4,
+   "attack_range": 15.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "None",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "bugMeleeT31",
+   "description": ""
+  },
+  {
+   "name": "bugNest",
+   "file": "assets/units/classic_bugs/bug_nest/bug_nest.ini",
+   "display_key": "bugNest",
+   "price": 600.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.2,
+   "ai_none_in_base": 0.5,
+   "ai_none_global": null,
+   "ai_max_each_base": 2.0,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "setRally",
+     "pos": 1.0
+    }
+   ],
+   "built_from": [],
+   "display": "bugNest",
+   "description": ""
+  },
+  {
+   "name": "bugPickup",
+   "file": "assets/units/classic_bugs/bugs/bug_pickup.ini",
+   "display_key": "bugPickup",
+   "price": 600.0,
+   "hp": 450.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.8,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 3.0,
+     "tech": null
+    }
+   ],
+   "display": "bugPickup",
+   "description": ""
+  },
+  {
+   "name": "bugRanged",
+   "file": "assets/units/classic_bugs/bug_ranged/bug_ranged.ini",
+   "display_key": "bugRanged",
+   "price": 650.0,
+   "hp": 380.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.1,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 3.0,
+     "tech": null
+    }
+   ],
+   "display": "bugRanged",
+   "description": ""
+  },
+  {
+   "name": "bugRangedT2",
+   "file": "assets/units/classic_bugs/bugs_t2/bug_ranged_t2.ini",
+   "display_key": "bugRangedT2",
+   "price": 7000.0,
+   "hp": 2000.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": 1.1,
+   "attack_range": 270.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "bugRangedT2",
+   "description": ""
+  },
+  {
+   "name": "bugSpore",
+   "file": "assets/units/classic_bugs/bug_spore/bug_spore.ini",
+   "display_key": "bugSpore",
+   "price": 100.0,
+   "hp": 160.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.4,
+   "attack_range": 9.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "bugExtractor",
+     "pos": 1.0
+    },
+    {
+     "name": "bugNest",
+     "pos": 2.0
+    },
+    {
+     "name": "bugGenerator",
+     "pos": 3.0
+    },
+    {
+     "name": "bugTurret",
+     "pos": 4.0
+    }
+   ],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 1.0,
+     "tech": null
+    }
+   ],
+   "display": "bugSpore",
+   "description": ""
+  },
+  {
+   "name": "bugTurret",
+   "file": "assets/units/classic_bugs/bug_turret/bug_turret.ini",
+   "display_key": "bugTurret",
+   "price": 1000.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 210.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": 0.2,
+   "ai_none_in_base": 0.15,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "bugTurret",
+   "description": ""
+  },
+  {
+   "name": "bugWasp",
+   "file": "assets/units/classic_bugs/bugs/bug_wasp.ini",
+   "display_key": "bugWasp",
+   "price": 800.0,
+   "hp": 250.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.9,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "bugNest",
+     "pos": 3.0,
+     "tech": null
+    }
+   ],
+   "display": "bugWasp",
+   "description": ""
+  },
+  {
+   "name": "c_amphibiousJet",
+   "file": "assets/units/amphibious_jet/amphibious_jet.ini",
+   "display_key": "c_amphibiousJet",
+   "price": 1800.0,
+   "hp": 530.0,
+   "tech": 2.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.0,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "c_amphibiousJet",
+   "description": ""
+  },
+  {
+   "name": "c_amphibiousJet_transition",
+   "file": "assets/units/amphibious_jet/amphibious_jet_transition.ini",
+   "display_key": "c_amphibiousJet_transition",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "amphibious_jet.ini",
+   "override": "NONE",
+   "movement": "AIR",
+   "move_speed": 0.0,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "c_amphibiousJet_transition",
+   "description": ""
+  },
+  {
+   "name": "c_amphibiousJet_underwater",
+   "file": "assets/units/amphibious_jet/amphibious_jet_underwater.ini",
+   "display_key": "c_amphibiousJet_underwater",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "amphibious_jet.ini",
+   "override": "NONE",
+   "movement": "WATER",
+   "move_speed": 0.4,
+   "attack_range": 100.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "c_amphibiousJet_underwater",
+   "description": ""
+  },
+  {
+   "name": "c_antiAirTurret",
+   "file": "assets/units/turrets/turret_antiair.ini",
+   "display_key": "antiAirTurret",
+   "price": 600.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.0008,
+   "is_building": true,
+   "copy_from": null,
+   "override": "antiAirTurret",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 250.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": 0.22,
+   "ai_none_in_base": 0.17,
+   "ai_none_global": null,
+   "ai_max_each_base": 3.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-air Turret",
+   "description": "[[Attacks air units.]] [[Upgradable]]"
+  },
+  {
+   "name": "c_antiAirTurretT2",
+   "file": "assets/units/turrets/turret_antiair_t2.ini",
+   "display_key": "antiAirTurretT2",
+   "price": 1800.0,
+   "hp": 1400.0,
+   "tech": 1.0,
+   "build_speed": 0.0008,
+   "is_building": true,
+   "copy_from": null,
+   "override": "antiAirTurretT2",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 320.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": 0.2,
+   "ai_none_in_base": 0.15,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-air T2",
+   "description": "[[Attacks air units.]]"
+  },
+  {
+   "name": "c_antiAirTurretT3",
+   "file": "assets/units/turrets/turret_antiair_t3.ini",
+   "display_key": "antiAirTurretT3",
+   "price": 12800.0,
+   "hp": 3900.0,
+   "tech": 1.0,
+   "build_speed": 0.0008,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 400.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": 0.2,
+   "ai_none_in_base": 0.15,
+   "ai_none_global": null,
+   "ai_max_each_base": 5.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-air T3",
+   "description": "[[Attacks air units]] [[Long range]]"
+  },
+  {
+   "name": "c_artillery",
+   "file": "assets/units/tanks/artillery.ini",
+   "display_key": "artillery",
+   "price": 900.0,
+   "hp": 140.0,
+   "tech": 1.0,
+   "build_speed": 0.0014,
+   "is_building": false,
+   "copy_from": null,
+   "override": "artillery",
+   "movement": "LAND",
+   "move_speed": 0.9,
+   "attack_range": 290.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Artillery",
+   "description": "[[Can attack ground only]]  [[Long range]]"
+  },
+  {
+   "name": "c_experimentalTank",
+   "file": "assets/units/experimental_tank/experimental_tank.ini",
+   "display_key": "experimentalTank",
+   "price": 14000.0,
+   "hp": 6000.0,
+   "tech": 2.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": "experimentalTank",
+   "movement": "LAND",
+   "move_speed": 0.3,
+   "attack_range": 310.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Experimental Tank",
+   "description": "[[Very heavily armed]] [[Quad cannons]] [[Can attack ground]]  [[Light air attack]]"
+  },
+  {
+   "name": "c_helicopter",
+   "file": "assets/units/helicopter/helicopter.ini",
+   "display_key": "helicopter",
+   "price": 700.0,
+   "hp": 150.0,
+   "tech": 1.0,
+   "build_speed": 0.0012,
+   "is_building": false,
+   "copy_from": null,
+   "override": "helicopter",
+   "movement": "AIR",
+   "move_speed": 1.8,
+   "attack_range": 130.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 3.0,
+     "tech": null
+    }
+   ],
+   "display": "Helicopter",
+   "description": "[[Not cost-effective in direct combat.]] [[Can attack ground and air.]]"
+  },
+  {
+   "name": "c_interceptor",
+   "file": "assets/units/interceptor/interceptor.ini",
+   "display_key": "airShip",
+   "price": 600.0,
+   "hp": 250.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": "airShip",
+   "movement": "AIR",
+   "move_speed": 2.4,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "Interceptor",
+   "description": "[[Fast]] [[Can attack air only]]"
+  },
+  {
+   "name": "c_laserTank",
+   "file": "assets/units/laser_tank/laser_tank.ini",
+   "display_key": "laserTank",
+   "price": 1600.0,
+   "hp": 400.0,
+   "tech": 2.0,
+   "build_speed": 0.0013,
+   "is_building": false,
+   "copy_from": null,
+   "override": "laserTank",
+   "movement": "LAND",
+   "move_speed": 0.6,
+   "attack_range": 190.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Laser Tank",
+   "description": "[[Can attack ground and air.]]  [[Weak vs multiple units]]  [[Powerful single shot, slow recharge]]"
+  },
+  {
+   "name": "c_mammothTank",
+   "file": "assets/units/mammoth_tank/mammoth_tank.ini",
+   "display_key": "mammothTank",
+   "price": 3900.0,
+   "hp": 2600.0,
+   "tech": 2.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": null,
+   "override": "mammothTank",
+   "movement": "LAND",
+   "move_speed": 0.6,
+   "attack_range": 190.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "landFactory",
+     "pos": 8.0,
+     "tech": null
+    }
+   ],
+   "display": "Mammoth Tank",
+   "description": "[[Heavily armed]] [[Attacks ground with lightning]] [[Lightning weak vs grounded buildings, strong vs shields]]"
+  },
+  {
+   "name": "c_tank",
+   "file": "assets/units/tanks/tank.ini",
+   "display_key": "tank",
+   "price": 350.0,
+   "hp": 210.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": "tank",
+   "movement": "LAND",
+   "move_speed": 1.1,
+   "attack_range": 130.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Tank",
+   "description": "[[Can attack ground only]] [[Fast but low health]]"
+  },
+  {
+   "name": "c_turret_t1",
+   "file": "assets/units/turrets/turret_t1.ini",
+   "display_key": "turret",
+   "price": 500.0,
+   "hp": 700.0,
+   "tech": 1.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": "turret",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 165.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Turret",
+   "description": "[[Attacks ground units.]] [[Upgradable]]"
+  },
+  {
+   "name": "c_turret_t1_artillery",
+   "file": "assets/units/turrets/turret_t1_artillery.ini",
+   "display_key": "turret_artillery",
+   "price": 2100.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": "turret_artillery",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 350.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Artillery",
+   "description": "[[Long range]] [[Slow firing speed]]"
+  },
+  {
+   "name": "c_turret_t1_lightning",
+   "file": "assets/units/turrets/turret_t1_lightning.ini",
+   "display_key": "turret_lightning",
+   "price": 2700.0,
+   "hp": 1500.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Lightning",
+   "description": "[[Lightning Turret]] [[Attacks ground with lightning]] [[Weak vs grounded buildings]] [[Strong vs shields]]"
+  },
+  {
+   "name": "c_turret_t2_artillery",
+   "file": "assets/units/turrets/turret_t2_artillery.ini",
+   "display_key": "turret_artilleryT2",
+   "price": 11100.0,
+   "hp": 1800.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 460.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Artillery T2",
+   "description": "[[Extra long range]] [[Slow firing speed]]"
+  },
+  {
+   "name": "c_turret_t2_flame",
+   "file": "assets/units/turrets/turret_t2_flame.ini",
+   "display_key": "turret_flamethrower",
+   "price": 1200.0,
+   "hp": 1600.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": "turret_flamethrower",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 155.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Flamethrower",
+   "description": "[[Short range area affect]] [[Self-repair]]"
+  },
+  {
+   "name": "c_turret_t2_gun",
+   "file": "assets/units/turrets/turret_t2_gun.ini",
+   "display_key": "turretT2",
+   "price": 1500.0,
+   "hp": 1100.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": "turretT2",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 185.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Turret T2",
+   "description": "[[Attacks ground units.]]"
+  },
+  {
+   "name": "c_turret_t2_lightning",
+   "file": "assets/units/turrets/turret_t2_lightning.ini",
+   "display_key": "turret_lightningT2",
+   "price": 10700.0,
+   "hp": 2700.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 250.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Lightning T2",
+   "description": "[[Lightning T2 Turret]] [[Attacks ground with lightning]] [[Weak vs grounded buildings]] [[Strong vs shields]]"
+  },
+  {
+   "name": "c_turret_t3_gun",
+   "file": "assets/units/turrets/turret_t3_gun.ini",
+   "display_key": "turretT3",
+   "price": 12500.0,
+   "hp": 3900.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": "turret_common_land.ini",
+   "override": "turretT3",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 320.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": 0.22,
+   "ai_none_in_base": 0.17,
+   "ai_none_global": null,
+   "ai_max_each_base": 3.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Turret T3",
+   "description": "[[Attacks ground units.]]"
+  },
+  {
+   "name": "combatEngineer",
+   "file": "assets/units/combat_engineer/combat_engineer.ini",
+   "display_key": "combatEngineer",
+   "price": 3500.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.0005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "HOVER",
+   "move_speed": 1.0,
+   "attack_range": 170.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "landFactory",
+     "pos": 6.0,
+     "tech": null
+    },
+    {
+     "name": "experimentalLandFactory",
+     "pos": 0.9,
+     "tech": null
+    }
+   ],
+   "display": "Combat Engineer",
+   "description": "[[Builds some units and T2 buildings]] [[Heavily armored with land attack]] [[Sub attack while hovering over water]] [[Self repair with built-in Fabricator]] [[Able to move over water]]"
+  },
+  {
+   "name": "creditsCrates",
+   "file": "assets/units/resource_deposits/creditsCrate.ini",
+   "display_key": "creditsCrates",
+   "price": 800.0,
+   "hp": 1800.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 0.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Credits crate",
+   "description": "[[Can be reclaimed for credits]]"
+  },
+  {
+   "name": "crystal_mid",
+   "file": "assets/units/resource_deposits/crystal_mid.ini",
+   "display_key": "crystal_mid",
+   "price": 5000.0,
+   "hp": 1800.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 0.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "crystal_mid",
+   "description": ""
+  },
+  {
+   "name": "custom_tank",
+   "file": "assets/units/test_tank/tank.ini",
+   "display_key": "custom_tank",
+   "price": 350.0,
+   "hp": 210.0,
+   "tech": 1.0,
+   "build_speed": 0.0025,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 1.1,
+   "attack_range": 130.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "custom_tank",
+   "description": ""
+  },
+  {
+   "name": "example_faction_picker",
+   "file": "assets/units/miscellaneous/example_faction_picker.ini",
+   "display_key": "example_faction_picker",
+   "price": 500.0,
+   "hp": 2000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "example_faction_picker",
+   "description": ""
+  },
+  {
+   "name": "experiementalCarrier",
+   "file": "assets/units/experimental_carrier/Experiemental_carrier.ini",
+   "display_key": "experiementalCarrier",
+   "price": 30000.0,
+   "hp": 6000.0,
+   "tech": 2.0,
+   "build_speed": 0.00026,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.5,
+   "attack_range": 290.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "lightGunship, helicopter, airShip, dropShip, gunShip, amphibiousJet, bomber, missileAirship, heavyInterceptor",
+     "pos": null
+    }
+   ],
+   "built_from": [
+    {
+     "name": "SeaFactory",
+     "pos": 10.0,
+     "tech": null
+    }
+   ],
+   "display": "Carrier",
+   "description": "[[Heavily armed and armored]] [[Builds air units (at x2 speed)]] [[Laser defence & repairbay]] [[Anti-air]] [[Built-in Fabricator]] [[Can build anti-nuke missiles ]] [[Goes nuclear on death (if nukes are enabled)]]"
+  },
+  {
+   "name": "experimentalDropship",
+   "file": "assets/units/experimental_dropship/experimental_dropship.ini",
+   "display_key": "experimentalDropship",
+   "price": 30000.0,
+   "hp": 8000.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.1,
+   "attack_range": 210.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "builder, scout",
+     "pos": 1.0
+    },
+    {
+     "name": "combatEngineer",
+     "pos": 1.0
+    },
+    {
+     "name": "tank, hoverTank",
+     "pos": 2.0
+    },
+    {
+     "name": "heavyTank, plasmaTank, mammothTank, missileTank",
+     "pos": 3.0
+    },
+    {
+     "name": "laserTank",
+     "pos": 4.0
+    }
+   ],
+   "built_from": [
+    {
+     "name": "experimentalLandFactory",
+     "pos": 5.0,
+     "tech": null
+    }
+   ],
+   "display": "Flying Fortress",
+   "description": "[[Transports units]] [[Builds units]] [[Anti-air]] [[Ground attack while landed]] [[Self repair with built-in Fabricator]]"
+  },
+  {
+   "name": "experimentalGunship",
+   "file": "assets/units/experimental_gunship/experimental_gunship.ini",
+   "display_key": "experimentalGunship",
+   "price": 140000.0,
+   "hp": 8000.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "HOVER",
+   "move_speed": 0.4,
+   "attack_range": 320.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Support Hovertank",
+   "description": "[[Builds units]] [[Land and air attack]] [[Anti-nuke defence]] [[Can add blink module]] [[Can transport units]] [[Built-in fabricator]] [[Deploy for extra range, shield and nano]]"
+  },
+  {
+   "name": "experimentalGunshipLanded",
+   "file": "assets/units/experimental_gunship/experimental_gunship_landed.ini",
+   "display_key": "experimentalGunshipLanded",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "experimental_gunship.ini",
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 390.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "experimentalGunshipLanded",
+   "description": ""
+  },
+  {
+   "name": "experimentalSpider",
+   "file": "assets/units/experimental_spider/experimental_spider.ini",
+   "display_key": "experimentalSpider",
+   "price": 70000.0,
+   "hp": 10000.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 0.5,
+   "attack_range": 290.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "experimentalLandFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Experimental Spider",
+   "description": "[[Very heavily armored but slow]] [[Can build units and buildings]] [[Auto repairs nearby units]] [[Laser defence]] [[Can move over water]] [[Built-in Fabricator]] [[Goes nuclear on death (if nukes are enabled)]]"
+  },
+  {
+   "name": "extractorT1",
+   "file": "assets/units/extractor/extractor.ini",
+   "display_key": "extractor",
+   "price": 700.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "extractor_common.ini",
+   "override": "extractor",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Extractor",
+   "description": "[[Generates credits.]]  [[Can only be built on resource pools.]] [[Upgradable to T3]]"
+  },
+  {
+   "name": "extractorT2",
+   "file": "assets/units/extractor/extractorT2.ini",
+   "display_key": "extractor",
+   "price": 2100.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "extractor_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Extractor",
+   "description": "[[Generates credits.]]  [[Can only be built on resource pools.]] [[Upgradable to T3]]"
+  },
+  {
+   "name": "extractorT3",
+   "file": "assets/units/extractor/extractorT3.ini",
+   "display_key": "extractor",
+   "price": 6100.0,
+   "hp": 2000.0,
+   "tech": 3.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "extractor_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Extractor",
+   "description": "[[Generates credits.]]  [[Can only be built on resource pools.]] [[Upgradable to T3]]"
+  },
+  {
+   "name": "extractorT3_overclocked",
+   "file": "assets/units/extractor/extractorT3_overclocked.ini",
+   "display_key": "extractor",
+   "price": 14100.0,
+   "hp": 1100.0,
+   "tech": 3.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "extractor_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Extractor",
+   "description": "[[Generates credits.]]  [[Can only be built on resource pools.]] [[Upgradable to T3]]"
+  },
+  {
+   "name": "extractorT3_reinforced",
+   "file": "assets/units/extractor/extractorT3_reinforced.ini",
+   "display_key": "extractor",
+   "price": 10100.0,
+   "hp": 4700.0,
+   "tech": 3.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": "extractor_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Extractor",
+   "description": "[[Generates credits.]]  [[Can only be built on resource pools.]] [[Upgradable to T3]]"
+  },
+  {
+   "name": "fabricatorT1",
+   "file": "assets/units/fabricator/fabricatorT1.ini",
+   "display_key": "fabricator",
+   "price": 2200.0,
+   "hp": 500.0,
+   "tech": 1.0,
+   "build_speed": 0.0005,
+   "is_building": true,
+   "copy_from": null,
+   "override": "fabricator",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 0.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.03,
+   "ai_none_in_base": 0.04,
+   "ai_none_global": 0.1,
+   "ai_max_each_base": 1.0,
+   "ai_max_global": 5.0,
+   "builds": [],
+   "built_from": [],
+   "display": "Fabricator",
+   "description": "[[Generates credits 4 times slower than extractors.]] [[Upgradable]]"
+  },
+  {
+   "name": "fabricatorT2",
+   "file": "assets/units/fabricator/fabricatorT2.ini",
+   "display_key": "fabricator",
+   "price": 6600.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.0004,
+   "is_building": false,
+   "copy_from": "fabricatorT1.ini",
+   "override": "NONE",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Fabricator",
+   "description": "[[Generates credits 4 times slower than extractors.]] [[Upgradable]]"
+  },
+  {
+   "name": "fabricatorT3",
+   "file": "assets/units/fabricator/fabricatorT3.ini",
+   "display_key": "fabricator",
+   "price": 14100.0,
+   "hp": 2200.0,
+   "tech": 2.0,
+   "build_speed": 0.0003,
+   "is_building": false,
+   "copy_from": "fabricatorT1.ini",
+   "override": "NONE",
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Fabricator",
+   "description": "[[Generates credits 4 times slower than extractors.]] [[Upgradable]]"
+  },
+  {
+   "name": "fireBee",
+   "file": "assets/units/fire_bee/fire_bee.ini",
+   "display_key": "fireBee",
+   "price": 12000.0,
+   "hp": 4900.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.1,
+   "attack_range": 210.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "experimentalLandFactory",
+     "pos": 1.0,
+     "tech": null
+    }
+   ],
+   "display": "Fire Bee",
+   "description": "[[Heavily armed]] [[Can attack ground]] [[Medium air attack]] [[Needs to reload after firing]] [[Self repair]]"
+  },
+  {
+   "name": "flare_10s",
+   "file": "assets/units/miscellaneous/flare_10s.ini",
+   "display_key": "flare_10s",
+   "price": 10.0,
+   "hp": 100.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "flare_10s",
+   "description": ""
+  },
+  {
+   "name": "heavyAAShip",
+   "file": "assets/units/heavy_aa_ship/heavy_aa_ship.ini",
+   "display_key": "heavyAAShip",
+   "price": 3500.0,
+   "hp": 1800.0,
+   "tech": 2.0,
+   "build_speed": 0.0004,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.7,
+   "attack_range": 320.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 5.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy AA Ship",
+   "description": "[[Can attack air only]] [[Long range and splash damage]] [[Heavily armored with shield]]"
+  },
+  {
+   "name": "heavyArtillery",
+   "file": "assets/units/tanks/heavy_artillery.ini",
+   "display_key": "heavyArtillery",
+   "price": 3100.0,
+   "hp": 600.0,
+   "tech": 2.0,
+   "build_speed": 0.0005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.6,
+   "attack_range": 310.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "landFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Artillery",
+   "description": "[[Can attack ground only]]  [[Long range]] [[Limited Laser defence]]"
+  },
+  {
+   "name": "heavyBattleship",
+   "file": "assets/units/heavy_battleship/heavy_battleship.ini",
+   "display_key": "heavyBattleship",
+   "price": 6000.0,
+   "hp": 4000.0,
+   "tech": 2.0,
+   "build_speed": 0.0004,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.7,
+   "attack_range": 290.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 5.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Battleship",
+   "description": "[[Long range land attack]] [[Anti-air]] [[Light anti-sub torpedos]]"
+  },
+  {
+   "name": "heavyInterceptor",
+   "file": "assets/units/heavy_interceptor/heavyInterceptor.ini",
+   "display_key": "heavyInterceptor",
+   "price": 1200.0,
+   "hp": 150.0,
+   "tech": 2.0,
+   "build_speed": 0.001,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 2.5,
+   "attack_range": 170.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 4.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Interceptor",
+   "description": "[[Very Fast]] [[Can attack air only]] [[Heavily armed with shield]] [[Shield weak vs lightning]]"
+  },
+  {
+   "name": "heavyMissileShip",
+   "file": "assets/units/heavy_missile_ship/heavy_missile_ship.ini",
+   "display_key": "heavyMissileShip",
+   "price": 18000.0,
+   "hp": 3000.0,
+   "tech": 2.0,
+   "build_speed": 0.0004,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.5,
+   "attack_range": 390.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "lightSub",
+     "pos": null
+    }
+   ],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Missile Ship",
+   "description": "[[Can attack air & land]] [[Long range]]"
+  },
+  {
+   "name": "heavySub",
+   "file": "assets/units/heavy_sub/heavy_sub.ini",
+   "display_key": "heavySub",
+   "price": 5500.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.0004,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.85,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Sub",
+   "description": "[[Heavily armored with torpedos]] [[Can not attack units out of water]]"
+  },
+  {
+   "name": "laboratory",
+   "file": "assets/units/laboratory/laboratory.ini",
+   "display_key": "laboratory",
+   "price": 4000.0,
+   "hp": 4000.0,
+   "tech": 2.0,
+   "build_speed": 0.005,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.0,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "laboratory",
+   "description": ""
+  },
+  {
+   "name": "lightGunship",
+   "file": "assets/units/light_gunship/light_gunship.ini",
+   "display_key": "lightGunship",
+   "price": 250.0,
+   "hp": 50.0,
+   "tech": 1.0,
+   "build_speed": 0.003,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.1,
+   "attack_range": 120.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 1.0,
+     "tech": null
+    }
+   ],
+   "display": "Light Gun Ship",
+   "description": "[[Very weak]] [[Light ground attack only]] [[Slow]]"
+  },
+  {
+   "name": "lightSub",
+   "file": "assets/units/light_sub/light_sub.ini",
+   "display_key": "lightSub",
+   "price": 450.0,
+   "hp": 80.0,
+   "tech": 1.0,
+   "build_speed": 0.005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.7,
+   "attack_range": 100.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "Underwater Probe",
+   "description": "[[Very weak]] [[Light torpedo attack only]]"
+  },
+  {
+   "name": "mechArtillery",
+   "file": "assets/units/mechs_large/mech_artillery.ini",
+   "display_key": "mechArtillery",
+   "price": 1400.0,
+   "hp": 500.0,
+   "tech": 1.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": "mech_med_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.6,
+   "attack_range": 290.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactory",
+     "pos": 7.0,
+     "tech": null
+    },
+    {
+     "name": "mechFactoryT2",
+     "pos": 7.0,
+     "tech": null
+    }
+   ],
+   "display": "Artillery Mech",
+   "description": "[[Ground attack]] [[Long range]] [[Can move while firing]]"
+  },
+  {
+   "name": "mechBunker",
+   "file": "assets/units/mechs_large/mech_bunker.ini",
+   "display_key": "mechBunker",
+   "price": 4500.0,
+   "hp": 800.0,
+   "tech": 1.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": "mech_large_common.ini",
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": 0.4,
+   "attack_range": 200.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactory",
+     "pos": 7.0,
+     "tech": null
+    },
+    {
+     "name": "mechFactoryT2",
+     "pos": 7.0,
+     "tech": null
+    }
+   ],
+   "display": "Mobile Turret",
+   "description": "[[Ground attack]] [[Deploys for extra range and a shield]]"
+  },
+  {
+   "name": "mechBunkerDeployed",
+   "file": "assets/units/mechs_large/mech_bunker_deployed.ini",
+   "display_key": "mechBunkerDeployed",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": true,
+   "copy_from": "mech_bunker.ini",
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 240.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "NONE",
+     "pos": null,
+     "tech": null
+    },
+    {
+     "name": "NONE",
+     "pos": null,
+     "tech": null
+    }
+   ],
+   "display": "Mobile Turret",
+   "description": "[[Ground attack]] [[Deploys for extra range and a shield]]"
+  },
+  {
+   "name": "mechEngineer",
+   "file": "assets/units/mech_engineer/mech_engineer.ini",
+   "display_key": "mechEngineer",
+   "price": 5000.0,
+   "hp": 2000.0,
+   "tech": 2.0,
+   "build_speed": 0.0008,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": 0.85,
+   "attack_range": 220.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Mech Engineer",
+   "description": "[[Builds mechs and T2 buildings]] [[Anti-air attack]] [[Heavily armored]] [[Repairs other units]]"
+  },
+  {
+   "name": "mechFactory",
+   "file": "assets/units/mech_factory/mechFactory.ini",
+   "display_key": "mechFactory",
+   "price": 1000.0,
+   "hp": 1800.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 0.0,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": 0.03,
+   "ai_none_in_base": 0.04,
+   "ai_none_global": 0.1,
+   "ai_max_each_base": 1.0,
+   "ai_max_global": 5.0,
+   "builds": [
+    {
+     "name": "setRally",
+     "pos": 0.1
+    },
+    {
+     "name": "builder",
+     "pos": 1.0
+    }
+   ],
+   "built_from": [
+    {
+     "name": "builder",
+     "pos": 6.5,
+     "tech": null
+    },
+    {
+     "name": "experimentalSpider",
+     "pos": 0.5,
+     "tech": null
+    }
+   ],
+   "display": "Mech Factory",
+   "description": "[[Builds T1 mech units]] [[Mechs are often slow but strong]] [[Larger T2 mechs are able to walk over cliffs]] [[Upgradable]]"
+  },
+  {
+   "name": "mechFactoryT2",
+   "file": "assets/units/mech_factory/mechFactoryT2.ini",
+   "display_key": "mechFactoryT2",
+   "price": 5000.0,
+   "hp": 3100.0,
+   "tech": 2.0,
+   "build_speed": 0.0005,
+   "is_building": false,
+   "copy_from": "mechFactory.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "NONE",
+     "pos": 4.5,
+     "tech": null
+    }
+   ],
+   "display": "Mech Factory T2",
+   "description": "[[Builds T1 & T2 mech units]] [[Mechs are often slow but strong]] [[Larger T2 mechs are able to walk over cliffs]]"
+  },
+  {
+   "name": "mechFlame",
+   "file": "assets/units/mechs_large/mech_flame.ini",
+   "display_key": "mechFlame",
+   "price": 12000.0,
+   "hp": 4500.0,
+   "tech": 2.0,
+   "build_speed": 0.0005,
+   "is_building": false,
+   "copy_from": "mech_large_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.6,
+   "attack_range": 170.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 9.0,
+     "tech": null
+    }
+   ],
+   "display": "Flame Mech",
+   "description": "[[Area effect flame]] [[Land only]] [[High HP with self repair]]"
+  },
+  {
+   "name": "mechFlyingLanded",
+   "file": "assets/units/mechs_large/mech_flying_landed.ini",
+   "display_key": "mechFlyingLanded",
+   "price": 8000.0,
+   "hp": 1500.0,
+   "tech": 2.0,
+   "build_speed": 0.0025,
+   "is_building": false,
+   "copy_from": "mech_med_common.ini",
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.6,
+   "attack_range": 310.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "mechFlyingLanded",
+   "description": ""
+  },
+  {
+   "name": "mechFlyingTakeoff",
+   "file": "assets/units/mechs_large/mech_flying_takeoff.ini",
+   "display_key": "mechFlyingTakeoff",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "mech_flying_landed.ini",
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 2.0,
+   "attack_range": 310.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "NONE",
+     "pos": null,
+     "tech": null
+    }
+   ],
+   "display": "mechFlyingTakeoff",
+   "description": ""
+  },
+  {
+   "name": "mechGun",
+   "file": "assets/units/mechs_small/mech_gun.ini",
+   "display_key": "mechGun",
+   "price": 600.0,
+   "hp": 500.0,
+   "tech": 1.0,
+   "build_speed": 0.0012,
+   "is_building": false,
+   "copy_from": "mechs_small_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.8,
+   "attack_range": 130.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Basic Mech",
+   "description": "[[Attacks land only]] [[Has more HP but slower than T1 tanks]]"
+  },
+  {
+   "name": "mechHeavyMissile",
+   "file": "assets/units/mechs_large/mech_heavyMissile.ini",
+   "display_key": "mechHeavyMissile",
+   "price": 8500.0,
+   "hp": 2500.0,
+   "tech": 2.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF",
+   "move_speed": 0.61,
+   "attack_range": 310.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 8.2,
+     "tech": null
+    }
+   ],
+   "display": "Heavy Anti-Air Mech",
+   "description": "[[Strong and long range air attack]] [[Area affect anti-air]] [[Weak land attack]]"
+  },
+  {
+   "name": "mechLaser",
+   "file": "assets/units/mechs_large/mech_laser.ini",
+   "display_key": "mechLaser",
+   "price": 7000.0,
+   "hp": 1200.0,
+   "tech": 2.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": "mech_large_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.6,
+   "attack_range": 310.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 8.1,
+     "tech": null
+    }
+   ],
+   "display": "Plasma Mech",
+   "description": "[[Attacks land & air]] [[Needs to recharge after firing]] [[Long range]]"
+  },
+  {
+   "name": "mechLightning",
+   "file": "assets/units/mechs_large/mech_lightning.ini",
+   "display_key": "mechLightning",
+   "price": 5200.0,
+   "hp": 2000.0,
+   "tech": 2.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": "mech_large_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.71,
+   "attack_range": 170.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 8.1,
+     "tech": null
+    }
+   ],
+   "display": "Tesla Mech",
+   "description": "[[Land lightning attack]] [[Very strong vs shields]] [[Reduced damage vs grounded buildings]]"
+  },
+  {
+   "name": "mechMinigun",
+   "file": "assets/units/mechs_large/mech_minigun.ini",
+   "display_key": "mechMinigun",
+   "price": 5000.0,
+   "hp": 600.0,
+   "tech": 2.0,
+   "build_speed": 0.0006,
+   "is_building": false,
+   "copy_from": "mech_med_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.6,
+   "attack_range": 210.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "mechFactoryT2",
+     "pos": 8.0,
+     "tech": null
+    }
+   ],
+   "display": "Minigun Mech",
+   "description": "[[Ground attack]] [[Fast firing]] [[Speeds up as it fires]] [[Has shield (weak vs lightning)]]"
+  },
+  {
+   "name": "mechMissile",
+   "file": "assets/units/mechs_small/mech_missile.ini",
+   "display_key": "mechMissile",
+   "price": 900.0,
+   "hp": 500.0,
+   "tech": 1.0,
+   "build_speed": 0.0017,
+   "is_building": false,
+   "copy_from": "mechs_small_common.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.8,
+   "attack_range": 190.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-Air Mech",
+   "description": "[[Attacks air only]] [[Area affect]] [[Can not attack land]]"
+  },
+  {
+   "name": "missileAirship",
+   "file": "assets/units/missile_airship/missile_airship.ini",
+   "display_key": "missileAirship",
+   "price": 3900.0,
+   "hp": 1000.0,
+   "tech": 2.0,
+   "build_speed": 0.0007,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.4,
+   "attack_range": 180.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "AirFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Missile Airship",
+   "description": "[[Land/air missiles with area affect]] [[Needs to reload after firing]] [[Self repair]]"
+  },
+  {
+   "name": "missileTank",
+   "file": "assets/units/missile_tank/missile_tank.ini",
+   "display_key": "missileTank",
+   "price": 2500.0,
+   "hp": 1100.0,
+   "tech": 2.0,
+   "build_speed": 0.0005,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.6,
+   "attack_range": 340.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "landFactory",
+     "pos": 5.0,
+     "tech": null
+    }
+   ],
+   "display": "AA Missile Tank",
+   "description": "[[Long range anti-air only missiles]] [[Light Shield]]"
+  },
+  {
+   "name": "missing",
+   "file": "assets/units/missing_unit/missing.ini",
+   "display_key": "missing",
+   "price": 1000.0,
+   "hp": 2.0,
+   "tech": 1.0,
+   "build_speed": 0.0025,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 1.1,
+   "attack_range": 130.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "missing",
+   "description": ""
+  },
+  {
+   "name": "modularSpider",
+   "file": "assets/units/modular_spider/modular_spider.ini",
+   "display_key": "modularSpider",
+   "price": 90000.0,
+   "hp": 10000.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 0.6,
+   "attack_range": 290.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Modular Spider",
+   "description": "[[Can build up to 6 custom turret or modules on top]] [[Very heavily armored but slow]] [[Base speed is reduced if any weapons are attached]] [[Can build units and buildings]] [[Auto repairs nearby units]] [[Can move over water]] [[Built-in Fabricator]] [[Goes nuclear on death (if nukes are enabled)]]"
+  },
+  {
+   "name": "modularSpider_antiair",
+   "file": "assets/units/modular_spider/antiair.ini",
+   "display_key": "modularSpider_antiair",
+   "price": 1000.0,
+   "hp": 2000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Sam T1",
+   "description": "[[Can attack air only]]"
+  },
+  {
+   "name": "modularSpider_antiairFlak",
+   "file": "assets/units/modular_spider/antiairFlak.ini",
+   "display_key": "modularSpider_antiairFlak",
+   "price": 12000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 200.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Flak T2",
+   "description": "[[Can attack air only]] [[Strong vs groups of units]]"
+  },
+  {
+   "name": "modularSpider_antiairT2",
+   "file": "assets/units/modular_spider/antiairT2.ini",
+   "display_key": "modularSpider_antiairT2",
+   "price": 18000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 400.0,
+   "attacks_air": true,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Sam T2",
+   "description": "[[Can attack air only]]"
+  },
+  {
+   "name": "modularSpider_antinuke",
+   "file": "assets/units/modular_spider/antinuke.ini",
+   "display_key": "modularSpider_antinuke",
+   "price": 7000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Anti-Nuke",
+   "description": "[[Intercepts nuclear missiles fired from Nuke Launcher.]] [[Requires missiles to be built]] [[1500 range]] [[Can be turned off]]"
+  },
+  {
+   "name": "modularSpider_artillery",
+   "file": "assets/units/modular_spider/artillery.ini",
+   "display_key": "modularSpider_artillery",
+   "price": 5000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 350.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Artillery T1",
+   "description": "[[Long range]] [[Slow firing speed]]"
+  },
+  {
+   "name": "modularSpider_blink",
+   "file": "assets/units/modular_spider/blink.ini",
+   "display_key": "modularSpider_blink",
+   "price": 15000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Blink",
+   "description": "[[Blink core]] [[Has short range blink]]"
+  },
+  {
+   "name": "modularSpider_emptySlot",
+   "file": "assets/units/modular_spider/emptySlot.ini",
+   "display_key": "modularSpider_emptySlot",
+   "price": 1000.0,
+   "hp": 3000.0,
+   "tech": 1.0,
+   "build_speed": 0.0002,
+   "is_building": false,
+   "copy_from": "baseSlot.ini",
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 0.0,
+   "attack_range": 290.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Empty",
+   "description": "Select a turret to build here"
+  },
+  {
+   "name": "modularSpider_fabricator",
+   "file": "assets/units/modular_spider/fabricator.ini",
+   "display_key": "modularSpider_fabricator",
+   "price": 3000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Fabricator T1",
+   "description": "[[Fabricator core]]"
+  },
+  {
+   "name": "modularSpider_fabricatorT2",
+   "file": "assets/units/modular_spider/fabricatorT2.ini",
+   "display_key": "modularSpider_fabricatorT2",
+   "price": 7000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "fabricator.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Fabricator T2",
+   "description": "[[Fabricator core]]"
+  },
+  {
+   "name": "modularSpider_gunturret",
+   "file": "assets/units/modular_spider/gunturret.ini",
+   "display_key": "modularSpider_gunturret",
+   "price": 2000.0,
+   "hp": 2000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Gun T1",
+   "description": "[[Can attack land only]]"
+  },
+  {
+   "name": "modularSpider_gunturretT2",
+   "file": "assets/units/modular_spider/gunturretT2.ini",
+   "display_key": "modularSpider_gunturretT2",
+   "price": 18000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": 290.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Gun T2",
+   "description": "[[Can attack land only]]"
+  },
+  {
+   "name": "modularSpider_laserdefense",
+   "file": "assets/units/modular_spider/laser_defense.ini",
+   "display_key": "modularSpider_laserdefense",
+   "price": 3000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Laser Defense",
+   "description": "[[Disintegrates incoming projectiles before they hit nearby units]] [[Requires time to recharge if overwhelmed]]"
+  },
+  {
+   "name": "modularSpider_lightning",
+   "file": "assets/units/modular_spider/lightning.ini",
+   "display_key": "modularSpider_lightning",
+   "price": 6000.0,
+   "hp": 2000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Lightning T1",
+   "description": "[[Can attack land only]] [[Strong vs shields]]"
+  },
+  {
+   "name": "modularSpider_nonEmpty",
+   "file": "assets/units/modular_spider/modular_spider_nonEmpty.ini",
+   "display_key": "modularSpider_nonEmpty",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "modular_spider.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": 0.4,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "modularSpider_nonEmpty",
+   "description": ""
+  },
+  {
+   "name": "modularSpider_shieldGen",
+   "file": "assets/units/modular_spider/shieldGen.ini",
+   "display_key": "modularSpider_shieldGen",
+   "price": 6000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Shield Gen",
+   "description": "[[Shield generation core]] [[Increases shield regen rate]]"
+  },
+  {
+   "name": "modularSpider_smallgunturret",
+   "file": "assets/units/modular_spider/smallgun.ini",
+   "display_key": "modularSpider_smallgunturret",
+   "price": 700.0,
+   "hp": 1000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Plasma T1",
+   "description": "[[Can attack air and land]]"
+  },
+  {
+   "name": "modularSpider_smallgunturretT2",
+   "file": "assets/units/modular_spider/smallgunT2.ini",
+   "display_key": "modularSpider_smallgunturretT2",
+   "price": 3700.0,
+   "hp": 2000.0,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_weapon_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Plasma T2",
+   "description": "[[Can attack air and land]]"
+  },
+  {
+   "name": "modularSpider_speed",
+   "file": "assets/units/modular_spider/speed.ini",
+   "display_key": "modularSpider_speed",
+   "price": 6000.0,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "common_slot.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Speed",
+   "description": "[[Speed core]] [[Increases movement speed]] [[Does not stack]] [[Removes speed penalty from having turrets]]"
+  },
+  {
+   "name": "modularSpider_speedIncomplete",
+   "file": "assets/units/modular_spider/speed_incomplete.ini",
+   "display_key": "modularSpider_speed",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "speed.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Speed",
+   "description": "[[Speed core]] [[Increases movement speed]] [[Does not stack]] [[Removes speed penalty from having turrets]]"
+  },
+  {
+   "name": "nautilusSubmarine",
+   "file": "assets/units/nautilus/nautilus.ini",
+   "display_key": "nautilusSubmarine",
+   "price": 18000.0,
+   "hp": 4000.0,
+   "tech": 2.0,
+   "build_speed": 0.0003,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "WATER",
+   "move_speed": 0.45,
+   "attack_range": 240.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "lightSub, gunBoat, missileShip, builderShip",
+     "pos": null
+    },
+    {
+     "name": "hoverTank",
+     "pos": null
+    }
+   ],
+   "built_from": [
+    {
+     "name": "seaFactory",
+     "pos": 6.0,
+     "tech": null
+    }
+   ],
+   "display": "Nautilus",
+   "description": "[[Heavily armed and armored]] [[Can attack ships]] [[Can surface and walk on land]] [[Can attack land and air when surfaced]] [[Can build anti-nuke missiles]]"
+  },
+  {
+   "name": "nautilusSubmarineLand",
+   "file": "assets/units/nautilus/nautilusLand.ini",
+   "display_key": "nautilusSubmarineLand",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "nautilus.ini",
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 0.35,
+   "attack_range": null,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "experimentalLandFactory",
+     "pos": 2.0,
+     "tech": null
+    }
+   ],
+   "display": "nautilusSubmarineLand",
+   "description": ""
+  },
+  {
+   "name": "nautilusSubmarineSurface",
+   "file": "assets/units/nautilus/nautilusSurface.ini",
+   "display_key": "nautilusSubmarineSurface",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "nautilus.ini",
+   "override": null,
+   "movement": "HOVER",
+   "move_speed": 0.6,
+   "attack_range": null,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "NONE",
+     "pos": null,
+     "tech": null
+    }
+   ],
+   "display": "nautilusSubmarineSurface",
+   "description": ""
+  },
+  {
+   "name": "nukeLauncherC",
+   "file": "assets/units/nukes/nuke_launcher.ini",
+   "display_key": "NukeLaucher",
+   "price": 45000.0,
+   "hp": 1500.0,
+   "tech": 1.0,
+   "build_speed": 0.001,
+   "is_building": true,
+   "copy_from": null,
+   "override": "NukeLaucher",
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": 9999.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": 0.01,
+   "ai_none_in_base": 0.04,
+   "ai_none_global": 0.1,
+   "ai_max_each_base": 0.0,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Nuke Launcher",
+   "description": "[[Launches powerful nuclear missiles.]] [[Requires missiles to be built]]"
+  },
+  {
+   "name": "outpostT1",
+   "file": "assets/units/outpost/outpost.ini",
+   "display_key": "outpostT1",
+   "price": 1500.0,
+   "hp": 1500.0,
+   "tech": 1.0,
+   "build_speed": 0.0005,
+   "is_building": true,
+   "copy_from": null,
+   "override": null,
+   "movement": "NONE",
+   "move_speed": 0.0,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": 0.0,
+   "builds": [],
+   "built_from": [],
+   "display": "Watch Tower",
+   "description": "[[Can see through fog in a large range]] [[Can not attack]]"
+  },
+  {
+   "name": "outpostT2",
+   "file": "assets/units/outpost/outpostT2.ini",
+   "display_key": "outpostT2",
+   "price": 3500.0,
+   "hp": null,
+   "tech": 2.0,
+   "build_speed": 0.0003,
+   "is_building": false,
+   "copy_from": "outpost.ini",
+   "override": null,
+   "movement": null,
+   "move_speed": null,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "Watch Tower T2",
+   "description": "[[Can see through fog in a large range]] [[Can not attack]]"
+  },
+  {
+   "name": "plasmaTank",
+   "file": "assets/units/plasma_tank/plasma_tank.ini",
+   "display_key": "plasmaTank",
+   "price": 1000.0,
+   "hp": 220.0,
+   "tech": 2.0,
+   "build_speed": 0.0009,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "LAND",
+   "move_speed": 0.8,
+   "attack_range": 165.0,
+   "attacks_air": false,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "landFactory",
+     "pos": 5.0,
+     "tech": null
+    }
+   ],
+   "display": "Plasma Tank",
+   "description": "[[Very heavily armed]] [[Can attack ground only]] [[Shield weak to lightning attacks]]"
+  },
+  {
+   "name": "robotCrab",
+   "file": "assets/units/nautilus/robotCrab/robotCrab.ini",
+   "display_key": "robotCrab",
+   "price": 700.0,
+   "hp": 650.0,
+   "tech": 1.0,
+   "build_speed": 0.002,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 1.0,
+   "attack_range": 110.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [
+    {
+     "name": "repair",
+     "pos": 1.0
+    },
+    {
+     "name": "reclaim",
+     "pos": 2.0
+    }
+   ],
+   "built_from": [],
+   "display": "robotCrab",
+   "description": ""
+  },
+  {
+   "name": "robotCrabWater",
+   "file": "assets/units/nautilus/robotCrab/robotCrabWater.ini",
+   "display_key": "robotCrabWater",
+   "price": null,
+   "hp": null,
+   "tech": null,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": "robotCrab.ini",
+   "override": null,
+   "movement": "OVER_CLIFF_WATER",
+   "move_speed": 0.6,
+   "attack_range": 110.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [],
+   "display": "robotCrabWater",
+   "description": ""
+  },
+  {
+   "name": "scout",
+   "file": "assets/units/scout/scout.ini",
+   "display_key": "scout",
+   "price": 700.0,
+   "hp": 350.0,
+   "tech": 1.0,
+   "build_speed": 0.0015,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "HOVER",
+   "move_speed": 1.0,
+   "attack_range": 110.0,
+   "attacks_air": true,
+   "attacks_ground": true,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "commandCenter",
+     "pos": 2.0,
+     "tech": null
+    },
+    {
+     "name": "landFactory",
+     "pos": 1.1,
+     "tech": null
+    }
+   ],
+   "display": "Scout",
+   "description": "[[Mid armour - Not cost-effective for combat]] [[Can see further through fog]] [[Able to move over water]]  [[Can attack air and ground]]"
+  },
+  {
+   "name": "spyDrone",
+   "file": "assets/units/spy_drone/spy_drone.ini",
+   "display_key": "spyDrone",
+   "price": 1500.0,
+   "hp": 1500.0,
+   "tech": 2.0,
+   "build_speed": null,
+   "is_building": false,
+   "copy_from": null,
+   "override": null,
+   "movement": "AIR",
+   "move_speed": 2.4,
+   "attack_range": null,
+   "attacks_air": false,
+   "attacks_ground": false,
+   "ai_priority": null,
+   "ai_none_in_base": null,
+   "ai_none_global": null,
+   "ai_max_each_base": null,
+   "ai_max_global": null,
+   "builds": [],
+   "built_from": [
+    {
+     "name": "airFactory",
+     "pos": 3.1,
+     "tech": null
+    }
+   ],
+   "display": "Spy Drone",
+   "description": "[[Can not attack]] [[Can see further through fog]] [[Decent health and speed]] [[Self repair]]"
+  }
+ ],
+ "upgrades": [
+  {
+   "from": "bugExtractor",
+   "to": "bugExtractorT2",
+   "price": 1000.0,
+   "text": "i:gui.actions.upgradeT2",
+   "section": "action_1",
+   "display_type": null,
+   "file": "assets/units/classic_bugs/bug_extractor/bug_extractor.ini"
+  },
+  {
+   "from": "bugGenerator",
+   "to": "bugGeneratorT2",
+   "price": 1400.0,
+   "text": "i:gui.actions.upgradeT2",
+   "section": "action_1",
+   "display_type": null,
+   "file": "assets/units/classic_bugs/bug_generator/bug_generator.ini"
+  },
+  {
+   "from": "bugGeneratorN",
+   "to": "bugGeneratorNT2",
+   "price": 16000.0,
+   "text": "Generator tech 2",
+   "section": "action_1",
+   "display_type": null,
+   "file": "assets/units/bug_base/bug_generator/bug_generator.ini"
+  },
+  {
+   "from": "c_antiAirTurret",
+   "to": "antiAirTurretFlak",
+   "price": 4000.0,
+   "text": "i:gui.actions.upgradeToAAFlak",
+   "section": "action_upgradeFlak",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_antiair.ini"
+  },
+  {
+   "from": "c_antiAirTurret",
+   "to": "c_antiAirTurretT2",
+   "price": 1200.0,
+   "text": "i:gui.actions.upgradeToAAT2",
+   "section": "action_upgradeT2",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_antiair.ini"
+  },
+  {
+   "from": "c_antiAirTurretT2",
+   "to": "c_antiAirTurretT3",
+   "price": 11000.0,
+   "text": "i:gui.actions.upgradeToAAT3",
+   "section": "action_1",
+   "display_type": null,
+   "file": "assets/units/turrets/turret_antiair_t2.ini"
+  },
+  {
+   "from": "c_turret_t1",
+   "to": "c_turret_t1_artillery",
+   "price": 1600.0,
+   "text": "i:gui.actions.upgradeToArtillery",
+   "section": "action_upgrade_artillery",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1.ini"
+  },
+  {
+   "from": "c_turret_t1",
+   "to": "c_turret_t1_lightning",
+   "price": 2200.0,
+   "text": "i:gui.actions.upgradeToLightning",
+   "section": "action_upgrade_lightning",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1.ini"
+  },
+  {
+   "from": "c_turret_t1",
+   "to": "c_turret_t2_flame",
+   "price": 700.0,
+   "text": "i:gui.actions.upgradeToFlamethrower",
+   "section": "action_upgrade_flame",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1.ini"
+  },
+  {
+   "from": "c_turret_t1",
+   "to": "c_turret_t2_gun",
+   "price": 1000.0,
+   "text": "i:gui.actions.upgradeToGunT2",
+   "section": "action_upgrade_gun",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1.ini"
+  },
+  {
+   "from": "c_turret_t1_artillery",
+   "to": "c_turret_t2_artillery",
+   "price": 9000.0,
+   "text": "i:gui.actions.upgradeToArtilleryT2",
+   "section": "action_upgrade_artilleryT2",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1_artillery.ini"
+  },
+  {
+   "from": "c_turret_t1_lightning",
+   "to": "c_turret_t2_lightning",
+   "price": 8000.0,
+   "text": "i:gui.actions.upgradeToLightningT2",
+   "section": "action_upgrade_lightningT2",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t1_lightning.ini"
+  },
+  {
+   "from": "c_turret_t2_gun",
+   "to": "c_turret_t3_gun",
+   "price": 11000.0,
+   "text": "i:gui.actions.upgradeToGunT3",
+   "section": "action_upgrade_gunT3",
+   "display_type": "Upgrade",
+   "file": "assets/units/turrets/turret_t2_gun.ini"
+  },
+  {
+   "from": "extractorT1",
+   "to": "extractorT2",
+   "price": 1400.0,
+   "text": "i:gui.actions.upgradeT2",
+   "section": "action_upgradeT2",
+   "display_type": "upgrade",
+   "file": "assets/units/extractor/extractor.ini"
+  },
+  {
+   "from": "extractorT2",
+   "to": "extractorT3",
+   "price": 4000.0,
+   "text": "i:gui.actions.upgradeT3",
+   "section": "action_upgradeT3",
+   "display_type": "upgrade",
+   "file": "assets/units/extractor/extractorT2.ini"
+  },
+  {
+   "from": "extractorT3",
+   "to": "extractorT3_overclocked",
+   "price": 8000.0,
+   "text": "i:units.extractor.upgrade_overclock.text",
+   "section": "action_overclock",
+   "display_type": "upgrade",
+   "file": "assets/units/extractor/extractorT3.ini"
+  },
+  {
+   "from": "extractorT3",
+   "to": "extractorT3_reinforced",
+   "price": 3000.0,
+   "text": "i:units.extractor.upgrade_reinforce.text",
+   "section": "action_reinforce",
+   "display_type": "upgrade",
+   "file": "assets/units/extractor/extractorT3.ini"
+  },
+  {
+   "from": "fabricatorT1",
+   "to": "fabricatorT2",
+   "price": 4400.0,
+   "text": "i:gui.actions.upgradeT2",
+   "section": "action_upgradeT2",
+   "display_type": "upgrade",
+   "file": "assets/units/fabricator/fabricatorT1.ini"
+  },
+  {
+   "from": "fabricatorT2",
+   "to": "fabricatorT3",
+   "price": 7500.0,
+   "text": "i:gui.actions.upgradeT3",
+   "section": "action_upgradeT3",
+   "display_type": "upgrade",
+   "file": "assets/units/fabricator/fabricatorT2.ini"
+  },
+  {
+   "from": "mechFactory",
+   "to": "mechFactoryT2",
+   "price": 4000.0,
+   "text": "i:gui.actions.upgradeT2",
+   "section": "action_upgrade",
+   "display_type": "upgrade",
+   "file": "assets/units/mech_factory/mechFactory.ini"
+  },
+  {
+   "from": "modularSpider_antiair",
+   "to": "modularSpider_antiairFlak",
+   "price": 10000.0,
+   "text": "Upgrade",
+   "section": "action_upgradeFlak",
+   "display_type": null,
+   "file": "assets/units/modular_spider/antiair.ini"
+  },
+  {
+   "from": "modularSpider_antiair",
+   "to": "modularSpider_antiairT2",
+   "price": 16000.0,
+   "text": "Upgrade",
+   "section": "action_upgradeT2",
+   "display_type": null,
+   "file": "assets/units/modular_spider/antiair.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_antiair",
+   "price": 2000.0,
+   "text": null,
+   "section": "action_buildAntiair",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_antinuke",
+   "price": 7000.0,
+   "text": null,
+   "section": "action_buildAntinuke",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_artillery",
+   "price": 5000.0,
+   "text": null,
+   "section": "action_buildArtillery",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_blink",
+   "price": 15000.0,
+   "text": null,
+   "section": "action_buildBlink",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_fabricator",
+   "price": 3000.0,
+   "text": null,
+   "section": "action_buildFabricator",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_gunturret",
+   "price": 2000.0,
+   "text": null,
+   "section": "action_buildGun",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_laserdefense",
+   "price": 3000.0,
+   "text": null,
+   "section": "action_buildLaserdefense",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_lightning",
+   "price": 6000.0,
+   "text": null,
+   "section": "action_buildLightning",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_nano",
+   "price": 1000.0,
+   "text": null,
+   "section": "comment_action_buildNano",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_shieldGen",
+   "price": 6000.0,
+   "text": null,
+   "section": "action_buildShieldGen",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_smallgunturret",
+   "price": 700.0,
+   "text": null,
+   "section": "action_buildSmallLaser",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_emptySlot",
+   "to": "modularSpider_speedIncomplete",
+   "price": 6000.0,
+   "text": null,
+   "section": "action_buildSpeed",
+   "display_type": null,
+   "file": "assets/units/modular_spider/emptySlot.ini"
+  },
+  {
+   "from": "modularSpider_fabricator",
+   "to": "modularSpider_fabricatorT2",
+   "price": 5000.0,
+   "text": "Upgrade",
+   "section": "action_upgradeT2",
+   "display_type": null,
+   "file": "assets/units/modular_spider/fabricator.ini"
+  },
+  {
+   "from": "modularSpider_gunturret",
+   "to": "modularSpider_gunturretT2",
+   "price": 16000.0,
+   "text": "Upgrade",
+   "section": "action_upgradeT2",
+   "display_type": null,
+   "file": "assets/units/modular_spider/gunturret.ini"
+  },
+  {
+   "from": "modularSpider_smallgunturret",
+   "to": "modularSpider_smallgunturretT2",
+   "price": 3000.0,
+   "text": "Upgrade",
+   "section": "action_upgradeT2",
+   "display_type": null,
+   "file": "assets/units/modular_spider/smallgun.ini"
+  },
+  {
+   "from": "outpostT1",
+   "to": "outpostT2",
+   "price": 2000.0,
+   "text": "i:units.outpost.upgrade.name",
+   "section": "action_upgradeT2",
+   "display_type": "upgrade",
+   "file": "assets/units/outpost/outpost.ini"
+  }
+ ],
+ "observed_actions": [
+  {
+   "id": "ActionId(b_airFactory)_2",
+   "target": "airFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 26338,
+   "seen": 26338
+  },
+  {
+   "id": "ActionId(b_landFactory)_2",
+   "target": "landFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer"
+   ],
+   "available": 21364,
+   "seen": 21364
+  },
+  {
+   "id": "ActionId(b_seaFactory)_2",
+   "target": "seaFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 26338,
+   "seen": 26338
+  },
+  {
+   "id": "aaBeamGunship_afterburn_0",
+   "target": "aaBeamGunship_afterburn",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "aaBeamGunship"
+   ],
+   "available": 15099,
+   "seen": 15099
+  },
+  {
+   "id": "antiAirTurretFlak_1",
+   "target": "antiAirTurretFlak",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_antiAirTurret"
+   ],
+   "available": 292057,
+   "seen": 292057
+  },
+  {
+   "id": "b_airFactory",
+   "target": "airFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "modularSpider"
+   ],
+   "available": 603619,
+   "seen": 603619
+  },
+  {
+   "id": "b_amphibiousJet",
+   "target": "amphibiousJet",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer"
+   ],
+   "available": 21364,
+   "seen": 21364
+  },
+  {
+   "id": "b_antiNukeLauncherC",
+   "target": "antiNukeLauncherC",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 629886,
+   "seen": 629886
+  },
+  {
+   "id": "b_bomber",
+   "target": "bomber",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_builder",
+   "target": "builder",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "modularSpider"
+   ],
+   "available": 21435,
+   "seen": 21435
+  },
+  {
+   "id": "b_builderShip",
+   "target": "builderShip",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 5045,
+   "seen": 5045
+  },
+  {
+   "id": "b_c_antiAirTurret",
+   "target": "c_antiAirTurret",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_c_artillery",
+   "target": "c_artillery",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_c_turret_t1",
+   "target": "c_turret_t1",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_c_turret_t1_artillery",
+   "target": "c_turret_t1_artillery",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_c_turret_t1_lightning",
+   "target": "c_turret_t1_lightning",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer"
+   ],
+   "available": 21364,
+   "seen": 21364
+  },
+  {
+   "id": "b_c_turret_t2_gun",
+   "target": "c_turret_t2_gun",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer"
+   ],
+   "available": 21364,
+   "seen": 21364
+  },
+  {
+   "id": "b_combatEngineer",
+   "target": "combatEngineer",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_experimentalLandFactory",
+   "target": "experimentalLandFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 629886,
+   "seen": 629886
+  },
+  {
+   "id": "b_extractorT1",
+   "target": "extractorT1",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_extractorT2",
+   "target": "extractorT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 26338,
+   "seen": 26338
+  },
+  {
+   "id": "b_fabricatorT1",
+   "target": "fabricatorT1",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_heavyHoverTank",
+   "target": "heavyHoverTank",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_heavyTank",
+   "target": "heavyTank",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "modularSpider"
+   ],
+   "available": 21435,
+   "seen": 21435
+  },
+  {
+   "id": "b_hovercraft",
+   "target": "hovercraft",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_landFactory",
+   "target": "landFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "modularSpider"
+   ],
+   "available": 603619,
+   "seen": 603619
+  },
+  {
+   "id": "b_laserDefence",
+   "target": "laserDefence",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_mechBunkerDeployed",
+   "target": "mechBunkerDeployed",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "mechEngineer"
+   ],
+   "available": 4974,
+   "seen": 4974
+  },
+  {
+   "id": "b_mechFactory",
+   "target": "mechFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 608593,
+   "seen": 608593
+  },
+  {
+   "id": "b_mechFactoryT2",
+   "target": "mechFactoryT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 26338,
+   "seen": 26338
+  },
+  {
+   "id": "b_mechGun",
+   "target": "mechGun",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "mechEngineer"
+   ],
+   "available": 4974,
+   "seen": 4974
+  },
+  {
+   "id": "b_mechMissile",
+   "target": "mechMissile",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "mechEngineer"
+   ],
+   "available": 4974,
+   "seen": 4974
+  },
+  {
+   "id": "b_nukeLauncherC",
+   "target": "nukeLauncherC",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 629886,
+   "seen": 629886
+  },
+  {
+   "id": "b_outpostT1",
+   "target": "outpostT1",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "combatEngineer",
+    "mechEngineer"
+   ],
+   "available": 26338,
+   "seen": 26338
+  },
+  {
+   "id": "b_repairbay",
+   "target": "repairbay",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "combatEngineer",
+    "mechEngineer",
+    "modularSpider"
+   ],
+   "available": 629957,
+   "seen": 629957
+  },
+  {
+   "id": "b_scout",
+   "target": "scout",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "b_seaFactory",
+   "target": "seaFactory",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "builder",
+    "modularSpider"
+   ],
+   "available": 603619,
+   "seen": 603619
+  },
+  {
+   "id": "c_antiAirTurretT2_0",
+   "target": "c_antiAirTurretT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_antiAirTurret"
+   ],
+   "available": 292057,
+   "seen": 292057
+  },
+  {
+   "id": "c_antiAirTurretT3_0",
+   "target": "c_antiAirTurretT3",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_antiAirTurretT2"
+   ],
+   "available": 130909,
+   "seen": 130909
+  },
+  {
+   "id": "c_turret_t1_artillery_1",
+   "target": "c_turret_t1_artillery",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1"
+   ],
+   "available": 513274,
+   "seen": 513274
+  },
+  {
+   "id": "c_turret_t1_lightning_3",
+   "target": "c_turret_t1_lightning",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1"
+   ],
+   "available": 513274,
+   "seen": 513274
+  },
+  {
+   "id": "c_turret_t2_artillery_0",
+   "target": "c_turret_t2_artillery",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1_artillery"
+   ],
+   "available": 57543,
+   "seen": 57543
+  },
+  {
+   "id": "c_turret_t2_flame_2",
+   "target": "c_turret_t2_flame",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1"
+   ],
+   "available": 513274,
+   "seen": 513274
+  },
+  {
+   "id": "c_turret_t2_gun_0",
+   "target": "c_turret_t2_gun",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1"
+   ],
+   "available": 513274,
+   "seen": 513274
+  },
+  {
+   "id": "c_turret_t2_lightning_0",
+   "target": "c_turret_t2_lightning",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t1_lightning"
+   ],
+   "available": 18114,
+   "seen": 18114
+  },
+  {
+   "id": "c_turret_t3_gun_0",
+   "target": "c_turret_t3_gun",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "c_turret_t2_gun"
+   ],
+   "available": 113545,
+   "seen": 113545
+  },
+  {
+   "id": "extractorT2_0",
+   "target": "extractorT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "extractorT1"
+   ],
+   "available": 177396,
+   "seen": 177396
+  },
+  {
+   "id": "extractorT3_0",
+   "target": "extractorT3",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "extractorT2"
+   ],
+   "available": 108747,
+   "seen": 108747
+  },
+  {
+   "id": "extractorT3_1",
+   "target": "extractorT3",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "extractorT3_overclocked",
+    "extractorT3_reinforced"
+   ],
+   "available": 128910,
+   "seen": 128910
+  },
+  {
+   "id": "extractorT3_overclocked_0",
+   "target": "extractorT3_overclocked",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "extractorT3"
+   ],
+   "available": 19560,
+   "seen": 19560
+  },
+  {
+   "id": "extractorT3_reinforced_1",
+   "target": "extractorT3_reinforced",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "extractorT3"
+   ],
+   "available": 19560,
+   "seen": 19560
+  },
+  {
+   "id": "fabricatorT2_0",
+   "target": "fabricatorT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "fabricatorT1"
+   ],
+   "available": 55021,
+   "seen": 55021
+  },
+  {
+   "id": "fabricatorT3_0",
+   "target": "fabricatorT3",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "fabricatorT2"
+   ],
+   "available": 32362,
+   "seen": 32362
+  },
+  {
+   "id": "mechBunkerDeployed_0",
+   "target": "mechBunkerDeployed",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "mechBunker"
+   ],
+   "available": 27016,
+   "seen": 27016
+  },
+  {
+   "id": "mechFactoryT2_2",
+   "target": "mechFactoryT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "mechFactory"
+   ],
+   "available": 23689,
+   "seen": 23689
+  },
+  {
+   "id": "modularSpider_antiair_4",
+   "target": "modularSpider_antiair",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_antinuke_9",
+   "target": "modularSpider_antinuke",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_artillery_3",
+   "target": "modularSpider_artillery",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_blink_10",
+   "target": "modularSpider_blink",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_emptySlot_0",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_lightning"
+   ],
+   "available": 0,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_emptySlot_2",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_lightning"
+   ],
+   "available": 0,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_emptySlot_3",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_lightning"
+   ],
+   "available": 0,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_emptySlot_6",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_antinuke"
+   ],
+   "available": 9,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_emptySlot_8",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_antinuke"
+   ],
+   "available": 0,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_emptySlot_9",
+   "target": "modularSpider_emptySlot",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_antinuke"
+   ],
+   "available": 0,
+   "seen": 9
+  },
+  {
+   "id": "modularSpider_fabricator_5",
+   "target": "modularSpider_fabricator",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_gunturret_1",
+   "target": "modularSpider_gunturret",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_laserdefense_6",
+   "target": "modularSpider_laserdefense",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_lightning_2",
+   "target": "modularSpider_lightning",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_shieldGen_7",
+   "target": "modularSpider_shieldGen",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_smallgunturret_0",
+   "target": "modularSpider_smallgunturret",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "modularSpider_speedIncomplete_8",
+   "target": "modularSpider_speedIncomplete",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "modularSpider_emptySlot"
+   ],
+   "available": 408,
+   "seen": 408
+  },
+  {
+   "id": "nautilusSubmarineLand_11",
+   "target": "nautilusSubmarineLand",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "nautilusSubmarineSurface"
+   ],
+   "available": 0,
+   "seen": 273
+  },
+  {
+   "id": "nautilusSubmarineLand_12",
+   "target": "nautilusSubmarineLand",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "nautilusSubmarineLand"
+   ],
+   "available": 0,
+   "seen": 30
+  },
+  {
+   "id": "nautilusSubmarineSurface_6",
+   "target": "nautilusSubmarineSurface",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface"
+   ],
+   "available": 0,
+   "seen": 303
+  },
+  {
+   "id": "nautilusSubmarineSurface_8",
+   "target": "nautilusSubmarineSurface",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "nautilusSubmarineLand"
+   ],
+   "available": 0,
+   "seen": 30
+  },
+  {
+   "id": "nautilusSubmarine_7",
+   "target": "nautilusSubmarine",
+   "building": false,
+   "produces_unit": false,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface"
+   ],
+   "available": 273,
+   "seen": 303
+  },
+  {
+   "id": "outpostT2_0",
+   "target": "outpostT2",
+   "building": true,
+   "produces_unit": false,
+   "owners": [
+    "outpostT1"
+   ],
+   "available": 71,
+   "seen": 71
+  },
+  {
+   "id": "u_aaBeamGunship",
+   "target": "aaBeamGunship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_amphibiousJet",
+   "target": "amphibiousJet",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_attackSubmarine",
+   "target": "attackSubmarine",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 20937,
+   "seen": 20937
+  },
+  {
+   "id": "u_battleShip",
+   "target": "battleShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 20937,
+   "seen": 20937
+  },
+  {
+   "id": "u_bomber",
+   "target": "bomber",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_builder",
+   "target": "builder",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "commandCenter",
+    "landFactory",
+    "mechFactory",
+    "mechFactoryT2"
+   ],
+   "available": 1043304,
+   "seen": 1043304
+  },
+  {
+   "id": "u_builderShip",
+   "target": "builderShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface",
+    "seaFactory"
+   ],
+   "available": 21240,
+   "seen": 21240
+  },
+  {
+   "id": "u_c_artillery",
+   "target": "c_artillery",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 686835,
+   "seen": 686835
+  },
+  {
+   "id": "u_c_experimentalTank",
+   "target": "c_experimentalTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_c_helicopter",
+   "target": "c_helicopter",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 184639,
+   "seen": 184639
+  },
+  {
+   "id": "u_c_interceptor",
+   "target": "c_interceptor",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 184639,
+   "seen": 184639
+  },
+  {
+   "id": "u_c_laserTank",
+   "target": "c_laserTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_c_mammothTank",
+   "target": "c_mammothTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_c_tank",
+   "target": "c_tank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 686835,
+   "seen": 686835
+  },
+  {
+   "id": "u_combatEngineer",
+   "target": "combatEngineer",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory",
+    "landFactory"
+   ],
+   "available": 130196,
+   "seen": 130196
+  },
+  {
+   "id": "u_dropship",
+   "target": "dropship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_experiementalCarrier",
+   "target": "experiementalCarrier",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_experimentalDropship",
+   "target": "experimentalDropship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_experimentalHoverTank",
+   "target": "experimentalHoverTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_experimentalSpider",
+   "target": "experimentalSpider",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_fireBee",
+   "target": "fireBee",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_gunBoat",
+   "target": "gunBoat",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface",
+    "seaFactory"
+   ],
+   "available": 21240,
+   "seen": 21240
+  },
+  {
+   "id": "u_gunShip",
+   "target": "gunShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_heavyAAShip",
+   "target": "heavyAAShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_heavyArtillery",
+   "target": "heavyArtillery",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_heavyBattleship",
+   "target": "heavyBattleship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_heavyHoverTank",
+   "target": "heavyHoverTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_heavyInterceptor",
+   "target": "heavyInterceptor",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_heavyMissileShip",
+   "target": "heavyMissileShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_heavySub",
+   "target": "heavySub",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_heavyTank",
+   "target": "heavyTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_hoverTank",
+   "target": "hoverTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory",
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface"
+   ],
+   "available": 687138,
+   "seen": 687138
+  },
+  {
+   "id": "u_hovercraft",
+   "target": "hovercraft",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory",
+    "seaFactory"
+   ],
+   "available": 150424,
+   "seen": 150424
+  },
+  {
+   "id": "u_lightGunship",
+   "target": "lightGunship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 184639,
+   "seen": 184639
+  },
+  {
+   "id": "u_lightSub",
+   "target": "lightSub",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface",
+    "seaFactory"
+   ],
+   "available": 21240,
+   "seen": 21240
+  },
+  {
+   "id": "u_mechArtillery",
+   "target": "mechArtillery",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactory",
+    "mechFactoryT2"
+   ],
+   "available": 76532,
+   "seen": 76532
+  },
+  {
+   "id": "u_mechBunker",
+   "target": "mechBunker",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactory",
+    "mechFactoryT2"
+   ],
+   "available": 76532,
+   "seen": 76532
+  },
+  {
+   "id": "u_mechEngineer",
+   "target": "mechEngineer",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechFlame",
+   "target": "mechFlame",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechGun",
+   "target": "mechGun",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactory",
+    "mechFactoryT2"
+   ],
+   "available": 76532,
+   "seen": 76532
+  },
+  {
+   "id": "u_mechHeavyMissile",
+   "target": "mechHeavyMissile",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechLaser",
+   "target": "mechLaser",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechLightning",
+   "target": "mechLightning",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechMinigun",
+   "target": "mechMinigun",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactoryT2"
+   ],
+   "available": 52843,
+   "seen": 52843
+  },
+  {
+   "id": "u_mechMissile",
+   "target": "mechMissile",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "mechFactory",
+    "mechFactoryT2"
+   ],
+   "available": 76532,
+   "seen": 76532
+  },
+  {
+   "id": "u_missileAirship",
+   "target": "missileAirship",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  },
+  {
+   "id": "u_missileShip",
+   "target": "missileShip",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "nautilusSubmarineLand",
+    "nautilusSubmarineSurface",
+    "seaFactory"
+   ],
+   "available": 21240,
+   "seen": 21240
+  },
+  {
+   "id": "u_missileTank",
+   "target": "missileTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_nautilusSubmarine",
+   "target": "nautilusSubmarine",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "seaFactory"
+   ],
+   "available": 9434,
+   "seen": 9434
+  },
+  {
+   "id": "u_nautilusSubmarineLand",
+   "target": "nautilusSubmarineLand",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "experimentalLandFactory"
+   ],
+   "available": 709,
+   "seen": 709
+  },
+  {
+   "id": "u_plasmaTank",
+   "target": "plasmaTank",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "landFactory"
+   ],
+   "available": 129487,
+   "seen": 129487
+  },
+  {
+   "id": "u_scout",
+   "target": "scout",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "commandCenter",
+    "landFactory"
+   ],
+   "available": 966772,
+   "seen": 966772
+  },
+  {
+   "id": "u_spyDrone",
+   "target": "spyDrone",
+   "building": false,
+   "produces_unit": true,
+   "owners": [
+    "airFactory"
+   ],
+   "available": 118594,
+   "seen": 118594
+  }
+ ],
+ "owner_actions": {
+  "aaBeamGunship": {
+   "aaBeamGunship_afterburn_0": 15099
+  },
+  "airFactory": {
+   "c_1": 184639,
+   "u_lightGunship": 184639,
+   "u_c_interceptor": 184639,
+   "u_c_helicopter": 184639,
+   "u_spyDrone": 118594,
+   "u_dropship": 118594,
+   "u_gunShip": 118594,
+   "u_heavyInterceptor": 118594,
+   "u_amphibiousJet": 118594,
+   "u_aaBeamGunship": 118594,
+   "u_bomber": 118594,
+   "u_missileAirship": 118594,
+   "110": 66045
+  },
+  "amphibiousJet": {
+   "151": 30350,
+   "152": 30350
+  },
+  "antiNukeLauncherC": {
+   "_1": 7155,
+   "_2": 7155,
+   "_0": 7155
+  },
+  "attackSubmarine": {
+   "151": 21879,
+   "152": 21879
+  },
+  "builder": {
+   "c_2": 603548,
+   "b_extractorT1": 603548,
+   "b_c_turret_t1": 603548,
+   "b_c_antiAirTurret": 603548,
+   "b_landFactory": 603548,
+   "b_airFactory": 603548,
+   "b_seaFactory": 603548,
+   "b_mechFactory": 603548,
+   "b_laserDefence": 603548,
+   "b_repairbay": 603548,
+   "b_fabricatorT1": 603548,
+   "b_experimentalLandFactory": 603548,
+   "b_nukeLauncherC": 603548,
+   "b_antiNukeLauncherC": 603548
+  },
+  "c_antiAirTurret": {
+   "c_antiAirTurretT2_0": 292057,
+   "antiAirTurretFlak_1": 292057
+  },
+  "c_antiAirTurretT2": {
+   "c_antiAirTurretT3_0": 130909
+  },
+  "c_turret_t1": {
+   "c_turret_t2_gun_0": 513274,
+   "c_turret_t1_artillery_1": 513274,
+   "c_turret_t2_flame_2": 513274,
+   "c_turret_t1_lightning_3": 513274
+  },
+  "c_turret_t1_artillery": {
+   "c_turret_t2_artillery_0": 57543
+  },
+  "c_turret_t1_lightning": {
+   "c_turret_t2_lightning_0": 18114
+  },
+  "c_turret_t2_gun": {
+   "c_turret_t3_gun_0": 113545
+  },
+  "combatEngineer": {
+   "c_2": 21364,
+   "b_heavyTank": 21364,
+   "b_amphibiousJet": 21364,
+   "b_builder": 21364,
+   "b_extractorT1": 21364,
+   "b_extractorT2": 21364,
+   "b_c_turret_t2_gun": 21364,
+   "b_c_turret_t1": 21364,
+   "b_c_turret_t1_lightning": 21364,
+   "b_c_antiAirTurret": 21364,
+   "ActionId(b_landFactory)_2": 21364,
+   "ActionId(b_airFactory)_2": 21364,
+   "b_mechFactoryT2": 21364,
+   "ActionId(b_seaFactory)_2": 21364,
+   "b_fabricatorT1": 21364,
+   "b_repairbay": 21364,
+   "b_laserDefence": 21364,
+   "b_outpostT1": 21364,
+   "b_experimentalLandFactory": 21364,
+   "b_antiNukeLauncherC": 21364,
+   "b_nukeLauncherC": 21364
+  },
+  "commandCenter": {
+   "c_1": 279937,
+   "u_builder": 279937,
+   "u_scout": 279937
+  },
+  "dropship": {
+   "109": 221321,
+   "110": 221321
+  },
+  "experimentalLandFactory": {
+   "c_1": 709,
+   "u_combatEngineer": 709,
+   "u_fireBee": 709,
+   "u_c_experimentalTank": 709,
+   "u_nautilusSubmarineLand": 709,
+   "u_experimentalHoverTank": 709,
+   "u_experimentalDropship": 709,
+   "u_experimentalSpider": 709
+  },
+  "extractorT1": {
+   "extractorT2_0": 177396
+  },
+  "extractorT2": {
+   "extractorT3_0": 108747
+  },
+  "extractorT3": {
+   "extractorT3_overclocked_0": 19560,
+   "extractorT3_reinforced_1": 19560
+  },
+  "extractorT3_overclocked": {
+   "_0": 18443,
+   "extractorT3_1": 18443
+  },
+  "extractorT3_reinforced": {
+   "_0": 110467,
+   "extractorT3_1": 110467
+  },
+  "fabricatorT1": {
+   "fabricatorT2_0": 55021
+  },
+  "fabricatorT2": {
+   "fabricatorT3_0": 32362
+  },
+  "hovercraft": {
+   "109": 8771,
+   "110": 8771
+  },
+  "landFactory": {
+   "c_1": 686835,
+   "u_builder": 686835,
+   "u_scout": 686835,
+   "u_c_tank": 686835,
+   "u_hoverTank": 686835,
+   "u_c_artillery": 686835,
+   "u_hovercraft": 129487,
+   "u_missileTank": 129487,
+   "u_plasmaTank": 129487,
+   "u_heavyTank": 129487,
+   "u_combatEngineer": 129487,
+   "u_heavyArtillery": 129487,
+   "u_heavyHoverTank": 129487,
+   "u_c_laserTank": 129487,
+   "u_c_mammothTank": 129487,
+   "110": 557348
+  },
+  "laserDefence": {
+   "102": 4827
+  },
+  "mechBunker": {
+   "mechBunkerDeployed_0": 27016
+  },
+  "mechEngineer": {
+   "c_2": 4974,
+   "b_mechGun": 4974,
+   "b_mechMissile": 4974,
+   "b_mechBunkerDeployed": 4974,
+   "b_builderShip": 4974,
+   "b_mechFactory": 4974,
+   "b_mechFactoryT2": 4974,
+   "ActionId(b_airFactory)_2": 4974,
+   "ActionId(b_seaFactory)_2": 4974,
+   "b_repairbay": 4974,
+   "b_c_turret_t1": 4974,
+   "b_c_antiAirTurret": 4974,
+   "b_laserDefence": 4974,
+   "b_outpostT1": 4974,
+   "b_extractorT1": 4974,
+   "b_fabricatorT1": 4974,
+   "b_extractorT2": 4974,
+   "b_experimentalLandFactory": 4974,
+   "b_antiNukeLauncherC": 4974,
+   "b_nukeLauncherC": 4974
+  },
+  "mechFactory": {
+   "c_1": 23689,
+   "mechFactoryT2_2": 23689,
+   "u_builder": 23689,
+   "u_mechGun": 23689,
+   "u_mechMissile": 23689,
+   "u_mechArtillery": 23689,
+   "u_mechBunker": 23689
+  },
+  "mechFactoryT2": {
+   "c_1": 52843,
+   "u_builder": 52843,
+   "u_mechGun": 52843,
+   "u_mechMissile": 52843,
+   "u_mechEngineer": 52843,
+   "u_mechArtillery": 52843,
+   "u_mechBunker": 52843,
+   "u_mechMinigun": 52843,
+   "u_mechLaser": 52843,
+   "u_mechLightning": 52843,
+   "u_mechHeavyMissile": 52843,
+   "u_mechFlame": 52843
+  },
+  "modularSpider": {
+   "c_2": 71,
+   "_28": 71,
+   "_22": 71,
+   "_23": 71,
+   "_24": 71,
+   "_25": 71,
+   "_26": 71,
+   "_27": 71,
+   "b_builder": 71,
+   "b_builderShip": 71,
+   "b_combatEngineer": 71,
+   "b_heavyTank": 71,
+   "b_hovercraft": 71,
+   "b_heavyHoverTank": 71,
+   "b_c_artillery": 71,
+   "b_scout": 71,
+   "b_c_turret_t1": 71,
+   "b_c_turret_t1_artillery": 71,
+   "b_c_antiAirTurret": 71,
+   "b_extractorT1": 71,
+   "b_fabricatorT1": 71,
+   "b_landFactory": 71,
+   "b_mechFactory": 71,
+   "b_airFactory": 71,
+   "b_seaFactory": 71,
+   "b_laserDefence": 71,
+   "b_repairbay": 71,
+   "b_bomber": 71,
+   "_21": 71,
+   "_29": 71,
+   "_30": 71,
+   "_31": 71
+  },
+  "modularSpider_antinuke": {
+   "_7": 9,
+   "_1": 9,
+   "_2": 9,
+   "_3": 9,
+   "_0": 9,
+   "_4": 9,
+   "_5": 9,
+   "modularSpider_emptySlot_6": 9,
+   "modularSpider_emptySlot_8": 9,
+   "modularSpider_emptySlot_9": 9,
+   "_10": 9,
+   "_11": 9
+  },
+  "modularSpider_emptySlot": {
+   "modularSpider_smallgunturret_0": 408,
+   "modularSpider_gunturret_1": 408,
+   "modularSpider_lightning_2": 408,
+   "modularSpider_artillery_3": 408,
+   "modularSpider_antiair_4": 408,
+   "modularSpider_fabricator_5": 408,
+   "modularSpider_laserdefense_6": 408,
+   "modularSpider_shieldGen_7": 408,
+   "modularSpider_speedIncomplete_8": 408,
+   "modularSpider_antinuke_9": 408,
+   "modularSpider_blink_10": 408,
+   "_11": 408,
+   "_12": 408
+  },
+  "modularSpider_lightning": {
+   "_1": 9,
+   "modularSpider_emptySlot_0": 9,
+   "modularSpider_emptySlot_2": 9,
+   "modularSpider_emptySlot_3": 9,
+   "_4": 9,
+   "_5": 9
+  },
+  "nautilusSubmarineLand": {
+   "_10": 30,
+   "_11": 30,
+   "cbuildAntiNuke": 30,
+   "nautilusSubmarineSurface_6": 30,
+   "nautilusSubmarine_7": 30,
+   "claunchScoutBot": 30,
+   "u_lightSub": 30,
+   "u_gunBoat": 30,
+   "u_missileShip": 30,
+   "u_builderShip": 30,
+   "u_hoverTank": 30,
+   "nautilusSubmarineSurface_8": 30,
+   "nautilusSubmarineLand_12": 30
+  },
+  "nautilusSubmarineSurface": {
+   "_9": 273,
+   "_10": 273,
+   "cbuildAntiNuke": 273,
+   "nautilusSubmarineSurface_6": 273,
+   "nautilusSubmarine_7": 273,
+   "claunchScoutBot": 273,
+   "109": 273,
+   "110": 273,
+   "u_lightSub": 273,
+   "u_gunBoat": 273,
+   "u_missileShip": 273,
+   "u_builderShip": 273,
+   "u_hoverTank": 273,
+   "nautilusSubmarineLand_11": 273
+  },
+  "outpostT1": {
+   "outpostT2_0": 71
+  },
+  "repairbay": {
+   "c_2": 43224,
+   "c_3": 43224
+  },
+  "seaFactory": {
+   "c_1": 20937,
+   "110": 20937,
+   "u_builderShip": 20937,
+   "u_gunBoat": 20937,
+   "u_lightSub": 20937,
+   "u_missileShip": 20937,
+   "u_hovercraft": 20937,
+   "u_battleShip": 20937,
+   "u_attackSubmarine": 20937,
+   "u_heavyAAShip": 9434,
+   "u_heavyBattleship": 9434,
+   "u_heavyMissileShip": 9434,
+   "u_heavySub": 9434,
+   "u_nautilusSubmarine": 9434,
+   "u_experiementalCarrier": 9434
+  }
+ },
+ "live_unit_types": [
+  "aaBeamGunship",
+  "airFactory",
+  "amphibiousJet",
+  "antiAirTurretFlak",
+  "antiNukeLauncherC",
+  "attackSubmarine",
+  "battleShip",
+  "bomber",
+  "builder",
+  "c_antiAirTurret",
+  "c_antiAirTurretT2",
+  "c_antiAirTurretT3",
+  "c_artillery",
+  "c_experimentalTank",
+  "c_helicopter",
+  "c_interceptor",
+  "c_laserTank",
+  "c_mammothTank",
+  "c_tank",
+  "c_turret_t1",
+  "c_turret_t1_artillery",
+  "c_turret_t1_lightning",
+  "c_turret_t2_artillery",
+  "c_turret_t2_flame",
+  "c_turret_t2_gun",
+  "c_turret_t2_lightning",
+  "c_turret_t3_gun",
+  "combatEngineer",
+  "commandCenter",
+  "dropship",
+  "experimentalLandFactory",
+  "extractorT1",
+  "extractorT2",
+  "extractorT3",
+  "extractorT3_overclocked",
+  "extractorT3_reinforced",
+  "fabricatorT1",
+  "fabricatorT2",
+  "fabricatorT3",
+  "fireBee",
+  "gunBoat",
+  "gunShip",
+  "heavyArtillery",
+  "heavyBattleship",
+  "heavyHoverTank",
+  "heavyInterceptor",
+  "heavyTank",
+  "hoverTank",
+  "hovercraft",
+  "landFactory",
+  "laserDefence",
+  "lightGunship",
+  "lightSub",
+  "mechArtillery",
+  "mechBunker",
+  "mechEngineer",
+  "mechFactory",
+  "mechFactoryT2",
+  "mechFlame",
+  "mechGun",
+  "mechHeavyMissile",
+  "mechLaser",
+  "mechLightning",
+  "mechMinigun",
+  "mechMissile",
+  "missileAirship",
+  "missileShip",
+  "missileTank",
+  "modularSpider",
+  "modularSpider_antinuke",
+  "modularSpider_emptySlot",
+  "modularSpider_lightning",
+  "nautilusSubmarineLand",
+  "nautilusSubmarineSurface",
+  "outpostT1",
+  "plasmaTank",
+  "repairbay",
+  "scout",
+  "seaFactory",
+  "spyDrone"
+ ],
+ "compiled_units": [
+  {
+   "name": "tree",
+   "field": "A",
+   "impl": "al",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "repairbay",
+   "field": "B",
+   "impl": "r",
+   "price": 1500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "NukeLaucher",
+   "field": "C",
+   "impl": "q",
+   "price": 45000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "AntiNukeLaucher",
+   "field": "D",
+   "impl": "c",
+   "price": 15000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "mammothTank",
+   "field": "E",
+   "impl": "l",
+   "price": 3900,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "experimentalTank",
+   "field": "F",
+   "impl": "d",
+   "price": 14000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "experimentalLandFactory",
+   "field": "G",
+   "impl": "f",
+   "price": 11000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "crystalResource",
+   "field": "H",
+   "impl": "e",
+   "price": 5000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "wall_v",
+   "field": "I",
+   "impl": "w",
+   "price": 100,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "fabricator",
+   "field": "J",
+   "impl": "h",
+   "price": 1500,
+   "upgrade_t2": 3000,
+   "upgrade_t3": 5000
+  },
+  {
+   "name": "attackSubmarine",
+   "field": "K",
+   "impl": "e",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "builderShip",
+   "field": "L",
+   "impl": "b",
+   "price": 500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "amphibiousJet",
+   "field": "M",
+   "impl": "c",
+   "price": 2000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "supplyDepot",
+   "field": "N",
+   "impl": "v",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "experimentalHoverTank",
+   "field": "O",
+   "impl": "c",
+   "price": 21000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "turret_artillery",
+   "field": "P",
+   "impl": "b",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "turret_flamethrower",
+   "field": "Q",
+   "impl": "b",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "fogRevealer",
+   "field": "R",
+   "impl": "u",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "spreadingFire",
+   "field": "S",
+   "impl": "ai",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "antiAirTurretT2",
+   "field": "T",
+   "impl": "a",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "turretT2",
+   "field": "U",
+   "impl": "b",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "turretT3",
+   "field": "V",
+   "impl": "b",
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "damagingBorder",
+   "field": "W",
+   "impl": "f",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "zoneMarker",
+   "field": "X",
+   "impl": "f",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "bug",
+   "field": "Y",
+   "impl": null,
+   "price": null,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "editorOrBuilder",
+   "field": "Y",
+   "impl": "h",
+   "price": 500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "dummyNonUnitWithTeam",
+   "field": "Z",
+   "impl": "t",
+   "price": 9999,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "extractor",
+   "field": "a",
+   "impl": "g",
+   "price": 700,
+   "upgrade_t2": 1200,
+   "upgrade_t3": 2500
+  },
+  {
+   "name": "landFactory",
+   "field": "b",
+   "impl": "m",
+   "price": 700,
+   "upgrade_t2": 2000,
+   "upgrade_t3": null
+  },
+  {
+   "name": "airFactory",
+   "field": "c",
+   "impl": "a",
+   "price": 1000,
+   "upgrade_t2": 1500,
+   "upgrade_t3": null
+  },
+  {
+   "name": "seaFactory",
+   "field": "d",
+   "impl": "t",
+   "price": 1000,
+   "upgrade_t2": 2000,
+   "upgrade_t3": null
+  },
+  {
+   "name": "commandCenter",
+   "field": "e",
+   "impl": "e",
+   "price": 3000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "turret",
+   "field": "f",
+   "impl": "b",
+   "price": 500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "antiAirTurret",
+   "field": "g",
+   "impl": "a",
+   "price": 600,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "builder",
+   "field": "h",
+   "impl": "b",
+   "price": 500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "tank",
+   "field": "i",
+   "impl": "n",
+   "price": 350,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "hoverTank",
+   "field": "j",
+   "impl": "g",
+   "price": 450,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "artillery",
+   "field": "k",
+   "impl": "a",
+   "price": 900,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "helicopter",
+   "field": "l",
+   "impl": "f",
+   "price": 650,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "airShip",
+   "field": "m",
+   "impl": "a",
+   "price": 600,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "gunShip",
+   "field": "n",
+   "impl": "e",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "missileShip",
+   "field": "o",
+   "impl": "d",
+   "price": 900,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "gunBoat",
+   "field": "p",
+   "impl": "c",
+   "price": 300,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "megaTank",
+   "field": "q",
+   "impl": "m",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "laserTank",
+   "field": "r",
+   "impl": "k",
+   "price": 1300,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "hovercraft",
+   "field": "s",
+   "impl": "i",
+   "price": 600,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "ladybug",
+   "field": "t",
+   "impl": "a",
+   "price": 400,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "battleShip",
+   "field": "u",
+   "impl": "a",
+   "price": 1500,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "tankDestroyer",
+   "field": "v",
+   "impl": "o",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "heavyTank",
+   "field": "w",
+   "impl": "f",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "heavyHoverTank",
+   "field": "x",
+   "impl": "e",
+   "price": 1000,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  },
+  {
+   "name": "laserDefence",
+   "field": "y",
+   "impl": "p",
+   "price": 1200,
+   "upgrade_t2": 2000,
+   "upgrade_t3": null
+  },
+  {
+   "name": "dropship",
+   "field": "z",
+   "impl": "d",
+   "price": 800,
+   "upgrade_t2": null,
+   "upgrade_t3": null
+  }
+ ],
+ "produced_by": {
+  "AirFactory": [
+   {
+    "unit": "missileAirship",
+    "pos": 6.0,
+    "tech": null
+   }
+  ],
+  "IGNORE": [
+   {
+    "unit": "aaBeamGunship_afterburn",
+    "pos": null,
+    "tech": null
+   }
+  ],
+  "NONE": [
+   {
+    "unit": "mechFactoryT2",
+    "pos": 4.5,
+    "tech": null
+   },
+   {
+    "unit": "mechBunkerDeployed",
+    "pos": null,
+    "tech": null
+   },
+   {
+    "unit": "mechBunkerDeployed",
+    "pos": null,
+    "tech": null
+   },
+   {
+    "unit": "mechFlyingTakeoff",
+    "pos": null,
+    "tech": null
+   },
+   {
+    "unit": "nautilusSubmarineSurface",
+    "pos": null,
+    "tech": null
+   }
+  ],
+  "None": [
+   {
+    "unit": "bugMeleeT31",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "bugMeleeLarge",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "bugMeleeSmall",
+    "pos": 2.0,
+    "tech": null
+   }
+  ],
+  "SeaFactory": [
+   {
+    "unit": "experiementalCarrier",
+    "pos": 10.0,
+    "tech": null
+   }
+  ],
+  "airFactory": [
+   {
+    "unit": "lightGunship",
+    "pos": 1.0,
+    "tech": null
+   },
+   {
+    "unit": "c_interceptor",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "c_helicopter",
+    "pos": 3.0,
+    "tech": null
+   },
+   {
+    "unit": "spyDrone",
+    "pos": 3.1,
+    "tech": null
+   },
+   {
+    "unit": "heavyInterceptor",
+    "pos": 4.0,
+    "tech": null
+   },
+   {
+    "unit": "aaBeamGunship",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "bomber",
+    "pos": 6.0,
+    "tech": null
+   }
+  ],
+  "bugNest": [
+   {
+    "unit": "bugSpore",
+    "pos": 1.0,
+    "tech": null
+   },
+   {
+    "unit": "bugFly",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "bugMelee",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "bugRanged",
+    "pos": 3.0,
+    "tech": null
+   },
+   {
+    "unit": "bugPickup",
+    "pos": 3.0,
+    "tech": null
+   },
+   {
+    "unit": "bugWasp",
+    "pos": 3.0,
+    "tech": null
+   },
+   {
+    "unit": "bugBee",
+    "pos": 4.0,
+    "tech": null
+   },
+   {
+    "unit": "bugRangedT2",
+    "pos": 6.0,
+    "tech": null
+   }
+  ],
+  "builder": [
+   {
+    "unit": "mechFactory",
+    "pos": 6.5,
+    "tech": null
+   }
+  ],
+  "commandCenter": [
+   {
+    "unit": "scout",
+    "pos": 2.0,
+    "tech": null
+   }
+  ],
+  "experimentalLandFactory": [
+   {
+    "unit": "combatEngineer",
+    "pos": 0.9,
+    "tech": null
+   },
+   {
+    "unit": "fireBee",
+    "pos": 1.0,
+    "tech": null
+   },
+   {
+    "unit": "nautilusSubmarineLand",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "experimentalDropship",
+    "pos": 5.0,
+    "tech": null
+   },
+   {
+    "unit": "experimentalSpider",
+    "pos": 6.0,
+    "tech": null
+   }
+  ],
+  "experimentalSpider": [
+   {
+    "unit": "mechFactory",
+    "pos": 0.5,
+    "tech": null
+   }
+  ],
+  "landFactory": [
+   {
+    "unit": "scout",
+    "pos": 1.1,
+    "tech": null
+   },
+   {
+    "unit": "missileTank",
+    "pos": 5.0,
+    "tech": null
+   },
+   {
+    "unit": "plasmaTank",
+    "pos": 5.0,
+    "tech": null
+   },
+   {
+    "unit": "combatEngineer",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "heavyArtillery",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "c_mammothTank",
+    "pos": 8.0,
+    "tech": null
+   }
+  ],
+  "mechFactory": [
+   {
+    "unit": "NULL",
+    "pos": 1.5,
+    "tech": null
+   },
+   {
+    "unit": "mechArtillery",
+    "pos": 7.0,
+    "tech": null
+   },
+   {
+    "unit": "mechBunker",
+    "pos": 7.0,
+    "tech": null
+   }
+  ],
+  "mechFactoryT2": [
+   {
+    "unit": "NULL",
+    "pos": 1.5,
+    "tech": null
+   },
+   {
+    "unit": "mechEngineer",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "mechArtillery",
+    "pos": 7.0,
+    "tech": null
+   },
+   {
+    "unit": "mechBunker",
+    "pos": 7.0,
+    "tech": null
+   },
+   {
+    "unit": "mechMinigun",
+    "pos": 8.0,
+    "tech": null
+   },
+   {
+    "unit": "mechLaser",
+    "pos": 8.1,
+    "tech": null
+   },
+   {
+    "unit": "mechLightning",
+    "pos": 8.1,
+    "tech": null
+   },
+   {
+    "unit": "mechHeavyMissile",
+    "pos": 8.2,
+    "tech": null
+   },
+   {
+    "unit": "mechFlame",
+    "pos": 9.0,
+    "tech": null
+   }
+  ],
+  "seaFactory": [
+   {
+    "unit": "lightSub",
+    "pos": 2.0,
+    "tech": null
+   },
+   {
+    "unit": "heavyAAShip",
+    "pos": 5.0,
+    "tech": null
+   },
+   {
+    "unit": "heavyBattleship",
+    "pos": 5.0,
+    "tech": null
+   },
+   {
+    "unit": "heavyMissileShip",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "heavySub",
+    "pos": 6.0,
+    "tech": null
+   },
+   {
+    "unit": "nautilusSubmarine",
+    "pos": 6.0,
+    "tech": null
+   }
+  ]
+ },
+ "builtin_upgrades": [
+  {
+   "from": "landFactory",
+   "to": "landFactory (tech 2)",
+   "action_id": "110",
+   "price": 2000,
+   "note": "compiled action; target_type is null so the agent drops it"
+  },
+  {
+   "from": "airFactory",
+   "to": "airFactory (tech 2)",
+   "action_id": "110",
+   "price": 1500,
+   "note": "compiled action; target_type is null"
+  },
+  {
+   "from": "seaFactory",
+   "to": "seaFactory (tech 2)",
+   "action_id": "110",
+   "price": 2000,
+   "note": "compiled action; target_type is null"
+  },
+  {
+   "from": "laserDefence",
+   "to": "laserDefence (upgraded)",
+   "action_id": "102",
+   "price": 2000,
+   "note": "compiled action; target_type is null"
+  }
+ ]
+}
