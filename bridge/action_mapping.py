@@ -1864,8 +1864,10 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         # AI's ranged hulls out-trade the tank blob.  Swap this order to
         # artillery until the 1:2 ratio is restored (see _ARTILLERY_PER_TANK).
         produce = 2
-    # 兵种比例：地面占比超限时，本轮产线先补空/海/高级兵。
-    produce = _composition_balance(produce, own, enemies, air_threat=air_threat)
+    # 兵种比例：地面占比超限时，本轮产线先补空/海/高级兵；后期/富局门槛更高。
+    produce = _composition_balance(
+        produce, own, enemies, air_threat=air_threat,
+        game_s=game_s, income=_income_estimate(own))
     # Shared spending state for every production call in this decision: the
     # game charges unit prices in command order, so unaffordable orders fall
     # off silently (see _train_commands).  ``chosen`` keeps the mech fallback
@@ -4741,17 +4743,41 @@ def _artillery_starved(own) -> bool:
 
 
 # 用户反馈（2026-12-02）：后期陆军（主要是 T1 坦克/炮）占比过高，高级兵、
-# 空军、海军太少。这里给各域设比例地板：地面超过上限时，把本轮的产线奖励
-# 从“继续堆地面”改成“补最缺且已有产线的一类”。空军直接走 air_mix；
-# 海/高级返回 0，让后面的补充产线（advanced/mech/sea）先花这份预算。
+# 空军、海军太少；比例要和时间、全局经济一起走——越到后期，高级兵/海空军
+# 占比越高。这里按“阶段进度” phase∈[0,1] 在开局值和后期值之间插值：
+# 时间 phase_s 从 10 分钟到 60 分钟线性抬升；收入 >=40/s 起也给 phase 加权
+# （全局经济越好越要求高级构成）。地面超过当时上限时，把本轮产线奖励从
+# “继续堆地面”改成“补最缺且已有产线的一类”：空军走 air_mix，海/高级返回 0，
+# 让补充产线（advanced/mech/sea）先花这份预算。
 _COMPOSITION_MIN_ARMY = 20
-_COMPOSITION_GROUND_CAP = 0.72
-_COMPOSITION_AIR_FLOOR = 0.15
-_COMPOSITION_SEA_FLOOR = 0.05
-_COMPOSITION_ADVANCED_FLOOR = 0.10
+_COMPOSITION_RAMP_START_S = 600.0
+_COMPOSITION_RAMP_END_S = 3600.0
+_COMPOSITION_INCOME_LOW = 40.0
+_COMPOSITION_INCOME_HIGH = 100.0
+_COMPOSITION_GROUND_CAP_EARLY = 0.85
+_COMPOSITION_GROUND_CAP_LATE = 0.50
+_COMPOSITION_AIR_FLOOR_EARLY = 0.05
+_COMPOSITION_AIR_FLOOR_LATE = 0.27
+_COMPOSITION_SEA_FLOOR_EARLY = 0.02
+_COMPOSITION_SEA_FLOOR_LATE = 0.15
+_COMPOSITION_ADVANCED_FLOOR_EARLY = 0.05
+_COMPOSITION_ADVANCED_FLOOR_LATE = 0.35
 _ADVANCED_CLASSES = {"heavy_tank", "laser_tank", "mammoth_tank",
                      "mech", "experimental"}
 _COMPOSITION_DEBUG = {"s": -1e9}
+
+
+def _composition_phase(game_s, income) -> float:
+    """0=开局（地面为主），1=后期富局（高级兵/海空军为主）。"""
+    by_time = ((float(game_s or 0.0) - _COMPOSITION_RAMP_START_S)
+               / (_COMPOSITION_RAMP_END_S - _COMPOSITION_RAMP_START_S))
+    by_income = ((float(income or 0.0) - _COMPOSITION_INCOME_LOW)
+                 / (_COMPOSITION_INCOME_HIGH - _COMPOSITION_INCOME_LOW))
+    return max(0.0, min(1.0, max(by_time, by_income)))
+
+
+def _lerp(early, late, phase):
+    return early + (late - early) * phase
 
 
 def _composition_counts(own):
@@ -4772,14 +4798,27 @@ def _composition_counts(own):
     return counts
 
 
-def _composition_balance(produce, own, enemies, *, air_threat=False):
-    """地面占比超限时，返回本轮该优先补的产线（5=air_mix，0=补充产线）。"""
+def _composition_balance(produce, own, enemies, *, air_threat=False,
+                         game_s=0.0, income=0.0):
+    """地面占比超限时，返回本轮该优先补的产线（5=air_mix，0=补充产线）。
+
+    阈值随时间/收入抬升：后期和富局要求更高的空军/海军/高级兵占比。
+    """
     counts = _composition_counts(own)
     total = sum(counts.values())
     if total < _COMPOSITION_MIN_ARMY:
         return produce
+    phase = _composition_phase(game_s, income)
+    ground_cap = _lerp(_COMPOSITION_GROUND_CAP_EARLY,
+                       _COMPOSITION_GROUND_CAP_LATE, phase)
+    air_floor = _lerp(_COMPOSITION_AIR_FLOOR_EARLY,
+                      _COMPOSITION_AIR_FLOOR_LATE, phase)
+    sea_floor = _lerp(_COMPOSITION_SEA_FLOOR_EARLY,
+                      _COMPOSITION_SEA_FLOOR_LATE, phase)
+    advanced_floor = _lerp(_COMPOSITION_ADVANCED_FLOOR_EARLY,
+                           _COMPOSITION_ADVANCED_FLOOR_LATE, phase)
     ground_share = counts["ground"] / total
-    if ground_share <= _COMPOSITION_GROUND_CAP:
+    if ground_share <= ground_cap:
         return produce
     enemy_air = sum(1 for unit in enemies or ()
                     if not getattr(unit, "building", False)
@@ -4788,25 +4827,28 @@ def _composition_balance(produce, own, enemies, *, air_threat=False):
                     if not getattr(unit, "building", False)
                     and _domain_group(unit) == "sea")
     gaps = []
-    air_gap = _COMPOSITION_AIR_FLOOR - counts["air"] / total
+    air_gap = air_floor - counts["air"] / total
     if air_gap > 0 and _idle_factory_present(own, "airfactory"):
         gaps.append((air_gap + (0.05 if air_threat or enemy_air else 0.0), 5))
     if _idle_factory_present(own, "seafactory"):
-        sea_gap = _COMPOSITION_SEA_FLOOR - counts["sea"] / total
+        sea_gap = sea_floor - counts["sea"] / total
         if sea_gap > 0:
             gaps.append((sea_gap + (0.05 if enemy_sea >= 4 else 0.0), 0))
-    advanced_gap = _COMPOSITION_ADVANCED_FLOOR - counts["advanced"] / total
+    advanced_gap = advanced_floor - counts["advanced"] / total
     if advanced_gap > 0 and (_upgraded_factory_present(own)
                              or _idle_factory_present(own, "mechfactory")):
         gaps.append((advanced_gap, 0))
     gaps.sort(key=lambda item: item[0], reverse=True)
     target = gaps[0][1] if gaps else None
-    now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
+    now = float(game_s or 0.0)
     if now - float(_COMPOSITION_DEBUG.get("s", -1e9)) >= 1000.0:
         _COMPOSITION_DEBUG["s"] = now
-        print(f"composition t={now:.0f} ground={counts['ground']}/{total} "
-              f"air={counts['air']} sea={counts['sea']} "
-              f"advanced={counts['advanced']} target={target}", flush=True)
+        print(f"composition t={now:.0f} phase={phase:.2f} "
+              f"ground={counts['ground']}/{total} air={counts['air']} "
+              f"sea={counts['sea']} advanced={counts['advanced']} "
+              f"cap={ground_cap:.2f} air_floor={air_floor:.2f} "
+              f"sea_floor={sea_floor:.2f} adv_floor={advanced_floor:.2f} "
+              f"target={target}", flush=True)
     return produce if target is None else target
 
 
