@@ -273,6 +273,31 @@ class Pilot:
         }, basis or f"upgrade {building_id} to {label}")
         return self.wait(rid) if wait else rid
 
+    def act(self, unit_ids, action: str, x: int | None = None, y: int | None = None,
+            target_unit_id: int | None = None, *, basis: str = "",
+            wait: bool = True, skip_missing: bool = False):
+        obs = self.observe()
+        ids = self._ids_from(unit_ids, obs, skip_missing=skip_missing)
+        self._ensure_delegated(ids)
+        payload = {"unit_ids": ids, "action": str(action)}
+        if x is not None and y is not None:
+            payload["x"] = int(x)
+            payload["y"] = int(y)
+        if target_unit_id is not None:
+            payload["target_unit_id"] = int(target_unit_id)
+        rid = self._send("act", payload, basis or f"act {action}")
+        return self.wait(rid) if wait else rid
+
+    def board(self, unit_ids, transport_id: int, *, basis: str = "",
+              wait: bool = True, skip_missing: bool = False):
+        obs = self.observe()
+        ids = self._ids_from(unit_ids, obs, skip_missing=skip_missing)
+        self._ensure_delegated(ids)
+        rid = self._send(
+            "board", {"unit_ids": ids, "target_unit_id": int(transport_id)},
+            basis or f"board transport {transport_id}")
+        return self.wait(rid) if wait else rid
+
 
 def main():
     ap = argparse.ArgumentParser()
