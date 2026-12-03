@@ -5,6 +5,8 @@ Environment switches:
     RW_VISIBLE=1|0        show the game window (default 1)
     RW_PORT=41236         agent port
     RW_GAME_DIR=...       game install dir
+    RW_LOG_DIR=...        agent/admin directory (default agent/logs-bot)
+    RW_KILL_EXISTING=0    keep other pilot instances (run a second client)
 
     python tools/start_pilot.py
 
@@ -57,21 +59,26 @@ def main() -> int:
         print(f"render profile: {exc}", file=sys.stderr)
         return 1
 
-    pids = _pilot_pids()
-    for pid in pids:
-        subprocess.run(["taskkill", "/PID", str(pid), "/F"],
-                       capture_output=True, text=True)
-    if pids:
-        print(f"stopped pilot instance(s): {pids}", flush=True)
-        import time
-        time.sleep(3)
+    restart = os.environ.get("RW_KILL_EXISTING", "1") != "0"
+    if restart:
+        pids = _pilot_pids()
+        for pid in pids:
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"],
+                           capture_output=True, text=True)
+        if pids:
+            print(f"stopped pilot instance(s): {pids}", flush=True)
+            import time
+            time.sleep(3)
 
     jar = REPO / "agent" / "dist" / "rw-rebuild-agent-pilot.jar"
     next_jar = REPO / "agent" / "dist" / "rw-rebuild-agent-next.jar"
-    if next_jar.is_file():
+    if restart and next_jar.is_file():
         shutil.copy2(next_jar, jar)
 
-    log_dir = REPO / "agent" / "logs-bot"
+    # The agent runs with the game dir as cwd, so a relative admin dir would
+    # land inside the game install; always hand it an absolute path.
+    log_dir = Path(os.environ.get("RW_LOG_DIR")
+                   or (REPO / "agent" / "logs-bot")).resolve()
     log_dir.mkdir(parents=True, exist_ok=True)
     port = os.environ.get("RW_PORT", "41236")
     snapshot_ms = os.environ.get("RW_SNAPSHOT_MS", "33")
