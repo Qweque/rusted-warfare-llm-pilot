@@ -2213,7 +2213,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
                 print(f"push t={game_s:.0f} target={target} sweep={push is not None} "
                       f"ours={len(_combat_units(own))} theirs={len(_combat_units(enemies))} "
                       f"cleanup={_cleanup_active(enemies)}", flush=True)
-            planned.extend(_movement_commands(own, target))
+            planned.extend(_movement_commands(own, target, enemies=enemies,
+                                              avoid_air=True))
     elif army == 3 and siege is None:
         target = _attack_target(enemies, enemy_hint)
         # Critical mass before a far attack.  The policy calls army=3 from the
@@ -2318,7 +2319,8 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
         elif creep is not None:
             # Not enough for a far push yet: clear a creep that is already
             # inside our half, or just sit on the defence line.
-            planned.extend(_movement_commands(own, creep))
+            planned.extend(_movement_commands(own, creep, enemies=enemies,
+                                              avoid_air=True))
         elif centre is not None:
             planned.extend(_movement_commands(
                 own, (int(centre.point.x), int(centre.point.y))))
@@ -2517,6 +2519,13 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
     except Exception:
         import traceback
         traceback.print_exc()
+    repair = _repair_commands(own, enemies, game_s,
+                              match_id=getattr(obs, "match_id", None))
+    if repair:
+        patients = {int(command["unit_ids"][0]) for command in repair
+                    if command.get("kind") == "move"}
+        planned = _strip_move_units(planned, patients)
+        planned.extend(repair)
     planned = _chunk_oversize(_stabilize_move_orders(planned, own, game_s))
     return planned
 
@@ -3771,6 +3780,7 @@ def _resource_site(centre, resources, width, height, own, enemies,
     cover = _COVER_CELLS ** 2
     turrets = [point for _unit, point in _structures(own, "turret")]
     escort_ready = len(_combat_units(own)) >= _FAR_POOL_ESCORT_ARMY
+    now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
     for x, y in resources:
         if not (0 <= x < width and 0 <= y < height):
             continue
@@ -3799,14 +3809,20 @@ def _resource_site(centre, resources, width, height, own, enemies,
         # army is big enough to send an escort (show49 stayed on one extractor
         # for a full match because the mid pools never met the 14-cell rule).
         if (not early_quiet
-                and distance > _EXTRACTOR_ESCORT_CELLS ** 2
-                and not _combat_near_cell(x, y, own, _FAR_SITE_ESCORT_CELLS)
-                and not _far_walk_escorted(centre, own, enemies)
-                and not _escort_can_be_sent(x, y, own, enemies)):
-            continue
+                and distance > _EXTRACTOR_ESCORT_CELLS ** 2):
+            covered = _combat_near_cell(x, y, own, _FAR_SITE_ESCORT_CELLS)
+            if _enemy_recent_near(x, y, now):
+                # 45 秒内附近见过敌人：不管家里安不安静，必须有军队贴着矿。
+                if not covered:
+                    continue
+            elif not (covered
+                      or _far_walk_escorted(centre, own, enemies)
+                      or _escort_can_be_sent(x, y, own, enemies)):
+                continue
         if _under_enemy_guns(x, y, enemies, turrets):
             continue
-        key = (distance, y, x)
+        # 刚清掉的那一路：优先去铺那边的矿（吃对方留下的经济点）。
+        key = (-_cleared_side_bonus(x, y, now), distance, y, x)
         if best is None or key < best[0]:
             best = (key, x, y)
     if best is None:
@@ -3869,11 +3885,15 @@ def free_extractor_sites(obs, map_data, blocked_cells=None,
         # (``_far_walk_escorted``): show51 kept sending builders to 45-cell
         # pools while the army fought raiders at home, and lost every builder.
         if (not early_quiet
-                and distance > _EXTRACTOR_ESCORT_CELLS ** 2
-                and not _combat_near_cell(x, y, own, _FAR_SITE_ESCORT_CELLS)
-                and not _far_walk_escorted(centre, own, enemies)
-                and not _escort_can_be_sent(x, y, own, enemies)):
-            continue
+                and distance > _EXTRACTOR_ESCORT_CELLS ** 2):
+            covered = _combat_near_cell(x, y, own, _FAR_SITE_ESCORT_CELLS)
+            if _enemy_recent_near(x, y, game_s):
+                if not covered:
+                    continue
+            elif not (covered
+                      or _far_walk_escorted(centre, own, enemies)
+                      or _escort_can_be_sent(x, y, own, enemies)):
+                continue
         if _under_enemy_guns(x, y, enemies, turrets):
             continue
         count += 1
@@ -6517,6 +6537,8 @@ def _set_map_rows(map_data):
         _CLEANUP_STATE["sweep_i"] = 0
         _ENEMY_MEMORY["cats"].clear()
         _ENEMY_MEMORY["seen_s"] = -1e9
+        _ENEMY_LAST["sectors"].clear()
+        _ENEMY_LAST["cleared"] = []
         _MAP_STATE["last_contact_s"] = -1e9
         _MAP_STATE["seen_units"] = False
         _MAP_STATE["own"] = ()
@@ -7118,6 +7140,70 @@ def _front_match(fronts, centre):
     return best[1] if best else None
 
 
+# 区域安全记忆（用户问题 2026-12-03：清掉一路后凭什么判断那边安全）：
+# 每个 16 格扇区记最后一次看到敌人的游戏秒；45 秒内见过敌人的扇区算“热”，
+# 只有真正有军队在附近才让建造者过去。被打散的那一路记成“已清区”，
+# 在有效期内优先去那边铺矿（吃对方留下的经济点）。
+_ENEMY_LAST = {"sectors": {}, "cleared": []}
+_ENEMY_LAST_CELLS = 16
+_RECENT_ENEMY_S = 45.0
+_CLEARED_HOLD_S = 240.0
+_CLEARED_RADIUS_CELLS = 28.0
+
+
+def _note_enemy_seen(enemies, now):
+    if now <= 0.0:
+        return
+    sectors = _ENEMY_LAST["sectors"]
+    for unit in enemies or ():
+        point = getattr(unit, "point", None)
+        if point is None:
+            continue
+        sectors[(int(point.x) // _ENEMY_LAST_CELLS,
+                 int(point.y) // _ENEMY_LAST_CELLS)] = float(now)
+    if len(sectors) > 4096:
+        cutoff = now - _RECENT_ENEMY_S
+        _ENEMY_LAST["sectors"] = {
+            key: stamp for key, stamp in sectors.items() if stamp >= cutoff}
+
+
+def _enemy_recent_near(x, y, now):
+    """这个格子附近 45 游戏秒内是否见过敌人（含相邻扇区）。"""
+    if now <= 0.0:
+        return False
+    sectors = _ENEMY_LAST["sectors"]
+    if not sectors:
+        return False
+    sx = int(x) // _ENEMY_LAST_CELLS
+    sy = int(y) // _ENEMY_LAST_CELLS
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            stamp = sectors.get((sx + dx, sy + dy))
+            if stamp is not None and now - stamp <= _RECENT_ENEMY_S:
+                return True
+    return False
+
+
+def _note_cleared_side(centre, now):
+    if now <= 0.0 or centre is None:
+        return
+    cleared = [item for item in _ENEMY_LAST["cleared"]
+               if now - item[2] <= _CLEARED_HOLD_S]
+    cleared.append((float(centre[0]), float(centre[1]), float(now)))
+    _ENEMY_LAST["cleared"] = cleared[-8:]
+
+
+def _cleared_side_bonus(x, y, now):
+    if now <= 0.0:
+        return 0
+    limit = _CLEARED_RADIUS_CELLS ** 2
+    for cx, cy, stamp in _ENEMY_LAST["cleared"]:
+        if now - stamp <= _CLEARED_HOLD_S and (
+                (x - cx) ** 2 + (y - cy) ** 2 <= limit):
+            return 1
+    return 0
+
+
 def _learned_front(own, enemies):
     """多路敌人时选一路推进；只有一路时返回 None（沿用整体目标逻辑）。
 
@@ -7129,6 +7215,7 @@ def _learned_front(own, enemies):
     height = int(_MAP_STATE.get("height") or 0)
     now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
     seq = int(_MAP_STATE.get("seq", 0))
+    _note_enemy_seen(enemies, now)
     fronts = _enemy_fronts(enemies)
     pending = _FRONT_LEARN.get("pending")
     if pending is not None:
@@ -7139,6 +7226,8 @@ def _learned_front(own, enemies):
             if held is not None:
                 _FRONT_STATE["target"] = pending["centre"]
                 return held
+            # 这一路在视野里散掉了：记成已清区，之后优先去那边扩矿。
+            _note_cleared_side(pending["centre"], now)
             _front_finish(own, enemies, now)
     if len(fronts) < 2:
         _FRONT_STATE["target"] = None
@@ -7957,7 +8046,8 @@ def _ferry_sail(transport, island):
              "x": int(island[0]), "y": int(island[1])}]
 
 
-def _movement_commands(own, target, artillery_to=None, game_s=None):
+def _movement_commands(own, target, artillery_to=None, game_s=None,
+                       enemies=None, avoid_air=False):
     mobile = [
         unit for unit in own
         if not getattr(unit, "building", False)
@@ -8037,15 +8127,24 @@ def _movement_commands(own, target, artillery_to=None, game_s=None):
 
     target_pairs = []
     artillery_pairs = []
+    air_threats = _air_all_threats(enemies) if avoid_air else ()
     for unit in ground:
         point = getattr(unit, "point", None)
         start = None if point is None else (int(point.x), int(point.y))
         unit_id = int(unit.unit_id)
         if (artillery_to is not None
                 and _classify_unit(getattr(unit, "type", "")) == "artillery"):
-            artillery_pairs.append((unit_id, start, artillery_to))
+            dest = artillery_to
+            threats = _air_threats_for(unit, air_threats)
+            if threats:
+                dest = _air_avoid_goal(unit, dest, threats)
+            artillery_pairs.append((unit_id, start, dest))
         else:
-            target_pairs.append((unit_id, start, target))
+            dest = target
+            threats = _air_threats_for(unit, air_threats)
+            if threats:
+                dest = _air_avoid_goal(unit, dest, threats)
+            target_pairs.append((unit_id, start, dest))
     waypoint_commands, attempted, resolved = _waypoint_move_commands(
         rows, target_pairs)
     commands.extend(waypoint_commands)
@@ -8062,6 +8161,108 @@ _KITE_MARGIN_CELLS = 1.5
 _KITE_STANDOFF_CELLS = 2.0
 
 
+# 修复湾一次只修一个单位（用户 2026-12-03 指出）。每个湾记住当前病人，
+# 修满才换下一个；不要把一群残血单位同时塞过去。
+_REPAIR_HP_FRACTION = 0.65
+_REPAIR_DONE_FRACTION = 0.98
+_REPAIR_PATIENT_CELLS = 40.0
+_REPAIR_ENEMY_CELLS = 12.0
+_REPAIR_STATE: dict[str, Any] = {"match": None, "patient": {}}
+
+
+def _repair_bays(own):
+    return [unit for unit in own
+            if getattr(unit, "building", False)
+            and "repairbay" in str(getattr(unit, "type", "")).lower()
+            and getattr(unit, "point", None) is not None
+            and float(getattr(unit, "progress", 1.0) or 0.0) >= 1.0]
+
+
+def _repair_candidates(own, enemies, bay):
+    out = []
+    for unit in own:
+        if getattr(unit, "building", False):
+            continue
+        if getattr(unit, "domain", "") == "build":
+            continue
+        point = getattr(unit, "point", None)
+        max_hp = float(getattr(unit, "max_hp", 0) or 0)
+        if point is None or max_hp <= 0.0:
+            continue
+        fraction = float(getattr(unit, "hp", 0) or 0) / max_hp
+        if fraction > _REPAIR_HP_FRACTION:
+            continue
+        if _enemy_near(unit, enemies, _REPAIR_ENEMY_CELLS):
+            continue
+        if (math.hypot(point.x - bay.point.x, point.y - bay.point.y)
+                > _REPAIR_PATIENT_CELLS):
+            continue
+        out.append((fraction, int(unit.unit_id), unit))
+    return out
+
+
+def _repair_commands(own, enemies, game_s, match_id=None):
+    """Route one damaged unit per repair bay home to heal (one at a time)."""
+    bays = _repair_bays(own)
+    if match_id != _REPAIR_STATE.get("match"):
+        _REPAIR_STATE.update(match=match_id, patient={})
+    if not bays:
+        return []
+    patients = _REPAIR_STATE.setdefault("patient", {})
+    by_id = {int(unit.unit_id): unit for unit in own}
+    rows = _MAP_STATE.get("rows")
+    commands: list[dict[str, Any]] = []
+    for bay in bays:
+        bay_id = int(bay.unit_id)
+        patient = by_id.get(patients.get(bay_id))
+        if patient is not None:
+            max_hp = float(getattr(patient, "max_hp", 0) or 0)
+            fraction = float(getattr(patient, "hp", 0) or 0) / max(max_hp, 1.0)
+            if (getattr(patient, "building", False)
+                    or fraction >= _REPAIR_DONE_FRACTION):
+                patient = None
+        if patient is None:
+            candidates = _repair_candidates(own, enemies, bay)
+            if not candidates:
+                patients.pop(bay_id, None)
+                continue
+            candidates.sort(key=lambda item: (item[0], item[1]))
+            patient = candidates[0][2]
+            patients[bay_id] = int(patient.unit_id)
+        point = getattr(patient, "point", None)
+        if point is None:
+            continue
+        unit_id = int(patient.unit_id)
+        dest = (int(bay.point.x), int(bay.point.y))
+        if rows is not None:
+            pairs = [(unit_id, (int(point.x), int(point.y)), dest)]
+            move_commands, _attempted, resolved = _waypoint_move_commands(
+                rows, pairs)
+            if resolved:
+                commands.extend(move_commands)
+            continue
+        commands.append({"kind": "delegate", "unit_ids": [unit_id]})
+        commands.append({"kind": "move", "unit_ids": [unit_id],
+                         "x": dest[0], "y": dest[1]})
+    return commands
+
+
+def _strip_move_units(commands, unit_ids):
+    """Remove ``unit_ids`` from earlier group moves (repair takes priority)."""
+    drop = {int(uid) for uid in unit_ids}
+    out = []
+    for command in commands:
+        if command.get("kind") in ("move", "delegate"):
+            ids = [int(uid) for uid in command.get("unit_ids", ())
+                   if int(uid) not in drop]
+            if not ids:
+                continue
+            out.append(dict(command, unit_ids=ids))
+        else:
+            out.append(command)
+    return out
+
+
 def _can_answer(unit, enemy) -> bool:
     """True when ``unit`` can damage ``enemy`` at all (so a kite trades).
 
@@ -8076,29 +8277,153 @@ def _can_answer(unit, enemy) -> bool:
 
 
 def _can_hurt(enemy, unit) -> bool:
-    """True when ``enemy`` can actually damage ``unit`` (a real threat)."""
+    """True when ``enemy`` can actually damage ``unit`` (a real threat).
+
+    Interceptors and spy drones cannot attack ground, so a tank does not have
+    to run from them (they only threaten our own aircraft).
+    """
     stats = unit_stats.lookup(getattr(enemy, "type", ""))
     if unit_stats.is_air(getattr(unit, "type", ""),
                          getattr(unit, "movement", None)):
         return bool(stats is not None and stats.can_attack_air)
+    if _unit_is_air(enemy):
+        return unit_stats.can_attack_land(getattr(enemy, "type", ""))
     return _unit_reach(enemy) > 0.0
 
 
-def _air_only_push_commands(mobile, target):
+_AIR_AVOID_MARGIN = 1.5   # cells beyond an aircraft's weapon reach
+_AIR_AVOID_SCAN = 26.0    # only aircraft this close are worth reacting to
+
+
+def _air_all_threats(enemies):
+    """(x, y, reach_cells) of visible aircraft that can damage ground units."""
+    out = []
+    for enemy in enemies or ():
+        if getattr(enemy, "building", False) or not _unit_is_air(enemy):
+            continue
+        if not unit_stats.can_attack_land(getattr(enemy, "type", "")):
+            continue
+        point = getattr(enemy, "point", None)
+        reach = _unit_reach(enemy)
+        if point is not None and reach > 0.0:
+            out.append((float(point.x), float(point.y), reach))
+    return out
+
+
+def _air_threats_for(unit, threats):
+    """Threat bubbles that matter for one unit (only if it cannot shoot air)."""
+    if not threats or _domain_group(unit) == "air":
+        return []
+    if _can_attack_air_unit(unit):
+        return []
+    point = getattr(unit, "point", None)
+    if point is None:
+        return []
+    x, y = float(point.x), float(point.y)
+    out = []
+    for cx, cy, reach in threats:
+        limit = reach + _AIR_AVOID_SCAN
+        if (cx - x) ** 2 + (cy - y) ** 2 <= limit * limit:
+            out.append((cx, cy, reach))
+    return out
+
+
+def _air_escape(start, threats):
+    """Nearest point just outside the deepest covering aircraft reach."""
+    sx, sy = float(start[0]), float(start[1])
+    best = None
+    for cx, cy, reach in threats:
+        radius = reach + _AIR_AVOID_MARGIN
+        distance = math.hypot(sx - cx, sy - cy)
+        if distance > radius:
+            continue
+        if best is None or radius - distance > best[0]:
+            ux = (sx - cx) / max(distance, 1e-6)
+            uy = (sy - cy) / max(distance, 1e-6)
+            best = (radius - distance,
+                    (cx + ux * (radius + 1.0), cy + uy * (radius + 1.0)))
+    return best[1] if best is not None else None
+
+
+def _air_detour(start, goal, threats):
+    """Waypoint that skirts aircraft weapon bubbles on the route to ``goal``.
+
+    Returns None when the straight route stays outside every bubble.  A unit
+    already inside a bubble steps radially out of it; a target inside a bubble
+    is approached only up to the bubble edge.
+    """
+    sx, sy = float(start[0]), float(start[1])
+    gx, gy = float(goal[0]), float(goal[1])
+    dx, dy = gx - sx, gy - sy
+    span = math.hypot(dx, dy)
+    best = None
+    for cx, cy, reach in threats:
+        radius = reach + _AIR_AVOID_MARGIN
+        if span <= 1e-6:
+            t = 0.0
+        else:
+            t = ((cx - sx) * dx + (cy - sy) * dy) / (span * span)
+            t = max(0.0, min(1.0, t))
+        px, py = sx + t * dx, sy + t * dy
+        incursion = radius - math.hypot(cx - px, cy - py)
+        if incursion <= 0.0:
+            continue
+        start_d = math.hypot(sx - cx, sy - cy)
+        goal_d = math.hypot(gx - cx, gy - cy)
+        if goal_d <= radius:
+            ux, uy = (gx - cx) / max(goal_d, 1e-6), (gy - cy) / max(goal_d, 1e-6)
+            point = (cx + ux * (radius + 1.0), cy + uy * (radius + 1.0))
+        elif start_d <= radius:
+            ux, uy = (sx - cx) / max(start_d, 1e-6), (sy - cy) / max(start_d, 1e-6)
+            point = (cx + ux * (radius + 1.0), cy + uy * (radius + 1.0))
+        elif span <= 1e-6:
+            continue
+        else:
+            nx, ny = -dy / span, dx / span
+            one = (cx + nx * (radius + 1.0), cy + ny * (radius + 1.0))
+            two = (cx - nx * (radius + 1.0), cy - ny * (radius + 1.0))
+            point = (one if math.hypot(one[0] - gx, one[1] - gy)
+                     <= math.hypot(two[0] - gx, two[1] - gy) else two)
+        if best is None or incursion > best[0]:
+            best = (incursion, point)
+    if best is None:
+        return None
+    return (int(round(best[1][0])), int(round(best[1][1])))
+
+
+def _air_avoid_goal(unit, goal, threats):
+    """``goal`` replaced by a bubble-skirting waypoint when needed."""
+    point = getattr(unit, "point", None)
+    if point is None:
+        return goal
+    detour = _air_detour((int(point.x), int(point.y)), goal, threats)
+    return goal if detour is None else detour
+
+
+def _air_only_push_commands(mobile, target, air_threats=()):
     """敌人只剩空军：自家空军与能打空中的地面单位压上，其余原地。
 
-    坦克追飞机只会白给；没有任何空军/防空时宁可不动，交给防御逻辑。
+    坦克追飞机只会白给；但敌机压到头上时要退出它的射程，不能站着挨打。
     地面防空单位仍按地面航点走，隔水/岛上到不了就不出发。
     """
     rows = _MAP_STATE.get("rows")
     commands: list[dict[str, Any]] = []
     air_ids: list[int] = []
     aa_ground: list[Any] = []
+    escapes: list[tuple[Any, tuple[int, int]]] = []
     for unit in mobile:
         if _domain_group(unit) == "air":
             air_ids.append(int(unit.unit_id))
         elif _can_attack_air_unit(unit):
             aa_ground.append(unit)
+        else:
+            point = getattr(unit, "point", None)
+            if point is None:
+                continue
+            threats = _air_threats_for(unit, air_threats)
+            escape = _air_escape((int(point.x), int(point.y)), threats)
+            if escape is not None:
+                escapes.append((unit, escape))
     if air_ids:
         ids = sorted(set(air_ids))
         commands.append({"kind": "delegate", "unit_ids": list(ids)})
@@ -8121,6 +8446,17 @@ def _air_only_push_commands(mobile, target):
             commands.extend(waypoint_commands)
             if attempted and resolved == 0:
                 _note_water_unreachable()
+    for unit, (x, y) in escapes:
+        if rows is not None and _domain_group(unit) == "ground":
+            if not terrain.walkable_at(rows, int(x), int(y)):
+                snapped = terrain.nearest_walkable(rows, int(x), int(y),
+                                                   max_radius=4)
+                if snapped is None:
+                    continue
+                x, y = snapped
+        commands.append({"kind": "delegate", "unit_ids": [int(unit.unit_id)]})
+        commands.append({"kind": "move", "unit_ids": [int(unit.unit_id)],
+                         "x": int(x), "y": int(y)})
     return commands
 
 
@@ -8130,9 +8466,11 @@ def _kite_commands(own, enemies, target):
     用户反馈（2026-12-01）：旧逻辑只要对方射程更长就后退，实际效果像怯战——
     还没接战就逃跑，坦克躲打不到的飞机，对着炮兵永远退在射程外再也打不到。
     现在的判定：
-      * 只对“自己打得到、且对方打得到自己”的单位拉扯（坦克不为飞机后退）；
+      * 只对“自己打得到、且对方打得到自己”的单位拉扯；
       * 只有我方射程严格大于对方、且退到对方射程外仍在我方射程内时才后退；
       * 被压制（对方射程更长或持平）时照常推进，由突击/集火解决。
+      * 用户反馈（2026-12-03）：没有对空能力的单位遇到能打地面的飞机要绕开
+        其射程，不能直挺挺走进去挨打（拦截机打不了地面，不用躲）。
       * 地面 push 按地形航点走；目标隔水/不可达时陆军原地，空军照打。
     """
     mobile = [
@@ -8170,7 +8508,8 @@ def _kite_commands(own, enemies, target):
                 return sea_commands + explore
     # 只剩空军敌人时，能打空的压上，其余地面不追（追飞机白给）。
     if enemies and all(_unit_is_air(enemy) for enemy in enemies):
-        return _air_only_push_commands(mobile, target) + explore
+        return _air_only_push_commands(
+            mobile, target, _air_all_threats(enemies)) + explore
     threats = []
     for enemy in enemies:
         if getattr(enemy, "building", False):
@@ -8180,10 +8519,12 @@ def _kite_commands(own, enemies, target):
         if reach > 0.0 and point is not None:
             threats.append((enemy, float(point.x), float(point.y), reach))
     if not threats:
-        return _movement_commands(own, target) + explore
+        return _movement_commands(own, target, enemies=enemies,
+                                  avoid_air=True) + explore
 
     rows = _MAP_STATE.get("rows")
-    push_ground: list[Any] = []
+    air_threats = _air_all_threats(enemies)
+    push_ground: list[tuple[Any, tuple[int, int]]] = []
     push_direct: list[int] = []
     retreats: list[tuple[Any, float, float]] = []
     for unit in mobile:
@@ -8193,14 +8534,21 @@ def _kite_commands(own, enemies, target):
             continue
         x, y = float(point.x), float(point.y)
         our_reach = _unit_reach(unit)
+        # 打不到飞机的地面单位绕开敌机的射程；已经身处射程内的先退到圈外。
+        dest = target
+        unit_air = _air_threats_for(unit, air_threats)
+        if unit_air:
+            dest = _air_avoid_goal(unit, target, unit_air)
+            if _domain_group(unit) == "ground":
+                push_ground.append((unit, dest))
+            else:
+                push_direct.append(int(unit.unit_id))
+            continue
         worst = None
         if our_reach > 0.0:
             for enemy, ex, ey, reach in threats:
                 # 打不到 / 打不到我 / 不比我射程短：都不是拉扯对象。
                 if not _can_answer(unit, enemy) or not _can_hurt(enemy, unit):
-                    continue
-                # 地面单位对空军一律不拉扯。
-                if _domain_group(unit) == "ground" and _unit_is_air(enemy):
                     continue
                 if our_reach <= reach + _KITE_STANDOFF_CELLS:
                     continue
@@ -8211,7 +8559,7 @@ def _kite_commands(own, enemies, target):
                     worst = (ex, ey, reach)
         if worst is None:
             if _domain_group(unit) == "ground":
-                push_ground.append(unit)
+                push_ground.append((unit, target))
             else:
                 push_direct.append(int(unit.unit_id))
             continue
@@ -8226,7 +8574,7 @@ def _kite_commands(own, enemies, target):
     if rows is None:
         # 旧行为：所有 push 单位一个目标。
         ids = sorted(set(push_direct)
-                     | {int(unit.unit_id) for unit in push_ground})
+                     | {int(unit.unit_id) for unit, _ in push_ground})
         if ids:
             commands.append({"kind": "delegate", "unit_ids": list(ids)})
             commands.append({"kind": "move", "unit_ids": list(ids),
@@ -8239,10 +8587,10 @@ def _kite_commands(own, enemies, target):
             commands.append({"kind": "move", "unit_ids": list(ids),
                              "x": int(target[0]), "y": int(target[1])})
         pairs = []
-        for unit in push_ground:
+        for unit, dest in push_ground:
             point = getattr(unit, "point", None)
             start = None if point is None else (int(point.x), int(point.y))
-            pairs.append((int(unit.unit_id), start, target))
+            pairs.append((int(unit.unit_id), start, dest))
         waypoint_commands, attempted, resolved = _waypoint_move_commands(
             rows, pairs)
         commands.extend(waypoint_commands)

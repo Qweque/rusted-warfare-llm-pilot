@@ -50,7 +50,7 @@ DECISION_DT = 2.0
 # information (weapon reach, air, health, income, distance) that the simulator
 # never modelled.  ``ActorCritic`` is built with the actual sizes, so old
 # checkpoints keep working.
-SCALARS = 53
+SCALARS = 54
 GRID_PLANES = 7
 _BASE_SCALARS = 24
 _BASE_PLANES = 5
@@ -236,7 +236,7 @@ def _counts(units):
          "queue": 0, "idle_builders": 0, "income": 0.0,
          "fabricator": 0, "fabricator_income": 0.0, "commandcenter": 0,
          "outpost": 0, "aa_turret": 0, "laserdefence": 0,
-         "experimental_factory": 0, "seafactory": 0}
+         "experimental_factory": 0, "seafactory": 0, "repairbay": 0}
     for unit in units or ():
         building = bool(_field(unit, "building", False))
         kind_name = str(_field(unit, "type", "") or "")
@@ -246,6 +246,8 @@ def _counts(units):
             low_name = kind_name.lower()
             # Named economy/utility structures are counted separately from the
             # turret buckets so the policy can see what the base is spending on.
+            if "repairbay" in low_name or "repair_bay" in low_name:
+                c["repairbay"] += 1
             if "antiair" in low_name:
                 c["aa_turret"] += 1
             if "laserdefence" in low_name or "laser_defence" in low_name:
@@ -476,6 +478,10 @@ def featurize(map_info, snap, side="local", enemy_counts=None):
         mine["experimental_factory"] / 1.0,
         mine["seafactory"] / 1.0,
         mine["fabricator_income"] / 20.0,
+        # --- repair bay (index 53) ---------------------------------------
+        # A bay heals one unit at a time, so the count tells the policy
+        # whether routing wounded hulls home is even possible.
+        mine["repairbay"] / 2.0,
     ], dtype=np.float32)
 
     planes = np.zeros((GRID_PLANES, GRID, GRID), dtype=np.float32)

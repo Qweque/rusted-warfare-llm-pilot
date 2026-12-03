@@ -37,6 +37,7 @@ class UnitStats:
     hp: float = 0.0
     attack_range: float = 0.0
     can_attack_air: bool = False
+    can_attack_land: bool = True
 
 
 # Values read from the installed game on 2026-11-29 (assets/units/**/*.ini).
@@ -60,30 +61,37 @@ _BUILTIN = {
     "mechminigun": UnitStats(price=5000, hp=600, attack_range=210, can_attack_air=False),
     "mechlaser": UnitStats(price=7000, hp=1200, attack_range=310, can_attack_air=True),
     "combatengineer": UnitStats(price=3500, hp=1000, attack_range=170, can_attack_air=False),
-    # air
-    "c_helicopter": UnitStats(price=700, hp=150, attack_range=130, can_attack_air=True),
-    "c_interceptor": UnitStats(price=600, hp=250, attack_range=170, can_attack_air=True),
-    "heavyinterceptor": UnitStats(price=1200, hp=150, attack_range=170, can_attack_air=True),
-    "lightgunship": UnitStats(price=250, hp=50, attack_range=120, can_attack_air=False),
-    "gunship": UnitStats(price=700, hp=200, attack_range=130, can_attack_air=False),
-    "bomber": UnitStats(price=4000, hp=3000, attack_range=45, can_attack_air=False),
-    "dropship": UnitStats(price=2000, hp=600, attack_range=0, can_attack_air=False),
+    # air (can_attack_land: interceptors and drones cannot hit ground units)
+    "c_helicopter": UnitStats(price=700, hp=150, attack_range=130,
+                              can_attack_air=True, can_attack_land=True),
+    "c_interceptor": UnitStats(price=600, hp=250, attack_range=170,
+                               can_attack_air=True, can_attack_land=False),
+    "heavyinterceptor": UnitStats(price=1200, hp=150, attack_range=170,
+                                  can_attack_air=True, can_attack_land=False),
+    "lightgunship": UnitStats(price=250, hp=50, attack_range=120,
+                              can_attack_air=False, can_attack_land=True),
+    "gunship": UnitStats(price=700, hp=200, attack_range=130,
+                         can_attack_air=False, can_attack_land=True),
+    "bomber": UnitStats(price=4000, hp=3000, attack_range=45,
+                        can_attack_air=False, can_attack_land=True),
+    "dropship": UnitStats(price=2000, hp=600, attack_range=0,
+                          can_attack_air=False, can_attack_land=False),
     "c_amphibiousjet": UnitStats(price=1800, hp=530, attack_range=170,
-                                 can_attack_air=True),
+                                 can_attack_air=True, can_attack_land=True),
     "amphibiousjet": UnitStats(price=1800, hp=530, attack_range=170,
-                               can_attack_air=True),
+                               can_attack_air=True, can_attack_land=True),
     "firebee": UnitStats(price=12000, hp=4900, attack_range=210,
-                         can_attack_air=True),
+                         can_attack_air=True, can_attack_land=True),
     "aabeamgunship": UnitStats(price=6000, hp=2500, attack_range=280,
-                               can_attack_air=True),
+                               can_attack_air=True, can_attack_land=True),
     "missileairship": UnitStats(price=3900, hp=1000, attack_range=180,
-                                can_attack_air=True),
+                                can_attack_air=True, can_attack_land=True),
     "experimentalgunship": UnitStats(price=140000, hp=8000, attack_range=320,
-                                     can_attack_air=True),
+                                     can_attack_air=True, can_attack_land=True),
     "experimentaldropship": UnitStats(price=30000, hp=8000, attack_range=210,
-                                      can_attack_air=True),
+                                      can_attack_air=True, can_attack_land=False),
     "spydrone": UnitStats(price=1500, hp=1500, attack_range=0,
-                          can_attack_air=False),
+                          can_attack_air=False, can_attack_land=False),
     # static defences
     "c_turret_t1": UnitStats(price=500, hp=700, attack_range=165, can_attack_air=False),
     "c_antiairturret": UnitStats(price=600, hp=800, attack_range=250, can_attack_air=True),
@@ -107,6 +115,11 @@ _BUILTIN = {
     "mechfactory": UnitStats(price=1000, hp=1800, attack_range=0, can_attack_air=False),
     "mechfactoryt2": UnitStats(price=5000, hp=3100, attack_range=0, can_attack_air=False),
     "airfactory": UnitStats(price=1200, hp=1800, attack_range=0, can_attack_air=False),
+    # Repair bay (no ini on this install; help_unitstats.rml: $1500 / 1000 hp,
+    # 3x3).  Unarmed but counted as a building so nothing routes hulls at it
+    # as if it were a target.
+    "repairbay": UnitStats(price=1500, hp=1000, attack_range=0,
+                           can_attack_air=False, can_attack_land=False),
 }
 
 _AIR_WORDS = ("helicopter", "interceptor", "gunship", "airship", "bomber",
@@ -133,6 +146,7 @@ def _parse_ini(path: Path):
     name = None
     price = hp = attack_range = None
     can_air = False
+    can_land = True
     section = ""
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         text = line.strip()
@@ -155,7 +169,9 @@ def _parse_ini(path: Path):
                 attack_range = _number(value)
             elif key == "canAttackFlyingUnits":
                 can_air = value.strip().lower() == "true"
-    return name, price, hp, attack_range, can_air
+            elif key == "canAttackLandUnits":
+                can_land = value.strip().lower() == "true"
+    return name, price, hp, attack_range, can_air, can_land
 
 
 def _number(value):
@@ -173,12 +189,13 @@ def _load():
     root = _assets_dir()
     if root is not None:
         for path in root.glob("**/*.ini"):
-            name, price, hp, attack_range, can_air = _parse_ini(path)
+            name, price, hp, attack_range, can_air, can_land = _parse_ini(path)
             if not name:
                 continue
             table[name.lower()] = UnitStats(
                 price=price or 0.0, hp=hp or 0.0,
-                attack_range=attack_range or 0.0, can_attack_air=can_air)
+                attack_range=attack_range or 0.0, can_attack_air=can_air,
+                can_attack_land=can_land)
         _TABLE_SOURCE = str(root)
     _TABLE = table
     return table
@@ -233,6 +250,18 @@ def can_attack_air(kind) -> bool:
         return bool(stats.can_attack_air)
     low = str(kind or "").lower()
     return any(word in low for word in ("antiair", "aa", "missile", "interceptor"))
+
+
+def can_attack_land(kind) -> bool:
+    """Whether an air hull can actually damage ground units.
+
+    Interceptors and spy drones cannot.  Unknown hulls default to True so the
+    movement layer treats them as dangerous instead of walking tanks under them.
+    """
+    stats = lookup(kind) if kind else None
+    if stats is not None:
+        return bool(stats.can_attack_land)
+    return True
 
 
 def reach_cells(attack_range_world: float) -> float:

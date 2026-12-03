@@ -25,6 +25,14 @@ class LookupTests(unittest.TestCase):
         self.assertTrue(unit_stats.can_attack_air("mechMissile"))
         self.assertFalse(unit_stats.can_attack_air("c_tank"))
 
+    def test_land_capability_separates_interceptors_from_gunships(self):
+        # Interceptors are air-only: a tank may walk under them safely.
+        self.assertFalse(unit_stats.can_attack_land("c_interceptor"))
+        self.assertFalse(unit_stats.can_attack_land("heavyInterceptor"))
+        self.assertTrue(unit_stats.can_attack_land("lightGunship"))
+        self.assertTrue(unit_stats.can_attack_land("c_helicopter"))
+        self.assertFalse(unit_stats.can_attack_land("spyDrone"))
+
     def test_unknown_mobile_unit_gets_a_ground_default(self):
         self.assertEqual(unit_stats.attack_range("mysteryTank", movement="LAND"),
                          unit_stats.UNKNOWN_MOBILE_RANGE)
@@ -58,12 +66,14 @@ canAttackFlyingUnits: false
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "artillery.ini"
             path.write_text(text, encoding="utf-8")
-            name, price, hp, attack_range, can_air = unit_stats._parse_ini(path)
+            name, price, hp, attack_range, can_air, can_land = \
+                unit_stats._parse_ini(path)
         self.assertEqual(name, "c_artillery")
         self.assertEqual(price, 900.0)
         self.assertEqual(hp, 140.0)
         self.assertEqual(attack_range, 290.0)
         self.assertFalse(can_air)
+        self.assertTrue(can_land)
 
     def test_non_numeric_range_is_ignored(self):
         text = """
@@ -77,7 +87,7 @@ maxAttackRange: ${core.fogOfWarSightRange * 20 - 40}
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "outpost.ini"
             path.write_text(text, encoding="utf-8")
-            _, _, _, attack_range, _ = unit_stats._parse_ini(path)
+            _, _, _, attack_range, _, _ = unit_stats._parse_ini(path)
         self.assertIsNone(attack_range)
 
 
