@@ -34,6 +34,10 @@ FAST_SETTINGS = {
     "interfaceVolume": "0",
     "masterVolume": "0",
     "musicVolume": "0",
+    # Caps the render loop at the standard refresh rate instead of rendering
+    # every free frame.  This is the documented in-game "high refresh rate"
+    # toggle, unlike highGraphics/renderExtraLayers which crashed the renderer.
+    "highRefreshRate": "false",
     "renderAntiAlias": "false",
     "renderBackground": "false",
     "renderClouds": "false",
