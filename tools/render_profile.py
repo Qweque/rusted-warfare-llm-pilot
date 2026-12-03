@@ -25,25 +25,20 @@ DEFAULT_GAME_DIR = Path(r"D:\SteamLibrary\steamapps\common\Rusted Warfare")
 BACKUP_NAME = "preferences.play.ini"
 
 # Only display/audio/autosave keys; nothing that changes game rules.
+# Keep highGraphics/renderExtraLayers/line width alone: turning those off hit
+# an engine ArrayIndexOutOfBoundsException in the renderer on this install.
 FAST_SETTINGS = {
     "autosaving": "false",
-    "batterySaving": "true",
     "enableSounds": "false",
     "gameVolume": "0",
-    "highGraphics": "false",
-    "highRefreshRate": "false",
     "interfaceVolume": "0",
     "masterVolume": "0",
     "musicVolume": "0",
-    "onscreenControls": "false",
     "renderAntiAlias": "false",
     "renderBackground": "false",
     "renderClouds": "false",
-    "renderDoubleScale": "false",
-    "renderExtraLayers": "false",
     "renderExtraShadows": "false",
     "renderFancyWater": "false",
-    "renderWithLineWidth": "false",
 }
 
 

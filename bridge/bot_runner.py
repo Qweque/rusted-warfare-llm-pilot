@@ -23,7 +23,6 @@ import importlib
 import importlib.util
 import json
 import os
-import statistics
 import sys
 import time
 from collections import deque
@@ -455,7 +454,7 @@ class BotRunner:
                                 min(self.speed_max, float(game_speed)))
         self._speed_samples: deque[float] = deque(maxlen=64)
         self._speed_changed_at = -1e9
-        self._last_decision_at: float | None = None
+        self._last_decision_game_s: float | None = None
         self.observe_timeout_s = float(observe_timeout_s)
         self._clock = clock
         self._sleep = sleep
@@ -615,35 +614,38 @@ class BotRunner:
 
     # ------------------------------------------------------------ speed
     def speed_match_started(self) -> None:
-        """新局开始：清掉上一局的周期样本（倍速本身保持）。"""
+        """新局开始：清掉上一局的样本（倍速本身保持）。"""
         self._speed_samples.clear()
-        self._last_decision_at = None
+        self._last_decision_game_s = None
 
-    def _auto_speed_step(self, tick_started: float) -> None:
-        """让引擎倍速跟随实际决策周期，保证一步推进约 speed_target_s 游戏秒。
+    def _auto_speed_step(self, game_s: float) -> None:
+        """让引擎倍速跟随推理速度：一步决策固定推进约 speed_target_s 游戏秒。
 
-        周期 = 相邻两次完成决策的真实时间间隔（含等新快照、推理、发命令）。
-        用中位数抗单次卡顿；变化小于 25% 不动，避免来回抖。
+        直接量“两次决策之间游戏时间走了多少”，而不是推理耗时——推理慢时
+        同样的真实时间内决策更少，游戏时间自然会多走，倍速就降下来。
+        用最近 32 步的均值，变化小于 20% 不动，避免噪声抖动。
         """
         if not self.auto_speed or self.speed_setter is None:
             return
-        previous = self._last_decision_at
-        self._last_decision_at = tick_started
+        previous = self._last_decision_game_s
+        self._last_decision_game_s = float(game_s)
         if previous is None:
             return
-        period = tick_started - previous
-        if period <= 0.0:
+        delta = float(game_s) - previous
+        if delta < 0.0:  # 换局/回退，忽略这一拍
             return
-        self._speed_samples.append(period)
+        self._speed_samples.append(delta)
         now = self._clock()
-        if len(self._speed_samples) < 16 or now - self._speed_changed_at < 2.0:
+        if len(self._speed_samples) < 32 or now - self._speed_changed_at < 2.0:
             return
-        period = statistics.median(self._speed_samples)
-        if period <= 0.0:
-            return
-        desired = self.speed_target_s / period
-        desired = max(self.speed_min, min(self.speed_max, desired))
-        if 0.8 <= desired / max(1e-9, self._speed_value) <= 1.25:
+        average = sum(self._speed_samples) / len(self._speed_samples)
+        if average <= 0.0:
+            average = 0.25  # 决策比游戏帧还密：往上加，直到能测出时间
+        ratio = self.speed_target_s / average
+        ratio = max(0.5, min(2.0, ratio))
+        desired = max(self.speed_min,
+                      min(self.speed_max, self._speed_value * ratio))
+        if 0.8 <= desired / max(1e-9, self._speed_value) <= 1.2:
             return
         self._speed_value = desired
         self._speed_changed_at = now
@@ -655,7 +657,7 @@ class BotRunner:
         if pilot is not None and hasattr(pilot, "valid_for_s"):
             pilot.valid_for_s = max(20, int(10 * desired))
         self._print(f"auto speed {desired:.1f}x "
-                    f"(decision period {period * 1000.0:.0f} ms)")
+                    f"(game s/decision {average:.2f})")
         try:
             self.speed_setter(desired)
         except Exception as exc:
@@ -1330,7 +1332,7 @@ class BotRunner:
             self._pending_stance = None
             # 新局重新采样，别把上一局的开局停顿带进倍速控制。
             self._speed_samples.clear()
-            self._last_decision_at = None
+            self._last_decision_game_s = None
         self._remember_enemy(obs)
         self._check_build_watches(obs)
 
@@ -1506,7 +1508,7 @@ class BotRunner:
                                   else None, produce=produce)
         record["tick_ms"] = round((self._clock() - tick_started) * 1000.0, 1)
         self._write_log(record)
-        self._auto_speed_step(tick_started)
+        self._auto_speed_step(obs.game_s)
         return record
 
     # ----------------------------------------------------------------- run

@@ -29,7 +29,6 @@ class RenderProfileTests(unittest.TestCase):
     def test_fast_sets_display_keys_and_keeps_others(self):
         apply_profile("fast", self.dir)
         text = (self.dir / "preferences.ini").read_text(encoding="utf-8")
-        self.assertIn("highGraphics:false", text)
         self.assertIn("renderClouds:false", text)
         self.assertIn("enableSounds:false", text)
         self.assertIn("autosaving:false", text)
