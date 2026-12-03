@@ -610,22 +610,34 @@ class RtsEnv:
         self._check_end()
 
     def _apply_repairs(self, dt):
-        """Repair bays heal friendly units/buildings; 2% of max hp per second."""
-        bays = [b for b in self.buildings if b.alive and b.kind == "repairbay"]
-        if not bays:
-            return
-        for bay in bays:
+        """Repair bays heal one friendly target at a time; 2% max hp per second.
+
+        The real game's repair bay only works on one unit at a time (user
+        report 2026-12-03), so a bay picks the most-damaged target in range
+        and heals that one this tick.
+        """
+        for bay in self.buildings:
+            if not bay.alive or bay.kind != "repairbay":
+                continue
+            target = None
+            worst = 0.0
             for unit in self.units:
                 if (unit.alive and unit.owner == bay.owner
                         and _dist(bay.x, bay.y, unit.x, unit.y) <= REPAIR_RADIUS):
-                    cap = UNITS[unit.kind].hp
-                    unit.hp = min(cap, unit.hp + cap * REPAIR_RATE * dt)
+                    missing = UNITS[unit.kind].hp - unit.hp
+                    if missing > worst:
+                        worst, target = missing, unit
             for other in self.buildings:
                 if (other.alive and other.owner == bay.owner
                         and other.uid != bay.uid
                         and _dist(bay.x, bay.y, other.x, other.y) <= REPAIR_RADIUS):
-                    cap = UNITS[other.kind].hp
-                    other.hp = min(cap, other.hp + cap * REPAIR_RATE * dt)
+                    missing = UNITS[other.kind].hp - other.hp
+                    if missing > worst:
+                        worst, target = missing, other
+            if target is None:
+                continue
+            cap = UNITS[target.kind].hp
+            target.hp = min(cap, target.hp + cap * REPAIR_RATE * dt)
 
     def _replace_builders(self, dt):
         """Rebuild a lost builder at the base (the real AI always does this).
@@ -976,7 +988,7 @@ class RtsEnv:
         return {"scalars": scalars, "grid": planes}
 
     def _observe_rich_player(self, player):
-        """45 scalars + 7x8x8 planes, mirroring ``rl.real_bc.featurize``.
+        """Scalars padded to ``rl.real_bc.SCALARS`` + 7x8x8 planes.
 
         Coordinates are kept in world units internally; distances are scaled by
         WORLD (== map width in *cells* / 20) so the normalisation is identical
@@ -1140,6 +1152,12 @@ class RtsEnv:
             min(1.0, enemy_max_reach / 300.0),
             max(-1.0, min(1.0, (own_reach - enemy_max_reach) / 300.0)),
         ], dtype=np.float32)
+        # The simulator models fewer structures than the real game; pad the tail
+        # so the shape matches ``rl.real_bc.SCALARS`` (the first 24 are shared).
+        from .real_bc import SCALARS as _REAL_SCALARS
+        if scalars.size < _REAL_SCALARS:
+            scalars = np.concatenate([
+                scalars, np.zeros(_REAL_SCALARS - scalars.size, dtype=np.float32)])
 
         planes = np.zeros((7, GRID, GRID), dtype=np.float32)
         cell = WORLD / GRID

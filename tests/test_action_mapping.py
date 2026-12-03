@@ -3,10 +3,13 @@
 import json
 import unittest
 
-from bridge.action_mapping import (_extractor_count, free_extractor_sites,
+from bridge.action_mapping import (_air_all_threats, _air_avoid_goal,
+                                   _air_threats_for, _extractor_count,
+                                   _kite_commands, free_extractor_sites,
                                    plan_actions)
 from bridge.rts.contracts import GridPoint
 from bridge.rts.observations import Observation, UnitObservation
+from rl import unit_stats
 
 # ---------------------------------------------------------------- footprints
 FOOT_EXTRACTOR = {"w": 1, "h": 1, "ox": 0, "oy": 0}
@@ -2070,6 +2073,134 @@ class FreeExtractorSiteTests(unittest.TestCase):
         own = (builder(2, 11, 11),)
         world = land_map(40, resources=[(12, 20)])
         self.assertIsNone(free_extractor_sites(make_obs(own=own), world))
+
+
+def damaged(unit_id, kind, x, y, hp, max_hp=100):
+    """A mobile unit below full health (``make_unit`` is always 100/100)."""
+    return UnitObservation(
+        unit_id=unit_id, type=kind, domain="land", point=GridPoint(x, y),
+        hp=hp, max_hp=max_hp, building=False, progress=1.0)
+
+
+def bubble(kind):
+    return unit_stats.reach_cells(unit_stats.attack_range(kind)) + 1.5
+
+
+class AirAvoidanceTests(unittest.TestCase):
+    """Tanks cannot shoot air, so they must not walk into a gunship's reach."""
+
+    def test_only_aircraft_that_can_hit_ground_are_threats(self):
+        gunship = make_unit(90, "lightGunship", 44, 40, domain="air")
+        interceptor = make_unit(91, "c_interceptor", 60, 40, domain="air")
+        threats = _air_all_threats((gunship, interceptor))
+        self.assertEqual(len(threats), 1)
+        self.assertEqual(threats[0][:2], (44.0, 40.0))
+
+    def test_units_that_can_shoot_air_do_not_dodge(self):
+        tank = make_unit(2, "c_tank", 40, 40)
+        missile = make_unit(3, "mechMissile", 40, 41)
+        threats = _air_all_threats(
+            (make_unit(90, "lightGunship", 44, 40, domain="air"),))
+        self.assertTrue(_air_threats_for(tank, threats))
+        self.assertEqual(_air_threats_for(missile, threats), [])
+
+    def test_a_route_through_the_bubble_is_detoured(self):
+        point = _air_avoid_goal(make_unit(2, "c_tank", 30, 40), (60, 40),
+                                [(44.0, 40.0, 6.0)])
+        self.assertNotEqual(point, (60, 40))
+        self.assertGreaterEqual(
+            ((point[0] - 44) ** 2 + (point[1] - 40) ** 2) ** 0.5,
+            bubble("lightGunship"))
+
+    def test_a_clear_route_is_left_alone(self):
+        self.assertEqual(
+            _air_avoid_goal(make_unit(2, "c_tank", 10, 10), (12, 10),
+                            [(44.0, 40.0, 6.0)]),
+            (12, 10))
+
+    def test_a_tank_under_a_gunship_steps_out_of_its_reach(self):
+        own = (command_center(1, 10, 10), make_unit(500, "c_tank", 40, 40))
+        enemies = (make_unit(90, "lightGunship", 44, 40, domain="air"),)
+        plan = plan_actions(make_obs(own=own, enemies=enemies), {},
+                            econ=0, army=3)
+
+        moves = [c for c in plan if c["kind"] == "move"
+                 and c["unit_ids"] == [500]]
+        self.assertEqual(len(moves), 1)
+        x, y = moves[0]["x"], moves[0]["y"]
+        self.assertGreaterEqual(((x - 44) ** 2 + (y - 40) ** 2) ** 0.5,
+                                bubble("lightGunship"))
+
+    def test_an_interceptor_does_not_scare_a_tank(self):
+        # c_interceptor is air-only: it cannot hurt the tank, so the movement
+        # layer issues no escape order at all.
+        own = (command_center(1, 10, 10), make_unit(501, "c_tank", 40, 40))
+        enemies = (make_unit(90, "c_interceptor", 44, 40, domain="air"),)
+        self.assertEqual(_kite_commands(own, enemies, (44, 40)), [])
+
+
+class RepairBayRoutingTests(unittest.TestCase):
+    """A repair bay heals one unit at a time; route one patient home."""
+
+    def _plan(self, own, enemies=(), match="repair-test", game_s=10, seq=1):
+        return plan_actions(
+            make_obs(own=tuple(own), enemies=tuple(enemies), match=match,
+                     game_s=game_s, seq=seq),
+            {}, econ=0, army=4)
+
+    def _bay_moves(self, plan):
+        return [c for c in plan if c["kind"] == "move"
+                and (c["x"], c["y"]) == (12, 12)]
+
+    def test_a_damaged_unit_is_sent_home_to_heal(self):
+        own = (command_center(1, 10, 10),
+               make_unit(2, "repairbay", 12, 12, domain="build",
+                         building=True),
+               damaged(600, "c_tank", 20, 20, 30))
+        plan = self._plan(own, match="repair-heal")
+        self.assertEqual([c["unit_ids"] for c in self._bay_moves(plan)],
+                         [[600]])
+
+    def test_the_bay_takes_one_patient_at_a_time(self):
+        own = (command_center(1, 10, 10),
+               make_unit(2, "repairbay", 12, 12, domain="build",
+                         building=True),
+               damaged(610, "c_tank", 20, 20, 30),
+               damaged(611, "c_tank", 22, 22, 40))
+        plan = self._plan(own, match="repair-one")
+        self.assertEqual([c["unit_ids"] for c in self._bay_moves(plan)],
+                         [[610]])
+
+    def test_a_unit_under_fire_is_not_pulled_home(self):
+        own = (command_center(1, 10, 10),
+               make_unit(2, "repairbay", 12, 12, domain="build",
+                         building=True),
+               damaged(620, "c_tank", 20, 20, 30))
+        enemies = (make_unit(700, "c_tank", 24, 20),)
+        plan = self._plan(own, enemies, match="repair-fire")
+        self.assertEqual(self._bay_moves(plan), [])
+
+    def test_a_far_unit_is_not_pulled_home(self):
+        own = (command_center(1, 10, 10),
+               make_unit(2, "repairbay", 12, 12, domain="build",
+                         building=True),
+               damaged(630, "c_tank", 80, 80, 30))
+        plan = self._plan(own, match="repair-far")
+        self.assertEqual(self._bay_moves(plan), [])
+
+    def test_the_patient_stays_until_healed(self):
+        bay = make_unit(2, "repairbay", 12, 12, domain="build", building=True)
+        first = (command_center(1, 10, 10), bay,
+                 damaged(640, "c_tank", 20, 20, 30),
+                 damaged(641, "c_tank", 22, 22, 50))
+        self._plan(first, match="repair-sticky")
+        # A worse-off newcomer must not bump the unit already walking home.
+        second = (command_center(1, 10, 10), bay,
+                  damaged(640, "c_tank", 20, 20, 30),
+                  damaged(642, "c_tank", 24, 24, 5))
+        plan = self._plan(second, match="repair-sticky", game_s=12, seq=2)
+        self.assertEqual([c["unit_ids"] for c in self._bay_moves(plan)],
+                         [[640]])
 
 
 if __name__ == "__main__":

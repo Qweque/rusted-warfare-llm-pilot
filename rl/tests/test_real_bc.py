@@ -60,7 +60,7 @@ class FeatureTests(unittest.TestCase):
         s = snap(30, [building(1, "landFactory"), unit(2, "c_tank", 50, 50)],
                  [building(3, "c_turret_t1", 80, 80)])
         obs = featurize(MAP, s, "local")
-        self.assertEqual(obs["scalars"].shape, (53,))
+        self.assertEqual(obs["scalars"].shape, (54,))
         self.assertEqual(obs["grid"].shape, (7, 8, 8))
         self.assertFalse(np.isnan(obs["scalars"]).any())
         self.assertAlmostEqual(float(obs["grid"][0].sum()), 0.1, places=5)

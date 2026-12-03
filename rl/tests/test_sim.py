@@ -240,6 +240,20 @@ class SimTests(unittest.TestCase):
         self.assertGreater(tank.hp, hp0)
         self.assertLessEqual(tank.hp, UNITS["tank"].hp)
 
+    def test_repair_bay_heals_one_unit_at_a_time(self):
+        env = RtsEnv(seed=0, max_time=600)
+        env.units = []
+        first = env._spawn_unit(0, "tank", 500.0, 500.0)
+        first.hp = 50.0
+        second = env._spawn_unit(0, "tank", 510.0, 500.0)
+        second.hp = 60.0
+        env._add_building(0, "repairbay", 505.0, 500.0, -1)
+        hp1, hp2 = first.hp, second.hp
+        for _ in range(10):  # 1 s
+            env._tick(0.1)
+        self.assertGreater(first.hp, hp1)   # most damaged is healed
+        self.assertEqual(second.hp, hp2)    # the other waits its turn
+
     def test_separate_produce_head_trains_independently_of_stance(self):
         env = RtsEnv(seed=0, max_time=600)
         env.credits = [10000.0, 10000.0]
