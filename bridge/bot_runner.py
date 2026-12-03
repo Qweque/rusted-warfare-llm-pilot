@@ -623,7 +623,8 @@ class BotRunner:
 
         直接量“两次决策之间游戏时间走了多少”，而不是推理耗时——推理慢时
         同样的真实时间内决策更少，游戏时间自然会多走，倍速就降下来。
-        用最近 32 步的均值，变化小于 20% 不动，避免噪声抖动。
+        决策周期和倍速互相影响（游戏跑得越快越占 CPU），所以只做半量修正，
+        每 8 真实秒最多调一次，避免来回抖。
         """
         if not self.auto_speed or self.speed_setter is None:
             return
@@ -636,16 +637,16 @@ class BotRunner:
             return
         self._speed_samples.append(delta)
         now = self._clock()
-        if len(self._speed_samples) < 32 or now - self._speed_changed_at < 2.0:
+        if len(self._speed_samples) < 64 or now - self._speed_changed_at < 8.0:
             return
         average = sum(self._speed_samples) / len(self._speed_samples)
         if average <= 0.0:
             average = 0.25  # 决策比游戏帧还密：往上加，直到能测出时间
-        ratio = self.speed_target_s / average
-        ratio = max(0.5, min(2.0, ratio))
+        ratio = (self.speed_target_s / average) ** 0.5
+        ratio = max(0.7, min(1.4, ratio))
         desired = max(self.speed_min,
                       min(self.speed_max, self._speed_value * ratio))
-        if 0.8 <= desired / max(1e-9, self._speed_value) <= 1.2:
+        if 0.85 <= desired / max(1e-9, self._speed_value) <= 1.18:
             return
         self._speed_value = desired
         self._speed_changed_at = now
