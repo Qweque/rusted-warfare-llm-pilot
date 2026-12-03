@@ -42,7 +42,7 @@ MAX_TIME = 600.0
 # Edited modules are reloaded on the next decision, so a fix can land in the
 # match that is already running instead of waiting for a game restart.  Every
 # import of these modules inside the loop is lazy, so a reload is all it takes.
-HOT_MODULES = ("rl.real_bc", "rl.ai_dump", "rl.ppo",
+HOT_MODULES = ("rl.real_bc", "rl.ai_dump", "rl.ppo", "rl.unit_stats",
                "bridge.scripted_macro", "bridge.llm_directive",
                "bridge.action_mapping")
 DEDUPE_WINDOW_S = 10.0
@@ -542,6 +542,20 @@ class BotRunner:
                 self._print(f"hot reload of {name} failed: {exc}")
                 continue
             changed.append(name)
+        # Feature width / action space live in rl.real_bc and rl.ppo; a reload
+        # of those leaves the loaded network on the old input size and every
+        # decision fails with a shape mismatch.  Rebuild it from the same
+        # checkpoint (load_compatible widens the first layer).
+        if (self._loaded_policy is not None and self._policy_injected is None
+                and set(changed) & {"rl.real_bc", "rl.ppo", "rl.ai_dump"}):
+            try:
+                self._loaded_policy, self.checkpoint_used = load_policy(
+                    self.checkpoint_used or self.checkpoint,
+                    temperature=self.temperature, explore=self.explore,
+                    top_k=self.top_k, seed=self.seed)
+                changed.append("policy-rebuilt")
+            except Exception as exc:
+                self._print(f"policy rebuild after reload failed: {exc}")
         checkpoint = self._reload_checkpoint_if_changed()
         if changed or checkpoint is not None:
             record = {"ts": datetime.now().isoformat(timespec="seconds"),
