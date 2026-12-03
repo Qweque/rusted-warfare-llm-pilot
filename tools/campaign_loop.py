@@ -160,6 +160,29 @@ def _admin_locked(admin_dir: Path, request: str, timeout_s: float) -> str:
     raise TimeoutError(f"admin request did not complete: {request}")
 
 
+class SpeedSetter:
+    """把 ``speed`` 指令丢进后台线程，别让决策循环等游戏回执。"""
+
+    def __init__(self, admin_dir: Path):
+        self.admin_dir = admin_dir
+        self._last: float | None = None
+        self._lock = threading.Lock()
+
+    def __call__(self, value: float) -> None:
+        with self._lock:
+            if self._last is not None and abs(value - self._last) < 0.5:
+                return
+            self._last = float(value)
+        threading.Thread(target=self._run, args=(float(value),),
+                         daemon=True).start()
+
+    def _run(self, value: float) -> None:
+        try:
+            admin(self.admin_dir, f"speed {value:g}", timeout_s=4)
+        except Exception as exc:
+            print(f"  speed change failed: {exc}", flush=True)
+
+
 # The game answers admin requests on its own UI thread.  A whole-map dump can
 # block the campaign loop for over a real second; at 100x that is more than a
 # hundred game-seconds during which the bot sends no commands (show59 recorded
@@ -540,8 +563,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm-refresh", type=float, default=6.0)
     ap.add_argument("--interval", type=float, default=0.0,
                     help="秒/决策；0 = 每帧推理一次（配合 --game-speed）")
-    ap.add_argument("--game-speed", type=float, default=100.0,
-                    help="单机游戏速度倍率（agent 的 l.bt，默认 100x）")
+    ap.add_argument("--game-speed", type=float,
+                    default=float(os.environ.get("RW_GAME_SPEED", 100.0)),
+                    help="初始游戏速度倍率（agent 的 l.bt，默认 100x；"
+                         "auto-speed 会在此基础上跟随推理调整）")
+    ap.add_argument("--no-auto-speed", dest="auto_speed", action="store_false",
+                    default=os.environ.get("RW_AUTO_SPEED", "1")
+                    not in ("0", "false", "no"),
+                    help="固定 --game-speed，不让倍速跟随推理速度"
+                         "（也可设 RW_AUTO_SPEED=0）")
+    ap.add_argument("--speed-target", type=float,
+                    default=float(os.environ.get("RW_SPEED_TARGET", 2.0)),
+                    help="auto-speed 目标：一步决策推进多少游戏秒（默认 2）")
+    ap.add_argument("--speed-min", type=float, default=1.0)
+    ap.add_argument("--speed-max", type=float, default=200.0)
     ap.add_argument("--record-interval", type=float, default=10.0,
                     help="录制原始快照的最小游戏秒间隔（100x 下 1.0 会写爆磁盘，"
                          "10.0 ≈ 每真实秒 10 帧）")
@@ -679,7 +714,13 @@ def main(argv: list[str] | None = None) -> int:
                            checkpoint=args.checkpoint, scripted=args.scripted,
                            commander=commander, temperature=args.temperature,
                            explore=args.explore, top_k=args.top_k,
-                           seed=args.seed, game_speed=args.game_speed or 1.0)
+                           seed=args.seed, game_speed=args.game_speed or 1.0,
+                           auto_speed=args.auto_speed,
+                           speed_target_s=args.speed_target,
+                           speed_min=args.speed_min,
+                           speed_max=args.speed_max,
+                           speed_setter=SpeedSetter(admin_dir)
+                           if args.auto_speed else None)
         # 先把 torch/权重加载完再开局：首次 tick 才加载时，100x 下 1.5 真实秒
         # 会被游戏跑成 150+ 游戏秒，开局矿单直接过期（show58 每局都丢）。
         try:
@@ -738,6 +779,8 @@ def main(argv: list[str] | None = None) -> int:
                                      timeout_s=6), flush=True)
                 except Exception as exc:
                     print(f"  speed change failed: {exc}", flush=True)
+            if runner is not None:
+                runner.speed_match_started()
             if args.takeover is not None:
                 # The built-in AI plays our slot exactly like it plays the
                 # enemy's: same start, same map, same difficulty.  This is

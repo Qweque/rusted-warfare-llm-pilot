@@ -23,8 +23,10 @@ import importlib
 import importlib.util
 import json
 import os
+import statistics
 import sys
 import time
+from collections import deque
 from datetime import datetime
 from typing import Any, Callable, Mapping
 
@@ -393,6 +395,11 @@ class BotRunner:
         max_minutes: float = 0.0,
         dedupe_window_s: float = DEDUPE_WINDOW_S,
         game_speed: float = 1.0,
+        auto_speed: bool = False,
+        speed_target_s: float = 2.0,
+        speed_min: float = 1.0,
+        speed_max: float = 200.0,
+        speed_setter: Callable[[float], None] | None = None,
         observe_timeout_s: float = 5.0,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
@@ -436,6 +443,19 @@ class BotRunner:
         # 移动去重窗口按倍速放大：10 游戏秒在 100x 下只有 0.1 真实秒，
         # 满编时每帧重发整支军队会把发送/回执通道堵满（12:13 OOM）。
         self.dedupe_scale = max(1.0, float(game_speed))
+        # 倍速跟随推理：目标是一步决策推进 speed_target_s 游戏秒。
+        # 实际周期由“等下一帧 + 推理 + 发命令”决定，控制器用最近决策周期的
+        # 中位数反推倍速，所以模型快则游戏快、模型慢则游戏慢。
+        self.auto_speed = bool(auto_speed)
+        self.speed_target_s = float(speed_target_s)
+        self.speed_min = float(speed_min)
+        self.speed_max = float(speed_max)
+        self.speed_setter = speed_setter
+        self._speed_value = max(self.speed_min,
+                                min(self.speed_max, float(game_speed)))
+        self._speed_samples: deque[float] = deque(maxlen=64)
+        self._speed_changed_at = -1e9
+        self._last_decision_at: float | None = None
         self.observe_timeout_s = float(observe_timeout_s)
         self._clock = clock
         self._sleep = sleep
@@ -592,6 +612,54 @@ class BotRunner:
         self._loaded_policy = policy
         self.checkpoint_used = used
         return used
+
+    # ------------------------------------------------------------ speed
+    def speed_match_started(self) -> None:
+        """新局开始：清掉上一局的周期样本（倍速本身保持）。"""
+        self._speed_samples.clear()
+        self._last_decision_at = None
+
+    def _auto_speed_step(self, tick_started: float) -> None:
+        """让引擎倍速跟随实际决策周期，保证一步推进约 speed_target_s 游戏秒。
+
+        周期 = 相邻两次完成决策的真实时间间隔（含等新快照、推理、发命令）。
+        用中位数抗单次卡顿；变化小于 25% 不动，避免来回抖。
+        """
+        if not self.auto_speed or self.speed_setter is None:
+            return
+        previous = self._last_decision_at
+        self._last_decision_at = tick_started
+        if previous is None:
+            return
+        period = tick_started - previous
+        if period <= 0.0:
+            return
+        self._speed_samples.append(period)
+        now = self._clock()
+        if len(self._speed_samples) < 16 or now - self._speed_changed_at < 2.0:
+            return
+        period = statistics.median(self._speed_samples)
+        if period <= 0.0:
+            return
+        desired = self.speed_target_s / period
+        desired = max(self.speed_min, min(self.speed_max, desired))
+        if 0.8 <= desired / max(1e-9, self._speed_value) <= 1.25:
+            return
+        self._speed_value = desired
+        self._speed_changed_at = now
+        # 旧样本对应旧倍速，清掉，等新倍速稳定后再判断。
+        self._speed_samples.clear()
+        self.dedupe_scale = max(1.0, desired)
+        # 命令有效期按游戏内秒计，倍速变了同步缩放，保持约 10 真实秒。
+        pilot = getattr(self, "pilot", None)
+        if pilot is not None and hasattr(pilot, "valid_for_s"):
+            pilot.valid_for_s = max(20, int(10 * desired))
+        self._print(f"auto speed {desired:.1f}x "
+                    f"(decision period {period * 1000.0:.0f} ms)")
+        try:
+            self.speed_setter(desired)
+        except Exception as exc:
+            self._print(f"speed change failed: {exc}")
 
     # ------------------------------------------------------------- policy
     def _get_policy(self):
@@ -1260,6 +1328,9 @@ class BotRunner:
             self._build_watches.clear()
             self._last_stance = None
             self._pending_stance = None
+            # 新局重新采样，别把上一局的开局停顿带进倍速控制。
+            self._speed_samples.clear()
+            self._last_decision_at = None
         self._remember_enemy(obs)
         self._check_build_watches(obs)
 
@@ -1435,6 +1506,7 @@ class BotRunner:
                                   else None, produce=produce)
         record["tick_ms"] = round((self._clock() - tick_started) * 1000.0, 1)
         self._write_log(record)
+        self._auto_speed_step(tick_started)
         return record
 
     # ----------------------------------------------------------------- run

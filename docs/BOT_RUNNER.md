@@ -334,3 +334,11 @@ python tools/campaign_loop.py --port 41236 --admin-dir agent/logs-bot \
 - 只有对局自己结束（快照停止）才会进入下一局，不主动缩短对局。
 - `--record-dir` 的产物可直接作为 `rl.real_bc` 的 `--campaign` 输入（支持 200 ms 快照节奏）。
 - 遭遇战依赖 agent 的 `startskirmish <AI数> <难度> <地图>` 管理命令（难度 3 = Impossible）。
+- 倍速默认跟随推理：控制器用最近 64 次决策周期的中位数反推倍速，让一步决策约推进
+  `--speed-target`（默认 2.0）游戏秒。模型快游戏就快，模型慢游戏自动降速；
+  `--no-auto-speed` 或 `RW_AUTO_SPEED=0` 可回到固定倍速。
+- 训练/自己玩显示开关：`tools/start_pilot.py` 读环境变量 `RW_RENDER=fast|full`。
+  `fast` 在开局前把 `preferences.ini` 里的背景、云、阴影、水面特效、抗锯齿、声音、
+  自动存档关掉（备份成 `preferences.play.ini`），把 CPU 留给模拟；`full` 恢复。
+  另有 `RW_VISIBLE=0/1`（窗口显隐）、`RW_PORT`、`RW_GAME_DIR`、`RW_SNAPSHOT_MS`。
+  也可单独运行 `python tools/render_profile.py fast|full` 切换。
