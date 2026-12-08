@@ -24,4 +24,6 @@ rl/runs/
 agent/logs*/
 # test scratch
 MagicMock/
-.claude/
+# project agent settings only (creds and local overrides stay ignored)
+.claude/*
+!.claude/settings.json
