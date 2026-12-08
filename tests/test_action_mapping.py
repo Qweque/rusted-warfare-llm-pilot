@@ -3,8 +3,10 @@
 import json
 import unittest
 
-from bridge.action_mapping import (_air_all_threats, _air_avoid_goal,
-                                   _air_threats_for, _extractor_count,
+from bridge.action_mapping import (MAX_EXTRACTORS,
+                                   _air_all_threats, _air_avoid_goal,
+                                   _air_threats_for, _extractor_cap,
+                                   _extractor_count,
                                    _kite_commands, free_extractor_sites,
                                    plan_actions)
 from bridge.rts.contracts import GridPoint
@@ -2069,10 +2071,54 @@ class FreeExtractorSiteTests(unittest.TestCase):
         self.assertEqual(free_extractor_sites(obs, world,
                                               pending_cells={(12, 20)}), 1)
 
+    def test_one_home_pool_stretches_the_early_window(self):
+        # Lake/Hills shape: the home pool is close, the next one sits just past
+        # the 42-cell early radius.  With only one pool inside 42 the window
+        # widens to 55 so the second extractor is still an option.
+        own = (command_center(1, 10, 10),)
+        world = land_map(80, resources=[(12, 20), (10, 65)])  # 22 and 55 cells
+        self.assertEqual(free_extractor_sites(make_obs(own=own, game_s=100),
+                                              world), 2)
+
+    def test_two_home_pools_keep_the_early_window_at_42(self):
+        own = (command_center(1, 10, 10),)
+        world = land_map(80, resources=[(12, 20), (30, 10), (10, 65)])
+        self.assertEqual(free_extractor_sites(make_obs(own=own, game_s=100),
+                                              world), 2)
+
     def test_no_command_centre_means_unknown(self):
         own = (builder(2, 11, 11),)
         world = land_map(40, resources=[(12, 20)])
         self.assertIsNone(free_extractor_sites(make_obs(own=own), world))
+
+
+class ExtractorCapTests(unittest.TestCase):
+    """The cap must scale with the map's pool count, not a flat 6."""
+
+    def test_a_sparse_map_keeps_the_old_floor(self):
+        own = (command_center(1, 10, 10),)
+        world = land_map(80, resources=[(12, 20), (30, 10)])
+        self.assertEqual(_extractor_cap(make_obs(own=own), world), MAX_EXTRACTORS)
+
+    def test_a_pool_rich_map_raises_the_cap(self):
+        own = (command_center(1, 10, 10),)
+        pools = [(12 + i, 20 + i) for i in range(9)]
+        world = land_map(80, resources=pools)
+        self.assertEqual(_extractor_cap(make_obs(own=own), world), 9)
+
+    def test_island_pools_do_not_count(self):
+        # A pool on its own one-tile island is unreachable by a walking builder.
+        rows = ["." * 40 for _ in range(40)]
+        rows[30] = "." * 10 + "~" * 20 + "." * 10
+        rows[31] = "." * 10 + "~" + "." * 2 + "~" + "." * 26
+        world = make_map(rows, [(15, 31), (12, 20)])
+        own = (command_center(1, 10, 10),)
+        self.assertEqual(_extractor_cap(make_obs(own=own), world), MAX_EXTRACTORS)
+
+    def test_no_map_falls_back_to_the_floor(self):
+        own = (command_center(1, 10, 10),)
+        self.assertEqual(_extractor_cap(make_obs(own=own), None),
+                         MAX_EXTRACTORS)
 
 
 def damaged(unit_id, kind, x, y, hp, max_hp=100):

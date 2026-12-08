@@ -13,8 +13,9 @@ from pathlib import Path
 
 from tools import campaign_loop
 from tools.campaign_loop import (admin, admin_reason, army_thin,
-                                builder_count, building_count, census_row,
-                                current_match_id, dagger_confirmed, dagger_due,
+                                builder_count, building_count, cannot_rebuild,
+                                census_row, current_match_id,
+                                dagger_confirmed, dagger_due,
                                 dagger_row, defeated, match_won,
                                 parse_map_pool, parse_teams, pick_map,
                                 skirmish_label, skirmish_request,
@@ -213,6 +214,25 @@ class DefeatDetectionTests(unittest.TestCase):
 
     def test_loss_beyond_the_grace_period_is_a_defeat(self):
         self.assertTrue(defeated(1000.0, 1020.5, 20.0))
+
+
+class CannotRebuildTests(unittest.TestCase):
+    """A lone unit with no base can never come back; the match must end."""
+
+    def test_a_stranded_combat_unit_cannot_rebuild(self):
+        # Lake match-22: one helicopter at (0,0), no building, no builder.
+        self.assertTrue(cannot_rebuild([{"building": False, "domain": "air"}]))
+
+    def test_a_builder_alone_still_counts_as_rebuild_capable(self):
+        self.assertFalse(cannot_rebuild([{"building": False, "domain": "build"}]))
+
+    def test_a_building_alone_still_counts_as_rebuild_capable(self):
+        self.assertFalse(cannot_rebuild([{"building": True, "domain": "land"}]))
+
+    def test_an_empty_side_is_left_to_defeated(self):
+        # The fully-eliminated case is ``defeated``'s job, not this one.
+        self.assertFalse(cannot_rebuild([]))
+        self.assertFalse(cannot_rebuild(None))
 
 
 def census(*rows):

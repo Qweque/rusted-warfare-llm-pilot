@@ -477,6 +477,21 @@ def _is_building(unit) -> bool:
     return bool(getattr(unit, "building", False))
 
 
+def cannot_rebuild(own_units) -> bool:
+    """No building and no builder left: nothing can ever be produced again.
+
+    The match normally ends when the last unit dies, but a lone combat unit
+    can outlive the base: Lake match-22 left one helicopter stuck at (0,0)
+    (out of bounds, so the enemy could never kill it) and the stream hung for
+    30,000+ game seconds.  A side that cannot build cannot win, so the loop
+    ends the match once this holds.
+    """
+    units = own_units or ()
+    if not units:
+        return False
+    return building_count(units) == 0 and builder_count(units) == 0
+
+
 def army_thin(own_units, army_at_most=0) -> bool:
     """True when the mobile army is at or below the threshold."""
     return sum(1 for unit in own_units if not _is_building(unit)) <= army_at_most
@@ -828,6 +843,12 @@ def main(argv: list[str] | None = None) -> int:
                         had_own = True
                         own_lost_at = None
                     elif had_own and own_lost_at is None:
+                        own_lost_at = time.time()
+                    # 只剩不能造东西的残兵（无建筑无建造者）时，对局已经输了，
+                    # 但最后一个单位可能卡在越界格（Lake match-22 的 (0,0)
+                    # 直升机）永远不死，把整条流水线拖死。确认残兵无建造能力后
+                    # 计入同一段宽限期，超时即判负。
+                    if cannot_rebuild(latest.own) and own_lost_at is None:
                         own_lost_at = time.time()
                     count = building_count(latest.own)
                     if buildings_now is None or count != buildings_now:

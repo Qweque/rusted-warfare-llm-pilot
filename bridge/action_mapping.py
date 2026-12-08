@@ -127,7 +127,10 @@ _BUILDER_FALLBACK_PRICE = 500
 # builder first restores this small economy floor. 用户战略（2026-12-01）：
 # 矿位多就继续铺——收入是滚雪球的，6 个矿位只用了 3 个（show45-r60）。
 MIN_EXTRACTORS = 2
-# 有护卫/塔覆盖时最多铺几座矿（Dire_Straight 有 6 个矿位）。
+# 有护卫/塔覆盖时最多铺几座矿。Dire_Straight 只有 6 个矿位，但 Hills/Fire/
+# Lake 有 9~20 个；写死 6 会让机器人在 20 矿图只铺 5~6 座，而内置 AI 把
+# 19 个矿位全占（income 差 3~7 倍，整局被滚雪球）。改为按地图可达矿位动态
+# 定上限，见 ``_extractor_cap``；此值只作下限兜底。
 MAX_EXTRACTORS = 6
 
 _UPGRADE_ACTIONS = {4: "extractor", 5: "factory", 6: "turret",
@@ -278,6 +281,11 @@ _ENEMY_BUILD_CLEARANCE = 20.0
 # t=288, after the escort gate opened.  Widen the quiet-window reach to 42 so
 # the second builder walks there while the half-map is still empty.
 _EARLY_EXTRACTOR_CELLS = 42.0
+# 家里第一个环只有 1 个矿池时，42 格会把第二个矿池漏在门外一格：Lake 的
+# 次近矿池在 43.0 格、Two_cold_sides 36 格能进但第三个在 39，Fire Bridge
+# 的第二个在 54.5 格。开局只有一座矿就是必输局（并行四图 0/10 全是这个
+# 死法），所以安静窗口内不足两个可用矿池时，放宽到与远矿上限相同的 55 格。
+_EARLY_QUIET_STRETCH_CELLS = 55.0
 _EARLY_EXPANSION_UNTIL_S = 240.0
 _QUIET_BASE_CELLS = 25.0
 # Beyond the safe radius (45) a pool is a walk across open ground; with the
@@ -980,7 +988,7 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
             # 用户反馈（2026-12-01）：资源获取太慢就多铺资源建筑。攒制造器
             # 期间也不能挡住更便宜的矿（700 vs 2200），矿多收入才滚得起来。
             if (command is None and not banking and not banking_for_extractor
-                    and _extractor_count(own) < MAX_EXTRACTORS
+                    and _extractor_count(own) < _extractor_cap(obs, map_data)
                     and free_extractor_sites(obs, map_data,
                                              blocked_cells=reserved)):
                 # 用户战略（2026-12-01）：矿位不只用两个——有护卫的远处矿位
@@ -2500,11 +2508,14 @@ def _plan(obs, map_data, econ, army, enemy_hint=None,
 
     if not planned and raw_credits >= 800.0:
         # 实测诊断：有钱、有闲置建造者却没有任何动作时，打印卡住的闸门。
+        # ``idle`` 只在上面部分分支里赋值，诊断不能假定它存在（否则
+        # UnboundLocalError 会把整份计划变成空表）。
+        idle_now = _idle_builders(builders, busy_builders)
         print(
             f"idle-diag t={game_s:.0f} funds={raw_credits:.0f} econ={econ} "
             f"army={army} def_ready={defence_ready} air={air_threat} "
             f"aa={_aa_structure_count(own)} combat={len(_combat_units(own))} "
-            f"idle={len(idle)} pend={pending_kinds} banking={banking} "
+            f"idle={len(idle_now)} pend={pending_kinds} banking={banking} "
             f"eco_hold={eco_hold} fab_bank={fabricator_bank_active} "
             f"inc={_income_estimate(own):.0f} floor={_adaptive_army_floor(game_s, _income_estimate(own), len(_combat_units(enemies)))} "
             f"save_aa={saving_for_aa} save_ext={saving_for_extractor} "
@@ -3765,6 +3776,36 @@ def _cell_land_reachable(centre, x, y, rows, width, height):
     return base == target
 
 
+def _early_quiet_limit(centre, resources, width, height, rows, own, enemies,
+                       occupied, blocked) -> float:
+    """早期安静窗口的矿池半径（平方）。基地环内可用矿池不足两个时放宽。
+
+    42 格是 Dire_Straight 调出来的：家门口两座矿都在 30 格内。换图后
+    家门口只有一座矿、第二座在 43~55 格，开局经济永远起不来。
+    """
+    base_limit = _EARLY_EXTRACTOR_CELLS ** 2
+    stretch = _EARLY_QUIET_STRETCH_CELLS ** 2
+    turrets = [point for _unit, point in _structures(own, "turret")]
+    near = 0
+    for x, y in resources:
+        if not (0 <= x < width and 0 <= y < height):
+            continue
+        if (x, y) in occupied or (x, y) in blocked:
+            continue
+        if not _cell_land_reachable(centre, x, y, rows, width, height):
+            continue
+        distance = (x - centre.point.x) ** 2 + (y - centre.point.y) ** 2
+        if distance > stretch:
+            continue
+        if _under_enemy_guns(x, y, enemies, turrets):
+            continue
+        if distance <= base_limit:
+            near += 1
+    if near >= 2:
+        return base_limit
+    return stretch
+
+
 def _resource_site(centre, resources, width, height, own, enemies,
                    blocked_cells=None, early_quiet=False):
     """Nearest free resource cell to the own command centre."""
@@ -3780,6 +3821,8 @@ def _resource_site(centre, resources, width, height, own, enemies,
     cover = _COVER_CELLS ** 2
     turrets = [point for _unit, point in _structures(own, "turret")]
     escort_ready = len(_combat_units(own)) >= _FAR_POOL_ESCORT_ARMY
+    early_limit = _early_quiet_limit(centre, resources, width, height, rows,
+                                     own, enemies, occupied, blocked)
     now = float(_MAP_STATE.get("game_s", 0.0) or 0.0)
     for x, y in resources:
         if not (0 <= x < width and 0 <= y < height):
@@ -3796,7 +3839,7 @@ def _resource_site(centre, resources, width, height, own, enemies,
                for turret in turrets):
             limit = covered_reach
         elif early_quiet and not escort_ready:
-            limit = _EARLY_EXTRACTOR_CELLS ** 2
+            limit = early_limit
         if distance > limit:
             continue
         # A pool farther than the home ring is an unescorted builder walk.
@@ -3828,6 +3871,28 @@ def _resource_site(centre, resources, width, height, own, enemies,
     if best is None:
         return None
     return best[1], best[2]
+
+
+def _extractor_cap(obs, map_data) -> int:
+    """Upper bound on extractors: as many pools as the base can reach by land.
+
+    ``MAX_EXTRACTORS`` was a flat 6, sized for Dire_Straight's 6 pools.  On a
+    20-pool map (Hills) the built-in AI fills 19 pools while the bot stalls at
+    5-6, a 3-7x income gap that snowballs into a loss.  Count the land-reachable
+    pools (island pools need a ferry, not a walking builder) and never drop
+    below ``MAX_EXTRACTORS`` so a sparse map keeps its old floor.
+    """
+    world = _read_map(map_data)
+    centre = _own_command_center(tuple(getattr(obs, "own", None) or ()))
+    if world is None or centre is None:
+        return MAX_EXTRACTORS
+    width, height, rows, resources = world
+    reachable = 0
+    for x, y in resources:
+        if 0 <= x < width and 0 <= y < height and _cell_land_reachable(
+                centre, x, y, rows, width, height):
+            reachable += 1
+    return max(MAX_EXTRACTORS, reachable)
 
 
 def free_extractor_sites(obs, map_data, blocked_cells=None,
@@ -3862,6 +3927,8 @@ def free_extractor_sites(obs, map_data, blocked_cells=None,
     near = (_MAX_EXTRACTOR_CELLS * scale) ** 2
     covered = (_COVERED_EXTRACTOR_CELLS * scale) ** 2
     cover = _COVER_CELLS ** 2
+    early_limit = _early_quiet_limit(centre, resources, width, height, _rows,
+                                     own, enemies, occupied, reserved)
     count = 0
     for x, y in resources:
         if not (0 <= x < width and 0 <= y < height):
@@ -3876,7 +3943,7 @@ def free_extractor_sites(obs, map_data, blocked_cells=None,
                for turret in turrets):
             limit = covered
         elif early_quiet and not escort_ready:
-            limit = _EARLY_EXTRACTOR_CELLS ** 2
+            limit = early_limit
         if distance > limit:
             continue
         # Same escort rule as ``_resource_site``: the count drives the
