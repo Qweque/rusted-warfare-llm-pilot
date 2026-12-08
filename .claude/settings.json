@@ -2,17 +2,6 @@
   "permissions": {
     "deny": [
       "Read(./rl/runs/**)",
-      "Read(./agent/logs/**)",
-      "Read(./agent/logs-bot/**)",
-      "Read(./agent/logs-bot2/**)",
-      "Read(./agent/logs-live2/**)",
-      "Read(./agent/logs-live3/**)",
-      "Read(./agent/logs-live4/**)",
-      "Read(./agent/logs-live5/**)",
-      "Read(./agent/logs-live6/**)",
-      "Read(./agent/logs-teacher/**)",
-      "Read(./agent/logs-watch/**)",
-      "Read(./matches/**)",
       "Read(./secret.toml)",
       "Read(./.env)"
     ]

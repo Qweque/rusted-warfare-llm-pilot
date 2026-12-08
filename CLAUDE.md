@@ -51,7 +51,8 @@ python -u bridge/pilot.py --roles build --objective "当前目标"
 
 ## 大目录（不要整份读）
 
-- `rl/runs/`（61G 录制与检查点）、`agent/logs*/`、`matches/`：用 `tools/` 或脚本按需聚合，已在 `.claude/settings.json` 里 deny 直接读取。
+- `rl/runs/`（61G 录制与检查点）：已在 `.claude/settings.json` 里 deny，别整份读，用 `rl/train.py` 或脚本按需取。
+- `matches/`、`agent/logs*/` 单个只有 KB~MB 级，可以 Grep/聚合，但别把整份日志塞进上下文。
 - 代码约 114 个 `.py`（1.8MB）+ 18 个 `.java`；先 Grep 定位再分段读。
 
 ## 免责
